@@ -24,7 +24,7 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
   const workspace = useWorkspace();
   const designer = useDesigner();
 
-  if (!designer.showRightPanel || !workspace.selectSource.isSelected) {
+  if (!designer.showRightPanel) {
     return <Box className="SettingPanel" />;
   }
 

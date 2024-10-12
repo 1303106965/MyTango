@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 import { Box } from 'coral-system';
 import { Button, Form, Input, Modal, Space } from 'antd';
 import {
@@ -25,7 +26,6 @@ import {
   createFromIconfontCN,
 } from '@ant-design/icons';
 import { Action, PackageOutlined } from '@music163/tango-ui';
-import { useState } from 'react';
 
 const menuData = {
   common: [
@@ -92,11 +92,14 @@ createFromIconfontCN({
 });
 
 /**
- * 5. 平台初始化，访问 https://local.netease.com:6006/
+ * 5. 平台初始化，访问 https://local.snwit.com:6006/
  */
 export default function App() {
   const [showNewPageModal, setShowNewPageModal] = useState(false);
   const [form] = Form.useForm();
+  const publishApk = () => {
+    console.log(workspace.listFiles(), '-=======-=-=');
+  };
   return (
     <Designer
       theme={themeLight}
@@ -129,7 +132,9 @@ export default function App() {
               <Toolbar.Separator />
               <Toolbar.Item placement="right">
                 <Space>
-                  <Button type="primary">发布</Button>
+                  <Button type="primary" onClick={publishApk}>
+                    发布
+                  </Button>
                 </Space>
               </Toolbar.Item>
             </Toolbar>
@@ -177,38 +182,39 @@ export default function App() {
             isFloat
             width={800}
           />
-          <Sidebar.Item key="dataSource" label="接口" icon={<ApiOutlined />} isFloat width={800} />
+          {/* <Sidebar.Item key="dataSource" label="接口" icon={<ApiOutlined />} isFloat width={800} />
           <Sidebar.Item
             key="dependency"
             label="依赖"
             icon={<PackageOutlined />}
             isFloat
             width={800}
-          />
+          /> */}
         </Sidebar>
         <WorkspacePanel>
-          <WorkspaceView mode="code">
+          {/* <WorkspaceView mode="code">
             <CodeEditor />
-          </WorkspaceView>
+          </WorkspaceView> */}
           <WorkspaceView mode="design">
             <Sandbox
-              onMessage={(e) => {
+              bundlerURL="https://sanbox.snwit.com/"
+              onMessage={(e: any) => {
                 if (e.type === 'done') {
                   const sandboxWindow: any = sandboxQuery.window;
-                  // if (sandboxWindow.TangoAntd) {
-                  // if (sandboxWindow.TangoAntd.menuData) {
-                  //   setMenuData(sandboxWindow.TangoAntd.menuData);
-                  // }
-                  // if (sandboxWindow.TangoAntd.prototypes) {
-                  //   workspace.setComponentPrototypes(sandboxWindow.TangoAntd.prototypes);
-                  // }
-                  // }
+                  if (sandboxWindow.TangoAntd) {
+                    // if (sandboxWindow.TangoAntd.menuData) {
+                    //   setMenuData(sandboxWindow.TangoAntd.menuData);
+                    // }
+                    if (sandboxWindow.TangoAntd.prototypes) {
+                      workspace.setComponentPrototypes(sandboxWindow.TangoAntd.prototypes);
+                    }
+                  }
                   if (sandboxWindow.localTangoComponentPrototypes) {
                     workspace.setComponentPrototypes(sandboxWindow.localTangoComponentPrototypes);
                   }
                 }
               }}
-              navigatorExtra={<Button size="small">hello world</Button>}
+              navigatorExtra={<Button size="small">保存</Button>}
             />
           </WorkspaceView>
         </WorkspacePanel>

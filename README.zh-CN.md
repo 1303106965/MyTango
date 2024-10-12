@@ -84,7 +84,7 @@ mkcert -install
 cd apps/playground
 
 # 为网站生成一个由 mkcert 签名的证书
-mkcert local.netease.com
+mkcert local.snwit.com
 ```
 
 ## 💬 社区讨论

@@ -96,6 +96,7 @@ function useSandbox({
     prev[filename] = { code };
     return prev;
   }, {});
+  console.log(files, workspace.entry, 'files, workspace.entry-=-=');
 
   files = fixSandboxFiles(files, workspace.entry);
   if (filesFormatter) {
@@ -195,6 +196,7 @@ const DesignSandbox = observer(
       ...rest,
     });
 
+    console.log('sandboxProps', sandboxProps, 'rest:', rest);
     return (
       <Box display={display} width="100%" height="100%">
         <CodeSandbox ref={ref} iframeId={DESIGN_SANDBOX_ID} {...sandboxProps} {...rest} />

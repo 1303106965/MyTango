@@ -1,7 +1,12 @@
 import React from 'react';
 import { Box, Group, Text } from 'coral-system';
 import { Avatar, Space, Switch } from 'antd';
-import { BranchesOutlined, MenuOutlined, QuestionCircleOutlined } from '@ant-design/icons';
+import {
+  BranchesOutlined,
+  MenuOutlined,
+  QuestionCircleOutlined,
+  AndroidOutlined,
+} from '@ant-design/icons';
 import { registerSetter } from '@music163/tango-designer';
 import type { IVariableTreeNode } from '@music163/tango-helpers';
 import { FooSetter } from '../components';
@@ -44,20 +49,20 @@ registerSetter({
   component: FooSetter,
 });
 
-// 平台 Logo
+// // 平台 Logo
 export function Logo() {
   return (
-    <Box width="50px" display="flex" alignItems="center" justifyContent="center" fontSize="14px">
-      <ToggleButton
+    <Box width="50px" display="flex" alignItems="center" justifyContent="center" fontSize="18px">
+      {/* <ToggleButton
         shape="text"
         items={[
           { label: '回到首页', key: 'home' },
           { label: '文档', key: 'doc' },
           { label: '设置', key: 'setting' },
         ]}
-      >
-        <MenuOutlined />
-      </ToggleButton>
+      > */}
+      <AndroidOutlined />
+      {/* </ToggleButton> */}
     </Box>
   );
 }
@@ -67,11 +72,11 @@ export function ProjectDetail() {
   return (
     <Box display="flex" alignItems="center" columnGap="l">
       <Text className="ProjectName" fontSize="18px" fontWeight="bold" truncated>
-        community-test
+        SNWIT 测试Demo
       </Text>
-      <Text className="BranchName" as="code" fontSize="14px" truncated>
+      {/* <Text className="BranchName" as="code" fontSize="14px" truncated>
         <BranchesOutlined /> feature/list
-      </Text>
+      </Text> */}
     </Box>
   );
 }

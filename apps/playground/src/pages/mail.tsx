@@ -49,7 +49,7 @@ createFromIconfontCN({
 });
 
 /**
- * 5. 平台初始化，访问 https://local.netease.com:6006/
+ * 5. 平台初始化，访问 https://local.snwit.com:6006/
  */
 export default function App() {
   const [menuLoading, setMenuLoading] = useState(true);

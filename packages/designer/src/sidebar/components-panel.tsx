@@ -71,8 +71,8 @@ const localeMap: Dict = {
   common: '基础组件',
   atom: '原子组件',
   snippet: '组合',
-  bizComp: '业务组件',
-  localComp: '本地组件',
+  bizComp: '我的组件',
+  localComp: '其他组件',
 };
 
 const emptyMenuData: MenuDataType = {
@@ -116,8 +116,8 @@ export const ComponentsPanel = observer(
     const workspace = useWorkspace();
     const [bizCompData, localCompData] = useMemo(
       () => [
-        [{ title: '已安装业务组件', items: workspace.bizComps.map(getBizCompName) }],
-        [{ title: '本地组件', items: workspace.localComps }],
+        [{ title: '我的组件', items: workspace.bizComps.map(getBizCompName) }],
+        [{ title: '其他组件', items: workspace.localComps }],
       ],
       [workspace.bizComps, workspace.localComps, getBizCompName],
     );

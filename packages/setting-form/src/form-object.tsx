@@ -48,13 +48,13 @@ export const SettingFormObject = observer(
               parent.setValue(name, nextValue);
               parent.onChange(name, nextValue); // 非 Field 发起， 主动调一次
             }}
-            extra={
-              <ToggleCodeButton
-                confirm={forceCodeSetter}
-                selected={isCodeSetter}
-                onToggle={toggleSetter}
-              />
-            }
+            // extra={
+            //   <ToggleCodeButton
+            //     confirm={forceCodeSetter}
+            //     selected={isCodeSetter}
+            //     onToggle={toggleSetter}
+            //   />
+            // }
           >
             {isCodeSetter ? (
               <CodeSetter

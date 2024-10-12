@@ -61,10 +61,10 @@ registerWidget('sidebar.dataSource', DataSourcePanel);
 registerWidget('selectionMenu.copyNode', CopyNodeAction);
 registerWidget('selectionMenu.deleteNode', DeleteNodeAction);
 registerWidget('selectionMenu.selectParentNode', SelectParentNodeAction);
-registerWidget('selectionMenu.viewSource', ViewSourceAction);
+// registerWidget('selectionMenu.viewSource', ViewSourceAction);
 registerWidget('selectionMenu.moreActions', MoreActionsAction);
 
-registerWidget('contextMenu.viewSource', ViewSourceContextAction);
+// registerWidget('contextMenu.viewSource', ViewSourceContextAction);
 registerWidget('contextMenu.copyNode', CopyNodeContextAction);
 registerWidget('contextMenu.pasteNode', PasteNodeContextAction);
 registerWidget('contextMenu.deleteNode', DeleteNodeContextAction);

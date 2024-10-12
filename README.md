@@ -84,7 +84,7 @@ mkcert -install
 cd apps/playground
 
 # generate a certificate
-mkcert local.netease.com # or change to your own domain name
+mkcert local.snwit.com # or change to your own domain name
 ```
 
 ## 💬 Community

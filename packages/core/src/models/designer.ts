@@ -249,6 +249,7 @@ export class Designer {
   }
 
   setActiveSidebarPanel(panel: string) {
+    console.log(panel, 'panelpanelpanelpanel');
     if (panel && panel !== this.activeSidebarPanel) {
       this._activeSidebarPanel = panel;
     } else {
@@ -269,7 +270,8 @@ export class Designer {
   }
 
   toggleRightPanel(value?: boolean) {
-    this._showRightPanel = value ?? !this._showRightPanel;
+    // debugger
+    this._showRightPanel = !this._showRightPanel;
   }
 
   /**
