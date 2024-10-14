@@ -84,7 +84,6 @@ export interface SidebarPanelItemProps
 function BaseSidebarPanel({ panelWidth: defaultPanelWidth = 266, footer, children }: SidebarProps) {
   const designer = useDesigner();
   const workspace = useWorkspace();
-
   const items = useMemo(() => {
     const ret: Record<string, SidebarPanelItemProps> = {};
     React.Children.forEach(children, (child) => {
@@ -103,6 +102,7 @@ function BaseSidebarPanel({ panelWidth: defaultPanelWidth = 266, footer, childre
   if (designer.activeView !== 'design') {
     return null;
   }
+  console.log(items, '-----------------------------');
 
   return (
     <Box display="flex" flexShrink={0} css={sidebarStyle} className="SidebarPanel">

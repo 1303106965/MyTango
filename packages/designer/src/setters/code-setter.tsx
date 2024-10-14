@@ -239,7 +239,7 @@ export function ExpressionPopover({
       width={700}
       height={615}
       resizeable
-      title={`使用代码设置 ${selectNodePath} 组件的${title}`}
+      title={`使用变量设置 ${selectNodePath} 组件的 ${title}`}
       onOpenChange={(open) => {
         if (!open) {
           setExp(undefined);
@@ -248,7 +248,7 @@ export function ExpressionPopover({
       }}
       body={
         <Box display="flex" flexDirection="column">
-          <Box p="m">
+          {/* <Box p="m">
             <InputCodeComponent
               shape="inset"
               minHeight="56px"
@@ -277,7 +277,7 @@ export function ExpressionPopover({
                 代码，但需要符合该属性的接受值定义。
               </Text>
             </Box>
-          </Box>
+          </Box> */}
           <Panel
             title="从变量列表中选中"
             shape="solid"
@@ -385,7 +385,7 @@ export function ExpressionPopover({
     >
       {children || (
         <Action
-          tooltip="弹出代码编辑和变量选择面板"
+          tooltip="变量选择面板"
           tooltipProps={{ placement: 'topLeft' }}
           icon={<PopOutOutlined />}
           size="small"

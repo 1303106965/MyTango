@@ -172,11 +172,11 @@ export const ComponentsPanel = observer(
               style={{
                 borderRadius: '4px',
               }}
-              placeholder="搜索物料"
+              placeholder="搜索组件"
               onChange={setKeyword}
             />
           </Box>
-          <Spin spinning={loading} tip="正在加载物料列表...">
+          <Spin spinning={loading} tip="正在加载组件列表...">
             {!keyword ? contentNode : <MaterialList data={allList} filterKeyword={keyword} />}
           </Spin>
         </Box>

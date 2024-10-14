@@ -271,7 +271,7 @@ export class Designer {
 
   toggleRightPanel(value?: boolean) {
     // debugger
-    this._showRightPanel = !this._showRightPanel;
+    this._showRightPanel = value ?? !this._showRightPanel;
   }
 
   /**

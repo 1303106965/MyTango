@@ -303,7 +303,7 @@ export function ToggleCodeButton({ confirm, selected, onToggle }: ToggleCodeButt
             size="s"
             shape="text"
             type="primary"
-            tooltip={selected ? undefined : '使用 JS 表达式'}
+            tooltip={selected ? undefined : '使用编辑'}
             tooltipPlacement="left"
             selected={selected}
           >
@@ -320,7 +320,7 @@ export function ToggleCodeButton({ confirm, selected, onToggle }: ToggleCodeButt
       size="s"
       shape="text"
       type="primary"
-      tooltip={selected ? '关闭 JS 表达式' : '使用 JS 表达式'}
+      tooltip={selected ? '关闭编辑模式' : '打开编辑模式'}
       tooltipPlacement="left"
       selected={selected}
       onClick={(e) => {

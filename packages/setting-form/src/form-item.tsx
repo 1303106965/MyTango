@@ -283,14 +283,14 @@ export function createFormItem(options: IFormItemCreateOptions) {
         docs={docs}
         deprecated={deprecated}
         error={field.error}
-        // extra={
-        //   <Box>
-        //     {extra}
-        //     {showToggleCodeButton ? (
-        //       <ToggleCodeButton selected={isCodeSetter} onToggle={toggleSetter} />
-        //     ) : null}
-        //   </Box>
-        // }
+        extra={
+          <Box>
+            {extra}
+            {showToggleCodeButton ? (
+              <ToggleCodeButton selected={isCodeSetter} onToggle={toggleSetter} />
+            ) : null}
+          </Box>
+        }
         footer={footer}
         data-setter={setter}
         data-field={name}
