@@ -2,7 +2,7 @@ import React from 'react';
 import cx from 'classnames';
 import { css, Box, coral, Text } from 'coral-system';
 import { EditOutlined, DeleteOutlined } from '@ant-design/icons';
-import { noop } from '@music163/tango-helpers';
+import { noop } from '@package/snwit-helpers';
 import { Popconfirm } from 'antd';
 
 const menuStyle = css`

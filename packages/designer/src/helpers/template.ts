@@ -1,5 +1,5 @@
 const newStoreTemplate = `
-import { defineStore } from '@music163/tango-boot';
+import { defineStore } from '@package/snwit-boot';
 export default defineStore({
 });
 `;

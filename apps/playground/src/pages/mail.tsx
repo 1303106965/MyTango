@@ -13,8 +13,8 @@ import {
   Sandbox,
   DndQuery,
   themeLight,
-} from '@music163/tango-designer';
-import { createEngine, Workspace } from '@music163/tango-core';
+} from '@package/snwit-designer';
+import { createEngine, Workspace } from '@package/snwit-core';
 import { Logo, ProjectDetail, bootHelperVariables } from '@/helpers';
 import {
   AppstoreAddOutlined,

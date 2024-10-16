@@ -6,7 +6,7 @@ import {
   isStoreVariablePath,
   noop,
   parseServiceVariablePath,
-} from '@music163/tango-helpers';
+} from '@package/snwit-helpers';
 import { css, Box, Text } from 'coral-system';
 import { Button, Popconfirm, Tooltip, Tree } from 'antd';
 import {
@@ -16,7 +16,7 @@ import {
   FunctionOutlined,
   PlusOutlined,
 } from '@ant-design/icons';
-import { CopyClipboard, Panel, Search } from '@music163/tango-ui';
+import { CopyClipboard, Panel, Search } from '@package/snwit-ui';
 import { AddStoreForm, AddStoreVariableForm } from './add-store';
 import { AddServiceForm } from './add-service';
 import {

@@ -55,8 +55,9 @@
     "lerna": "^8.1.2",
     "lint-staged": "^15.2.2",
     "prettier": "^3.2.5",
-    "react": "^17.0.0",
-    "react-dom": "^17.0.0",
+    "react": "^18.1.0",
+    "react-app-rewired": "^2.2.1",
+    "react-dom": "^18.1.0",
     "styled-components": "^5.3.6",
     "typedoc": "^0.26.7",
     "typescript": "^5.3.3"
@@ -69,5 +70,11 @@
       "eslint --fix",
       "prettier --write"
     ]
+  },
+  "dependencies": {
+    "@rneui/base": "^4.0.0-rc.8",
+    "@rneui/themed": "^4.0.0-rc.8",
+    "react-native-vector-icons": "^10.2.0",
+    "react-native-web": "^0.19.12"
   }
 }

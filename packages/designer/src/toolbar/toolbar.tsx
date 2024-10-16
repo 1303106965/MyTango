@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react';
 import { Box, Group } from 'coral-system';
-import { ReactComponentProps } from '@music163/tango-helpers';
-import { DesignerViewType } from '@music163/tango-core';
-import { observer, useDesigner } from '@music163/tango-context';
+import { ReactComponentProps } from '@package/snwit-helpers';
+import { DesignerViewType } from '@package/snwit-core';
+import { observer, useDesigner } from '@package/snwit-context';
 import { getWidget } from '../widgets';
 
 export interface ToolbarProps {

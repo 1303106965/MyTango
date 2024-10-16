@@ -3,8 +3,8 @@ import styled, { css, keyframes } from 'styled-components';
 import { Box, Button, Group, HTMLCoralProps } from 'coral-system';
 import { Tooltip } from 'antd';
 import { HolderOutlined, InfoCircleOutlined, PlusOutlined } from '@ant-design/icons';
-import { ISelectedItemData, isString, noop } from '@music163/tango-helpers';
-import { observer, useDesigner, useWorkspace } from '@music163/tango-context';
+import { ISelectedItemData, isString, noop } from '@package/snwit-helpers';
+import { observer, useDesigner, useWorkspace } from '@package/snwit-context';
 import { getDragGhostElement } from '../helpers';
 import { getWidget } from '../widgets';
 import { ComponentsPopover } from '../components';
@@ -177,6 +177,7 @@ function SelectionBox({ showActions, actions, data }: SelectionBoxProps) {
                 <HolderOutlined
                   draggable
                   onDragStart={(e) => {
+                    debugger;
                     e.dataTransfer.effectAllowed = 'move';
                     workspace.dragSource.set(data);
                     const ghost = getDragGhostElement();

@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Box, Text, css } from 'coral-system';
 import { Dropdown, Button } from 'antd';
-import { isValidExpressionCode } from '@music163/tango-core';
-import { getValue, interpolate, IVariableTreeNode, noop } from '@music163/tango-helpers';
+import { isValidExpressionCode } from '@package/snwit-core';
+import { getValue, interpolate, IVariableTreeNode, noop } from '@package/snwit-helpers';
 import { CloseCircleFilled, MenuOutlined } from '@ant-design/icons';
 import {
   Panel,
@@ -12,9 +12,9 @@ import {
   PopOutOutlined,
   InputCodeProps,
   InputStyleCode,
-} from '@music163/tango-ui';
-import { FormItemComponentProps } from '@music163/tango-setting-form';
-import { useWorkspace, useWorkspaceData } from '@music163/tango-context';
+} from '@package/snwit-ui';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
+import { useWorkspace, useWorkspaceData } from '@package/snwit-context';
 import { VariableTree } from '../components';
 import { useSandboxQuery } from '../context';
 import { CODE_TEMPLATES } from '../helpers';

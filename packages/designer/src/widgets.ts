@@ -1,4 +1,4 @@
-import { getValue, setValue } from '@music163/tango-helpers';
+import { getValue, setValue } from '@package/snwit-helpers';
 import {
   HistoryTool,
   ModeSwitchTool,

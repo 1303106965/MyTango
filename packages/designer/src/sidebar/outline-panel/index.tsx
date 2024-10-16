@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box } from 'coral-system';
-import { CollapsePanel } from '@music163/tango-ui';
+import { CollapsePanel } from '@package/snwit-ui';
 import { StateTree } from './state-tree';
 import { ComponentsTree, ComponentsTreeProps } from './components-tree';
 

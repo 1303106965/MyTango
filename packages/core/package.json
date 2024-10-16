@@ -1,5 +1,5 @@
 {
-  "name": "@music163/tango-core",
+  "name": "@package/snwit-core",
   "version": "1.4.4",
   "description": "tango core",
   "author": "wwsun <ww.sun@outlook.com>",
@@ -28,7 +28,7 @@
     "@babel/parser": "^7.25.6",
     "@babel/traverse": "^7.25.6",
     "@babel/types": "^7.25.6",
-    "@music163/tango-helpers": "^1.2.4",
+    "@package/snwit-helpers": "^1.2.4",
     "@types/babel__generator": "^7.6.7",
     "@types/babel__traverse": "^7.20.6",
     "mobx": "6.13.2",

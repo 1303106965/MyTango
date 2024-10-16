@@ -1,4 +1,4 @@
-import { MenuDataType } from '@music163/tango-helpers';
+import { MenuDataType } from '@package/snwit-helpers';
 import { Designer, DesignerViewType, Engine, SimulatorNameType } from './models';
 import { AbstractWorkspace } from './models/abstract-workspace';
 

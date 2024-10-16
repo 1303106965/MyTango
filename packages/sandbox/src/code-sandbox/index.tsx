@@ -1,5 +1,5 @@
 import React from 'react';
-import { TangoEventName } from '@music163/tango-helpers';
+import { TangoEventName } from '@package/snwit-helpers';
 import Loading from './loading';
 import Manager from './manager';
 import { createMissingPackageJSON, changeRoute } from './helper';

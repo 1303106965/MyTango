@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ModalProps, Modal } from 'antd';
 import { Box } from 'coral-system';
-import { IVariableTreeNode, noop, useBoolean } from '@music163/tango-helpers';
+import { IVariableTreeNode, noop, useBoolean } from '@package/snwit-helpers';
 import { VariableTree, VariableTreeProps } from './variable-tree';
 
 interface VariableTreeModalProps extends VariableTreeProps {

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { observer, useWorkspace } from '@music163/tango-context';
+import { observer, useWorkspace } from '@package/snwit-context';
 import {
   Button,
   Input,
@@ -17,9 +17,9 @@ import { FormListProps } from 'antd/lib/form';
 import { Box, Text } from 'coral-system';
 import semverLt from 'semver/functions/lt';
 import semverValid from 'semver/functions/valid';
-import { ColorTag, ConfigGroup, ConfigItem } from '@music163/tango-ui';
+import { ColorTag, ConfigGroup, ConfigItem } from '@package/snwit-ui';
 import { MinusCircleOutlined, PlusOutlined, QuestionCircleOutlined } from '@ant-design/icons';
-import { useBoolean } from '@music163/tango-helpers';
+import { useBoolean } from '@package/snwit-helpers';
 import { isUndefined } from 'lodash-es';
 import { useSandboxQuery } from '../context';
 

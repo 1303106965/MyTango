@@ -1,5 +1,5 @@
 {
-  "name": "@music163/tango-context",
+  "name": "@package/snwit-context",
   "version": "1.1.10",
   "description": "react context for tango-apps",
   "keywords": [
@@ -31,8 +31,8 @@
     "react": ">= 16.8"
   },
   "dependencies": {
-    "@music163/tango-core": "^1.4.4",
-    "@music163/tango-helpers": "^1.2.4",
+    "@package/snwit-core": "^1.4.4",
+    "@package/snwit-helpers": "^1.2.4",
     "mobx-react-lite": "4.0.7"
   },
   "publishConfig": {

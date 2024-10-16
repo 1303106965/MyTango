@@ -1,7 +1,7 @@
 import React, { useEffect, useReducer } from 'react';
-import { observer } from '@music163/tango-context';
-import { Dict, isFunction, isObject, pick } from '@music163/tango-helpers';
-import { CollapsePanel, IconButton, JsonView } from '@music163/tango-ui';
+import { observer } from '@package/snwit-context';
+import { Dict, isFunction, isObject, pick } from '@package/snwit-helpers';
+import { CollapsePanel, IconButton, JsonView } from '@package/snwit-ui';
 import { ReloadOutlined } from '@ant-design/icons';
 import { useSandboxQuery } from '../../context';
 

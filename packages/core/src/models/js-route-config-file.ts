@@ -1,5 +1,5 @@
 import { action, computed, makeObservable, observable, toJS } from 'mobx';
-import { logger } from '@music163/tango-helpers';
+import { logger } from '@package/snwit-helpers';
 import {
   traverseRouteFile,
   addRouteToRouteFile,

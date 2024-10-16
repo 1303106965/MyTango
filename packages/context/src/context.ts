@@ -1,5 +1,5 @@
-import type { AbstractCodeWorkspace, Engine } from '@music163/tango-core';
-import { IVariableTreeNode, createContext } from '@music163/tango-helpers';
+import type { AbstractCodeWorkspace, Engine } from '@package/snwit-core';
+import { IVariableTreeNode, createContext } from '@package/snwit-helpers';
 
 export interface ITangoEngineContext {
   /**

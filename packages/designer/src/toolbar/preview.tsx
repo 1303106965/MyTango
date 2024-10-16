@@ -1,7 +1,7 @@
 import React from 'react';
-import { ToggleButton } from '@music163/tango-ui';
+import { ToggleButton } from '@package/snwit-ui';
 import { EyeOutlined } from '@ant-design/icons';
-import { observer, useDesigner, useWorkspace } from '@music163/tango-context';
+import { observer, useDesigner, useWorkspace } from '@package/snwit-context';
 
 export const PreviewTool = observer(() => {
   const designer = useDesigner();

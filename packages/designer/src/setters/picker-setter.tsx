@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Select } from 'antd';
-import { FormItemComponentProps } from '@music163/tango-setting-form';
-import { ListStore, OptionType } from '@music163/tango-helpers';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
+import { ListStore, OptionType } from '@package/snwit-helpers';
 
 const style = {
   width: '100%',

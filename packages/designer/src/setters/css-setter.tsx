@@ -3,7 +3,7 @@ import { Box } from 'coral-system';
 // @ts-ignore
 import { toJSON } from 'cssjson';
 import { InputNumber, Slider, Space } from 'antd';
-import { FormItemComponentProps } from '@music163/tango-setting-form';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
 import {
   BgSetter,
   BorderSetter,
@@ -15,7 +15,7 @@ import {
   FlexJustifyContentSetter,
   SpacingSetter,
 } from './style-setter';
-import { wrapCode } from '@music163/tango-helpers';
+import { wrapCode } from '@package/snwit-helpers';
 
 const getRawCssValue = (value: string) => {
   if (value && value.startsWith('{{css`')) {

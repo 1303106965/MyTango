@@ -10,9 +10,9 @@ import {
   isString,
   isWrappedCode,
   wrapCode,
-} from '@music163/tango-helpers';
-import { ErrorBoundary } from '@music163/tango-ui';
-import { code2value, value2code } from '@music163/tango-core';
+} from '@package/snwit-helpers';
+import { ErrorBoundary } from '@package/snwit-ui';
+import { code2value, value2code } from '@package/snwit-core';
 import { InputProps } from 'antd';
 import { useFormModel, useFormVariable } from './context';
 import { FormControl, ToggleCodeButton } from './form-ui';

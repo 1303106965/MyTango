@@ -4,8 +4,8 @@ import { InputNumber, Dropdown, Input, Radio, Popover, Button } from 'antd';
 import { SketchPicker } from 'react-color';
 import Color from 'color';
 import { BgColorsOutlined, EyeInvisibleOutlined, FileImageOutlined } from '@ant-design/icons';
-import { SingleMonacoEditor, LineSolidOutlined, LineDashedOutlined } from '@music163/tango-ui';
-import { FormItemComponentProps } from '@music163/tango-setting-form';
+import { SingleMonacoEditor, LineSolidOutlined, LineDashedOutlined } from '@package/snwit-ui';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
 import { ChoiceSetter } from './choice-setter';
 
 function getRawCssValue(value: string) {

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Group } from 'coral-system';
-import { ToggleButton, CodeOutlined, DualOutlined } from '@music163/tango-ui';
-import { observer, useDesigner, useWorkspace } from '@music163/tango-context';
+import { ToggleButton, CodeOutlined, DualOutlined } from '@package/snwit-ui';
+import { observer, useDesigner, useWorkspace } from '@package/snwit-context';
 import { BorderOutlined } from '@ant-design/icons';
 
 export const ModeSwitchTool = observer(() => {

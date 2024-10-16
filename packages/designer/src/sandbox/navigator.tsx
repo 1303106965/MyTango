@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, css, Group } from 'coral-system';
-import { Action, ToggleButton } from '@music163/tango-ui';
-import { observer, useDesigner } from '@music163/tango-context';
+import { Action, ToggleButton } from '@package/snwit-ui';
+import { observer, useDesigner } from '@package/snwit-context';
 import { Input } from 'antd';
 import {
   DesktopOutlined,

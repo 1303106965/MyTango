@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box } from 'coral-system';
 import { observer } from 'mobx-react-lite';
-import { IComponentProp, isString, wrapCode } from '@music163/tango-helpers';
+import { IComponentProp, isString, wrapCode } from '@package/snwit-helpers';
 import { SettingFormItem, useSetterValue } from './form-item';
 import { FormModelProvider, useFormModel } from './context';
 import { FormControlGroup, ToggleCodeButton } from './form-ui';

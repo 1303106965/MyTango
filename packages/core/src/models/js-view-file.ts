@@ -1,6 +1,6 @@
 import * as t from '@babel/types';
 import { action, computed, makeObservable, observable, toJS } from 'mobx';
-import { Dict } from '@music163/tango-helpers';
+import { Dict } from '@package/snwit-helpers';
 import {
   ast2code,
   traverseViewFile,

@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { css, Box } from 'coral-system';
 import { Form, Input, Button, Popover } from 'antd';
 import { DeleteOutlined, EditOutlined, HolderOutlined } from '@ant-design/icons';
-import { FormItemComponentProps } from '@music163/tango-setting-form';
-import { Dict } from '@music163/tango-helpers';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
+import { Dict } from '@package/snwit-helpers';
 import { DragBox } from '../components';
 
 function copyWithoutUndefined(source: Dict) {

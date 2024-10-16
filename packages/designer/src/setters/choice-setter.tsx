@@ -1,8 +1,8 @@
 import React, { useCallback } from 'react';
 import { Radio, RadioProps, Tooltip } from 'antd';
-import type { IOptionItem } from '@music163/tango-helpers';
-import { FormItemComponentProps } from '@music163/tango-setting-form';
-import { IconFont } from '@music163/tango-ui';
+import type { IOptionItem } from '@package/snwit-helpers';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
+import { IconFont } from '@package/snwit-ui';
 
 interface ChoiceSetterProps {
   options?: IOptionItem[];

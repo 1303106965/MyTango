@@ -1,4 +1,4 @@
-import { getCodeOfWrappedCode, isWrappedCode } from '@music163/tango-helpers';
+import { getCodeOfWrappedCode, isWrappedCode } from '@package/snwit-helpers';
 import { value2node, expression2code, code2expression, node2value } from './ast';
 
 /**

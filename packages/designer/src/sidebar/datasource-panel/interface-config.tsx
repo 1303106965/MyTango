@@ -1,5 +1,5 @@
 import React from 'react';
-import { observer, useWorkspace, useWorkspaceData } from '@music163/tango-context';
+import { observer, useWorkspace, useWorkspaceData } from '@package/snwit-context';
 import { Box } from 'coral-system';
 import { VariableTree } from '../../components';
 import { useSandboxQuery } from '../../context';

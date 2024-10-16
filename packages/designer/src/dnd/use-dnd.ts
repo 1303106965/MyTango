@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
-import { DropMethod, FileType, Designer, AbstractCodeWorkspace } from '@music163/tango-core';
-import { ISelectedItemData, events, getHotkey } from '@music163/tango-helpers';
+import { DropMethod, FileType, Designer, AbstractCodeWorkspace } from '@package/snwit-core';
+import { ISelectedItemData, events, getHotkey } from '@package/snwit-helpers';
 import {
   setElementStyle,
   getElementCSSDisplay,
@@ -143,6 +143,7 @@ export function useDnd({
   };
 
   const onDragStart = (e: React.DragEvent) => {
+    debugger;
     e.dataTransfer.effectAllowed = 'move';
     const dragSourceData = sandboxQuery.getDraggableParentsData(e.target as HTMLElement, false);
     if (!dragSourceData || !dragSourceData.name) {
@@ -229,11 +230,12 @@ export function useDnd({
     // 校验结点的拖拽规则
     if (closetDropTargetPrototype.rules) {
       const { canMoveIn } = closetDropTargetPrototype.rules;
+      console.log(canMoveIn,'&&&&&&&&&&&&&&&&&');
+      
       if (canMoveIn && !canMoveIn(workspace.dragSource.name)) {
         return;
       }
     }
-
     let nextState: ISelectedItemData;
     let nextMethod: DropMethod;
 

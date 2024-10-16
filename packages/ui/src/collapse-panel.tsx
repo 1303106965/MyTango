@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, HTMLCoralProps, css } from 'coral-system';
 import { CaretRightOutlined } from '@ant-design/icons';
-import { useControllableState } from '@music163/tango-helpers';
+import { useControllableState } from '@package/snwit-helpers';
 
 export interface CollapsePanelProps extends Omit<HTMLCoralProps<'div'>, 'title'> {
   /**

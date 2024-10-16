@@ -1,6 +1,6 @@
 import React from 'react';
-import { isFunction, isNil, isString } from '@music163/tango-helpers';
-import { InputCode, JsonView, JsonViewProps } from '@music163/tango-ui';
+import { isFunction, isNil, isString } from '@package/snwit-helpers';
+import { InputCode, JsonView, JsonViewProps } from '@package/snwit-ui';
 import { Empty } from 'antd';
 
 interface ValuePreviewProps {

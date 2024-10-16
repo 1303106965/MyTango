@@ -1,5 +1,5 @@
 {
-  "name": "@music163/tango-setting-form",
+  "name": "@package/snwit-setting-form",
   "version": "1.2.15",
   "description": "setting form of tango-apps",
   "author": "wwsun <ww.sun@outlook.com>",
@@ -28,9 +28,9 @@
   },
   "dependencies": {
     "@ant-design/icons": "^4.8.0",
-    "@music163/tango-core": "^1.4.4",
-    "@music163/tango-helpers": "^1.2.4",
-    "@music163/tango-ui": "^1.4.5",
+    "@package/snwit-core": "^1.4.4",
+    "@package/snwit-helpers": "^1.2.4",
+    "@package/snwit-ui": "^1.4.5",
     "antd": "^4.24.2",
     "coral-system": "^1.0.5",
     "mobx": "6.13.2",

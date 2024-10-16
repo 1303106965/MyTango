@@ -1,6 +1,6 @@
 import React from 'react';
-import { observer, useDesigner } from '@music163/tango-context';
-import { SelectAction, CodeOutlined } from '@music163/tango-ui';
+import { observer, useDesigner } from '@package/snwit-context';
+import { SelectAction, CodeOutlined } from '@package/snwit-ui';
 
 export const ViewSourceAction = observer(() => {
   const designer = useDesigner();

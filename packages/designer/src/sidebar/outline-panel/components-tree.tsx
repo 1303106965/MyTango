@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Dropdown, Space, Tree } from 'antd';
 import { Box, css } from 'coral-system';
-import { IconFont } from '@music163/tango-ui';
+import { IconFont } from '@package/snwit-ui';
 import { EyeOutlined, EyeInvisibleOutlined, EllipsisOutlined } from '@ant-design/icons';
-import { observer, useWorkspace } from '@music163/tango-context';
-import { DropMethod, IViewNodeData } from '@music163/tango-core';
-import { noop, parseDndId } from '@music163/tango-helpers';
+import { observer, useWorkspace } from '@package/snwit-context';
+import { DropMethod, IViewNodeData } from '@package/snwit-core';
+import { noop, parseDndId } from '@package/snwit-helpers';
 import { useSandboxQuery } from '../../context';
 import { buildQueryBySlotId } from '../../helpers';
 import { ContextMenu } from '../../components';
@@ -198,6 +198,7 @@ export const ComponentsTree: React.FC<ComponentsTreeProps> = observer(
             onExpand={(keys) => setExpandedKeys(keys as string[])}
             draggable
             onDragStart={(data) => {
+              debugger;
               const prototype = workspace.componentPrototypes.get(data.node.component);
               if (!prototype) {
                 return;

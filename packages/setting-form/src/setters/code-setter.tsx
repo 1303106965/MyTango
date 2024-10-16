@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FormItemComponentProps } from '../form-item';
-import { InputCode } from '@music163/tango-ui';
+import { InputCode } from '@package/snwit-ui';
 
 export function CodeSetter({
   value: valueProp,

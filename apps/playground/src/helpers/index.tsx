@@ -7,10 +7,10 @@ import {
   QuestionCircleOutlined,
   AndroidOutlined,
 } from '@ant-design/icons';
-import { registerSetter } from '@music163/tango-designer';
-import type { IVariableTreeNode } from '@music163/tango-helpers';
+import { registerSetter } from '@package/snwit-designer';
+import type { IVariableTreeNode } from '@package/snwit-helpers';
 import { FooSetter } from '../components';
-import { ToggleButton } from '@music163/tango-ui';
+import { ToggleButton } from '@package/snwit-ui';
 
 export * from './mock-files';
 

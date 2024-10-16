@@ -1,10 +1,10 @@
 import React, { useMemo } from 'react';
-import { observer, useWorkspace } from '@music163/tango-context';
-import { ConfigGroup, ConfigItem } from '@music163/tango-ui';
+import { observer, useWorkspace } from '@package/snwit-context';
+import { ConfigGroup, ConfigItem } from '@package/snwit-ui';
 import { Box, css } from 'coral-system';
 import { Input, Switch, Form, Button, message, FormProps } from 'antd';
 import { CloseCircleOutlined, CloseOutlined } from '@ant-design/icons';
-import { Dict } from '@music163/tango-helpers';
+import { Dict } from '@package/snwit-helpers';
 
 export default observer(() => {
   const workspace = useWorkspace();

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box } from 'coral-system';
-import { ToggleButton, RedoOutlined, UndoOutlined } from '@music163/tango-ui';
-import { observer, useWorkspace } from '@music163/tango-context';
+import { ToggleButton, RedoOutlined, UndoOutlined } from '@package/snwit-ui';
+import { observer, useWorkspace } from '@package/snwit-context';
 
 export const HistoryTool = observer(() => {
   const workspace = useWorkspace();

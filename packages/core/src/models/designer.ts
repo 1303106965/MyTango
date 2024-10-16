@@ -1,5 +1,5 @@
 import { action, computed, makeObservable, observable, toJS } from 'mobx';
-import { MenuDataType } from '@music163/tango-helpers';
+import { MenuDataType } from '@package/snwit-helpers';
 import { AbstractWorkspace } from './abstract-workspace';
 
 export type SimulatorNameType = 'desktop' | 'phone';

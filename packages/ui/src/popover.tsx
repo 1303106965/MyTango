@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo, useCallback, useLayoutEffect } from 'react';
 import ReactDOM from 'react-dom';
-import { noop } from '@music163/tango-helpers';
+import { noop } from '@package/snwit-helpers';
 import { Box } from 'coral-system';
 
 export interface PopoverProps {

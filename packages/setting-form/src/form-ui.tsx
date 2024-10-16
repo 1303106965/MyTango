@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { css, Box, HTMLCoralProps, Link } from 'coral-system';
 import { Checkbox, Popconfirm, Tooltip } from 'antd';
-import { CodeOutlined, CollapsePanel, ToggleButton } from '@music163/tango-ui';
-import { isString } from '@music163/tango-helpers';
+import { CodeOutlined, CollapsePanel, ToggleButton } from '@package/snwit-ui';
+import { isString } from '@package/snwit-helpers';
 import { WarningOutlined } from '@ant-design/icons';
 
 export interface FormControlProps extends Omit<FormLabelProps, 'type'> {

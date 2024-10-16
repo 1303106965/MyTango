@@ -15,6 +15,6 @@ export * from './widgets';
 export * from './themes';
 export * from './components';
 
-export { register as registerSetter } from '@music163/tango-setting-form';
+export { register as registerSetter } from '@package/snwit-setting-form';
 
-export type { FormItemComponentProps, IFormItemCreateOptions } from '@music163/tango-setting-form';
+export type { FormItemComponentProps, IFormItemCreateOptions } from '@package/snwit-setting-form';

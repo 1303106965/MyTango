@@ -2,10 +2,10 @@ import React, { useMemo, useState } from 'react';
 import { Button, Popconfirm, Modal, ModalProps, Form, Input } from 'antd';
 import { Box, css, Group, Text } from 'coral-system';
 import { FileOutlined, DeleteOutlined, CopyOutlined, SettingOutlined } from '@ant-design/icons';
-import { array2object, callAll } from '@music163/tango-helpers';
-import { IPageConfigData } from '@music163/tango-core';
-import { ToggleButton } from '@music163/tango-ui';
-import { observer, useWorkspace } from '@music163/tango-context';
+import { array2object, callAll } from '@package/snwit-helpers';
+import { IPageConfigData } from '@package/snwit-core';
+import { ToggleButton } from '@package/snwit-ui';
+import { observer, useWorkspace } from '@package/snwit-context';
 
 export const RouteSwitchTool = observer(() => {
   const workspace = useWorkspace();

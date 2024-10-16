@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box } from 'coral-system';
-import { ReactComponentProps } from '@music163/tango-helpers';
+import { ReactComponentProps } from '@package/snwit-helpers';
 
 export interface DesignerPanelProps extends ReactComponentProps {
   /**

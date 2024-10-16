@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box } from 'coral-system';
-import { logger } from '@music163/tango-helpers';
+import { logger } from '@package/snwit-helpers';
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;

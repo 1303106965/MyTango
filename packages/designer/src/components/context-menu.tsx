@@ -1,10 +1,10 @@
 import React from 'react';
 import { getWidget } from '../widgets';
 import { Menu, MenuProps } from 'antd';
-import { observer, useWorkspace } from '@music163/tango-context';
-import { ISelectedItemData, isString } from '@music163/tango-helpers';
+import { observer, useWorkspace } from '@package/snwit-context';
+import { ISelectedItemData, isString } from '@package/snwit-helpers';
 import { Box, css } from 'coral-system';
-import { IconFont } from '@music163/tango-ui';
+import { IconFont } from '@package/snwit-ui';
 
 const contextMenuStyle = css`
   .ant-dropdown-menu {

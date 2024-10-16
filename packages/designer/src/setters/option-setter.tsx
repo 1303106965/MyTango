@@ -1,6 +1,6 @@
-import { uuid } from '@music163/tango-helpers';
+import { uuid } from '@package/snwit-helpers';
 import React from 'react';
-import { FormItemComponentProps } from '@music163/tango-setting-form';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
 import { ListSetter, NewOptionFormFieldType } from './list-setter';
 
 const optionFormFields: NewOptionFormFieldType[] = [

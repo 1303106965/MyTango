@@ -1,4 +1,4 @@
-import { createContext } from '@music163/tango-helpers';
+import { createContext } from '@package/snwit-helpers';
 import type { DndQuery } from './dnd';
 
 export interface IDesignerContext<S = any> {

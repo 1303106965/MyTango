@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { Box } from 'coral-system';
 import { Button, Empty } from 'antd';
 import { PlayCircleOutlined } from '@ant-design/icons';
-import { InputCode, Panel, JsonView } from '@music163/tango-ui';
-import { isNil, logger, getValue } from '@music163/tango-helpers';
-import { code2value } from '@music163/tango-core';
+import { InputCode, Panel, JsonView } from '@package/snwit-ui';
+import { isNil, logger, getValue } from '@package/snwit-helpers';
+import { code2value } from '@package/snwit-core';
 
 export interface ServicePreviewProps {
   appContext?: any;

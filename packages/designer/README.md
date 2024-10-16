@@ -10,13 +10,13 @@ A source code based low-code designer from the NetEase Cloud Music Develop Team.
 Install the low-code designer
 
 ```bash
-npm install @music163/tango-designer
+npm install @package/snwit-designer
 ```
 
 Initialize the low-code designer engine
 
 ```js
-import { createEngine } form '@music163/tango-designer';
+import { createEngine } form '@package/snwit-designer';
 
 // init designer engine
 const engine = createEngine({
@@ -29,7 +29,7 @@ const engine = createEngine({
 Initialize the drag-and-drop engine
 
 ```js
-import { DndQuery } form '@music163/tango-designer';
+import { DndQuery } form '@package/snwit-designer';
 
 const sandboxQuery = new DndQuery({
   context: 'iframe',

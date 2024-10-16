@@ -1,5 +1,5 @@
 import { action, computed, makeObservable, observable } from 'mobx';
-import { isNil } from '@music163/tango-helpers';
+import { isNil } from '@package/snwit-helpers';
 import type { IFileConfig } from '../types';
 import { AbstractWorkspace } from './abstract-workspace';
 import { AbstractFile } from './abstract-file';

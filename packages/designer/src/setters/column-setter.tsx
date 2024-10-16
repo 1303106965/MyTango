@@ -2,7 +2,7 @@ import React from 'react';
 import { Switch } from 'antd';
 import { Box } from 'coral-system';
 import { FieldStringOutlined } from '@ant-design/icons';
-import { FormItemComponentProps } from '@music163/tango-setting-form';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
 import { ListSetter, NewOptionFormFieldType } from './list-setter';
 
 const defaultNewOptionValue = {

@@ -9,9 +9,9 @@ import {
   createContext,
   logger,
   upperCamelCase,
-} from '@music163/tango-helpers';
-import { CollapsePanel, IconFont, Search, Tabs } from '@music163/tango-ui';
-import { observer, useWorkspace } from '@music163/tango-context';
+} from '@package/snwit-helpers';
+import { CollapsePanel, IconFont, Search, Tabs } from '@package/snwit-ui';
+import { observer, useWorkspace } from '@package/snwit-context';
 import { QuestionCircleOutlined } from '@ant-design/icons';
 import { Button, Empty, Spin, Popover, TabsProps } from 'antd';
 import { getDragGhostElement } from '../helpers';
@@ -341,6 +341,7 @@ function MaterialGrid({ data }: MaterialProps) {
   const isLine = layout === 'line';
 
   const handleDragStart = (e: React.DragEvent) => {
+    debugger;
     e.dataTransfer.effectAllowed = 'move';
 
     workspace.dragSource.set({

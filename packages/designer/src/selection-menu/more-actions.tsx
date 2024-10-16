@@ -1,6 +1,6 @@
 import React from 'react';
-import { observer } from '@music163/tango-context';
-import { SelectAction } from '@music163/tango-ui';
+import { observer } from '@package/snwit-context';
+import { SelectAction } from '@package/snwit-ui';
 import { MoreOutlined } from '@ant-design/icons';
 import { Dropdown } from 'antd';
 import { ContextMenu } from '../components';

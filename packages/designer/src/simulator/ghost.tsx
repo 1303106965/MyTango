@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { observer, useWorkspace } from '@music163/tango-context';
+import { observer, useWorkspace } from '@package/snwit-context';
 import { DRAG_GHOST_ID } from '../helpers';
 
 const GhostWrapper = styled.div`

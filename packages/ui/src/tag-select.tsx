@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box } from 'coral-system';
 import { Tag } from 'antd';
-import { useControllableState, warning } from '@music163/tango-helpers';
+import { useControllableState, warning } from '@package/snwit-helpers';
 
 export interface TagSelectProps {
   /**

@@ -1,5 +1,5 @@
 import * as basePrototypes from '@music163/antd/prototypes';
-import type { IComponentPrototype, Dict } from '@music163/tango-helpers';
+import type { IComponentPrototype, Dict } from '@package/snwit-helpers';
 
 const sampleBlockCode = `
 <Section>

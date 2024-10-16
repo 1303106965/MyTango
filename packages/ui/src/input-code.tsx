@@ -6,7 +6,7 @@ import { CompletionContext } from '@codemirror/autocomplete';
 import { syntaxTree } from '@codemirror/language';
 import { linter, lintGutter } from '@codemirror/lint';
 import * as eslint from 'eslint-linter-browserify';
-import { getValue } from '@music163/tango-helpers';
+import { getValue } from '@package/snwit-helpers';
 
 const completePropertyAfter = ['PropertyName', '.', '?.'];
 const dontCompleteIn = [

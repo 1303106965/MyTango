@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { ActionSelect, InputCode } from '@music163/tango-ui';
-import { FormItemComponentProps } from '@music163/tango-setting-form';
+import { ActionSelect, InputCode } from '@package/snwit-ui';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
 import { Box } from 'coral-system';
 
 const options = [

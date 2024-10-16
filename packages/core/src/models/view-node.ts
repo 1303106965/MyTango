@@ -1,5 +1,5 @@
 import { JSXElement } from '@babel/types';
-import { Dict } from '@music163/tango-helpers';
+import { Dict } from '@package/snwit-helpers';
 import { cloneJSXElement, getJSXElementAttributes } from '../helpers';
 import { JsViewFile } from './js-view-file';
 import { AbstractViewNode, IViewNodeInitConfig } from './abstract-view-node';

@@ -1,8 +1,8 @@
 import React from 'react';
 import { Group } from 'coral-system';
-import { ToggleButton } from '@music163/tango-ui';
+import { ToggleButton } from '@package/snwit-ui';
 import { DesktopOutlined, MobileOutlined } from '@ant-design/icons';
-import { observer, useDesigner } from '@music163/tango-context';
+import { observer, useDesigner } from '@package/snwit-context';
 
 /**
  * @deprecated

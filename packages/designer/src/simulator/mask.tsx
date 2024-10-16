@@ -1,9 +1,9 @@
 import React from 'react';
 import cx from 'classnames';
 import styled from 'styled-components';
-import { DropMethod } from '@music163/tango-core';
-import { ElementBoundingType } from '@music163/tango-helpers';
-import { observer, useWorkspace } from '@music163/tango-context';
+import { DropMethod } from '@package/snwit-core';
+import { ElementBoundingType } from '@package/snwit-helpers';
+import { observer, useWorkspace } from '@package/snwit-context';
 
 const MaskWrapper = styled.div`
   position: absolute;

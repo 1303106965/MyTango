@@ -7,13 +7,13 @@
     "resolveJsonModule": true,
     "strictFunctionTypes": true,
     "paths": {
-      "@music163/tango-helpers": ["packages/helpers/src/index.ts"],
-      "@music163/tango-core": ["packages/core/src/index.ts"],
-      "@music163/tango-context": ["packages/context/src/index.ts"],
-      "@music163/tango-ui": ["packages/ui/src/index.ts"],
-      "@music163/tango-sandbox": ["packages/sandbox/src/index.ts"],
-      "@music163/tango-setting-form": ["packages/setting-form/src/index.ts"],
-      "@music163/tango-designer": ["packages/designer/src/index.ts"]
+      "@package/snwit-helpers": ["packages/helpers/src/index.ts"],
+      "@package/snwit-core": ["packages/core/src/index.ts"],
+      "@package/snwit-context": ["packages/context/src/index.ts"],
+      "@package/snwit-ui": ["packages/ui/src/index.ts"],
+      "@package/snwit-sandbox": ["packages/sandbox/src/index.ts"],
+      "@package/snwit-setting-form": ["packages/setting-form/src/index.ts"],
+      "@package/snwit-designer": ["packages/designer/src/index.ts"]
     }
   }
 }

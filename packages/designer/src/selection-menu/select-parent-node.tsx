@@ -1,6 +1,6 @@
 import React from 'react';
-import { useWorkspace, observer } from '@music163/tango-context';
-import { IconFont, SelectAction } from '@music163/tango-ui';
+import { useWorkspace, observer } from '@package/snwit-context';
+import { IconFont, SelectAction } from '@package/snwit-ui';
 
 export const SelectParentNodeAction = observer(() => {
   const workspace = useWorkspace();

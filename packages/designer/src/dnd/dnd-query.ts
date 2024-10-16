@@ -1,5 +1,5 @@
 import $, { Selector } from 'cash-dom';
-import { ISelectedItemData, MousePoint, SLOT } from '@music163/tango-helpers';
+import { ISelectedItemData, MousePoint, SLOT } from '@package/snwit-helpers';
 import {
   getElementData,
   getElementBoundingData,

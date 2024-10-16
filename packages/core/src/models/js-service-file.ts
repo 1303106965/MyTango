@@ -1,5 +1,5 @@
 import { action, computed, makeObservable, observable, toJS } from 'mobx';
-import { clone, Dict, logger } from '@music163/tango-helpers';
+import { clone, Dict, logger } from '@package/snwit-helpers';
 import {
   traverseServiceFile,
   updateServiceConfigToServiceFile,

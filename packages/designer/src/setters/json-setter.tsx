@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Box } from 'coral-system';
-import { SingleMonacoEditor } from '@music163/tango-ui';
-import { FormItemComponentProps } from '@music163/tango-setting-form';
+import { SingleMonacoEditor } from '@package/snwit-ui';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
 
 /**
  * JSON Setter

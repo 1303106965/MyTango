@@ -10,7 +10,7 @@ import {
   Dict,
   isWrappedCode,
   getCodeOfWrappedCode,
-} from '@music163/tango-helpers';
+} from '@package/snwit-helpers';
 
 // @see https://babeljs.io/docs/en/babel-parser#pluginss
 const babelParserConfig: ParserOptions = {

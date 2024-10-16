@@ -1,8 +1,8 @@
 import React, { useImperativeHandle, ForwardedRef, useRef, useState, useEffect } from 'react';
 import { Box } from 'coral-system';
-import { CodeSandbox, CodeSandboxProps } from '@music163/tango-sandbox';
-import { Dict, getValue, isFunction, logger, pick, setValue } from '@music163/tango-helpers';
-import { observer, useWorkspace, useDesigner } from '@music163/tango-context';
+import { CodeSandbox, CodeSandboxProps } from '@package/snwit-sandbox';
+import { Dict, getValue, isFunction, logger, pick, setValue } from '@package/snwit-helpers';
+import { observer, useWorkspace, useDesigner } from '@package/snwit-context';
 import { Simulator, Viewport } from '../simulator';
 import { useSandboxQuery } from '../context';
 import { DndQuery, useDnd } from '../dnd';

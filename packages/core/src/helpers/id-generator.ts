@@ -1,4 +1,4 @@
-import { camelCase } from '@music163/tango-helpers';
+import { camelCase } from '@package/snwit-helpers';
 
 type IdGeneratorOptionsType = { prefix?: string };
 /**

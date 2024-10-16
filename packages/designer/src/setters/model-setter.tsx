@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Box } from 'coral-system';
 import { Input, Tooltip } from 'antd';
-import { getValue, isFunction } from '@music163/tango-helpers';
-import { FormItemComponentProps } from '@music163/tango-setting-form';
+import { getValue, isFunction } from '@package/snwit-helpers';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
 import { MenuOutlined } from '@ant-design/icons';
-import { useWorkspace, useWorkspaceData } from '@music163/tango-context';
+import { useWorkspace, useWorkspaceData } from '@package/snwit-context';
 import { VariableTreeModal } from '../components';
 import { useSandboxQuery } from '../context';
 import { CODE_TEMPLATES } from '../helpers';

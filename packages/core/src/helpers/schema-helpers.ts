@@ -1,4 +1,4 @@
-import { Dict, parseDndId, uuid } from '@music163/tango-helpers';
+import { Dict, parseDndId, uuid } from '@package/snwit-helpers';
 
 // { id: 1, component, props: { id: 1 }, children: [ { id: 2, component } ] }
 export function deepCloneNode(obj: any, component?: string): any {

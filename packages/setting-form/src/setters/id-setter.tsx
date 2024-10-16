@@ -3,7 +3,7 @@ import { Input, InputProps, Tooltip } from 'antd';
 import { css, Box } from 'coral-system';
 import { FormItemComponentProps } from '../form-item';
 import { ExclamationCircleOutlined, ThunderboltOutlined } from '@ant-design/icons';
-import { Action } from '@music163/tango-ui';
+import { Action } from '@package/snwit-ui';
 
 const idInputStyle = css`
   > .ant-input-borderless {

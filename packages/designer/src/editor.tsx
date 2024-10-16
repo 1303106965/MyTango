@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useCallback } from 'react';
 import { Box } from 'coral-system';
-import { MultiEditor, MultiEditorProps } from '@music163/tango-ui';
-import { observer, useDesigner, useWorkspace } from '@music163/tango-context';
+import { MultiEditor, MultiEditorProps } from '@package/snwit-ui';
+import { observer, useDesigner, useWorkspace } from '@package/snwit-context';
 
 const ideConfig = {
   // disableFileOps: {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box } from 'coral-system';
-import { Tabs } from '@music163/tango-ui';
+import { Tabs } from '@package/snwit-ui';
 import InterfaceConfig from './interface-config';
 import ProxyConfig from './proxy-config';
 

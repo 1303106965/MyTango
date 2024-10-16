@@ -1,9 +1,9 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { Box } from 'coral-system';
-import { observer, useDesigner, useWorkspace } from '@music163/tango-context';
-import { IconFont, DragPanel } from '@music163/tango-ui';
+import { observer, useDesigner, useWorkspace } from '@package/snwit-context';
+import { IconFont, DragPanel } from '@package/snwit-ui';
 import { ComponentsPanel, ComponentsPanelProps } from '../sidebar';
-import { IComponentPrototype } from '@music163/tango-helpers';
+import { IComponentPrototype } from '@package/snwit-helpers';
 
 interface ComponentsPopoverProps {
   // 添加组件位置

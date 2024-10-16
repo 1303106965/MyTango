@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, HTMLCoralProps, css } from 'coral-system';
 import { Breadcrumb } from 'antd';
-import { observer, useWorkspace, useDesigner } from '@music163/tango-context';
+import { observer, useWorkspace, useDesigner } from '@package/snwit-context';
 
 const itemWrapperStyle = css`
   user-select: none;

@@ -1,4 +1,4 @@
-import { getValue, isNil, logger, setValue } from '@music163/tango-helpers';
+import { getValue, isNil, logger, setValue } from '@package/snwit-helpers';
 import type { IFileConfig } from '../types';
 import { formatCode } from '../helpers';
 import { AbstractWorkspace } from './abstract-workspace';

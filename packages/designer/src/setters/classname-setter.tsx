@@ -1,5 +1,5 @@
-import { FormItemComponentProps } from '@music163/tango-setting-form';
-import { ClassNameInput } from '@music163/tango-ui';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
+import { ClassNameInput } from '@package/snwit-ui';
 import React from 'react';
 
 export function ClassNameSetter({ value, onChange }: FormItemComponentProps<string>) {

@@ -1,9 +1,9 @@
 import React from 'react';
 import { Button } from 'antd';
 import { FileAddOutlined } from '@ant-design/icons';
-import { useBoolean } from '@music163/tango-helpers';
-import { Panel } from '@music163/tango-ui';
-import { observer, useWorkspace, useWorkspaceData } from '@music163/tango-context';
+import { useBoolean } from '@package/snwit-helpers';
+import { Panel } from '@package/snwit-ui';
+import { observer, useWorkspace, useWorkspaceData } from '@package/snwit-context';
 import { VariableTree } from '../components';
 import { CODE_TEMPLATES } from '../helpers';
 import { AddStoreForm } from '../components/variable-tree/add-store';

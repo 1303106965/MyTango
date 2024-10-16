@@ -8,7 +8,7 @@ import {
   logger,
   uniq,
   setValue,
-} from '@music163/tango-helpers';
+} from '@package/snwit-helpers';
 import {
   prototype2jsxElement,
   getFilepath,
@@ -752,6 +752,8 @@ export abstract class AbstractWorkspace extends EventTarget {
    * @returns
    */
   insertToNode(targetNodeId: string, sourceName: string | IComponentPrototype) {
+    console.log(targetNodeId, sourceName,'!!!!!!!!!!!!');
+    
     if (!targetNodeId || !sourceName) {
       return;
     }
@@ -879,7 +881,8 @@ export abstract class AbstractWorkspace extends EventTarget {
   dropNode() {
     const dragSource = this.dragSource;
     const dropTarget = dragSource.dropTarget;
-
+    console.log('wocaosinidema',dragSource,dropTarget);
+    
     if (!dragSource.prototype || !dropTarget.id) {
       // 无效的 drag source 或 drop target，提前退出
       logger.error('invalid dragSource or dropTarget');

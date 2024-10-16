@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Menu, Space } from 'antd';
 import { Box, css } from 'coral-system';
-import { Dict, isApplePlatform } from '@music163/tango-helpers';
+import { Dict, isApplePlatform } from '@package/snwit-helpers';
 
 const contextActionStyle = css`
   display: flex;

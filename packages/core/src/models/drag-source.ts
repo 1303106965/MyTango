@@ -1,5 +1,5 @@
 import { action, computed, makeObservable, observable } from 'mobx';
-import { ISelectedItemData } from '@music163/tango-helpers';
+import { ISelectedItemData } from '@package/snwit-helpers';
 import { DropTarget } from './drop-target';
 import { AbstractWorkspace } from './abstract-workspace';
 

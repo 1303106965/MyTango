@@ -3,7 +3,7 @@ import {
   isStoreVariablePath,
   parseServiceVariablePath,
   parseStoreVariablePath,
-} from '@music163/tango-helpers';
+} from '@package/snwit-helpers';
 import { inferFileType, getFilepath } from '../helpers';
 import { TangoFile } from './file';
 import { FileType } from '../types';

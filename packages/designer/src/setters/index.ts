@@ -1,4 +1,4 @@
-import { register, IFormItemCreateOptions } from '@music163/tango-setting-form';
+import { register, IFormItemCreateOptions } from '@package/snwit-setting-form';
 import { ActionListSetter } from './action-list-setter';
 import { ColumnSetter } from './column-setter';
 import { CssSetter } from './css-setter';
@@ -27,7 +27,7 @@ import {
 } from './style-setter';
 import { ChoiceSetter } from './choice-setter';
 import { ClassNameSetter } from './classname-setter';
-import { isValidExpressionCode } from '@music163/tango-core';
+import { isValidExpressionCode } from '@package/snwit-core';
 
 const codeValidate: IFormItemCreateOptions['validate'] = (value, field) => {
   if (!value) return;

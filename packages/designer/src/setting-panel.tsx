@@ -1,9 +1,9 @@
 import React from 'react';
 import { Box } from 'coral-system';
-import { SettingForm, FormModel, SettingFormProps } from '@music163/tango-setting-form';
-import { Panel } from '@music163/tango-ui';
-import { clone, Dict, parseDndId } from '@music163/tango-helpers';
-import { observer, useDesigner, useWorkspace } from '@music163/tango-context';
+import { SettingForm, FormModel, SettingFormProps } from '@package/snwit-setting-form';
+import { Panel } from '@package/snwit-ui';
+import { clone, Dict, parseDndId } from '@package/snwit-helpers';
+import { observer, useDesigner, useWorkspace } from '@package/snwit-context';
 import { registerBuiltinSetters } from './setters';
 
 let registered = false;

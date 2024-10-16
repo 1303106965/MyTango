@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, HTMLCoralProps } from 'coral-system';
-import { observer, useDesigner } from '@music163/tango-context';
-import { DesignerViewType } from '@music163/tango-core';
+import { observer, useDesigner } from '@package/snwit-context';
+import { DesignerViewType } from '@package/snwit-core';
 import cx from 'classnames';
 import { ComponentsPopover, FileErrorsOverlay } from './components';
 

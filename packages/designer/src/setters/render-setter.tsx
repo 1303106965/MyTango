@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ActionSelect, InputCode } from '@music163/tango-ui';
-import { FormItemComponentProps } from '@music163/tango-setting-form';
+import { ActionSelect, InputCode } from '@package/snwit-ui';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
 import { Box } from 'coral-system';
-import { Dict, IOptionItem } from '@music163/tango-helpers';
+import { Dict, IOptionItem } from '@package/snwit-helpers';
 import { getCallbackValue } from './code-setter';
 
 export interface RenderSetterProps {

@@ -1,14 +1,16 @@
 import React from 'react';
 import { Box, css } from 'coral-system';
-import { DropMethod } from '@music163/tango-core';
-import { observer, useWorkspace } from '@music163/tango-context';
+import { DropMethod } from '@package/snwit-core';
+import { observer, useWorkspace } from '@package/snwit-context';
 
 const insertionStyle = css`
   display: none;
   z-index: 1000;
   position: absolute;
   pointer-events: none;
-  transition: left 0.2s ease-out, top 0.2s ease-out;
+  transition:
+    left 0.2s ease-out,
+    top 0.2s ease-out;
 `;
 
 /**

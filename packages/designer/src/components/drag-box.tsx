@@ -8,6 +8,7 @@ type DragBoxProps = {
 
 export const DragBox = ({ children, index, onMove, ...rest }: DragBoxProps) => {
   const handleStartDrag = (ev: React.DragEvent) => {
+    debugger;
     ev.dataTransfer.setData('text', `${index}`);
   };
 

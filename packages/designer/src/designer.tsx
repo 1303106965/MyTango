@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { SystemProvider, extendTheme } from 'coral-system';
 import { ConfigProvider } from 'antd';
-import { TangoEngineProvider, ITangoEngineContext } from '@music163/tango-context';
+import { TangoEngineProvider, ITangoEngineContext } from '@package/snwit-context';
 import zhCN from 'antd/lib/locale/zh_CN';
 import { DesignerProvider, IDesignerContext } from './context';
 import defaultTheme from './themes/default';

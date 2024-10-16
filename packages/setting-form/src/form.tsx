@@ -8,8 +8,8 @@ import {
   filterTreeData,
   mapTreeData,
   Dict,
-} from '@music163/tango-helpers';
-import { Action, Search, Tabs } from '@music163/tango-ui';
+} from '@package/snwit-helpers';
+import { Action, Search, Tabs } from '@package/snwit-ui';
 import { SettingFormItem, register } from './form-item';
 import { FormModelProvider, FormVariableProvider } from './context';
 import { FormModel, FormModelOptionsType } from './form-model';

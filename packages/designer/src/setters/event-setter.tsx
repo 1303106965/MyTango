@@ -1,12 +1,12 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { css, Box, Text } from 'coral-system';
 import { AutoComplete, Input } from 'antd';
-import { ActionSelect } from '@music163/tango-ui';
-import { FormItemComponentProps } from '@music163/tango-setting-form';
-import { useWorkspace, useWorkspaceData } from '@music163/tango-context';
-import { Dict, wrapCode } from '@music163/tango-helpers';
+import { ActionSelect } from '@package/snwit-ui';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
+import { useWorkspace, useWorkspaceData } from '@package/snwit-context';
+import { Dict, wrapCode } from '@package/snwit-helpers';
 import { ExpressionPopover, getCallbackValue } from './code-setter';
-import { value2code } from '@music163/tango-core';
+import { value2code } from '@package/snwit-core';
 
 enum EventAction {
   NoAction = 'noAction',

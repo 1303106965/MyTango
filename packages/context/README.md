@@ -7,7 +7,7 @@
 install
 
 ```bash
-yarn add @music163/tango-context
+yarn add @package/snwit-context
 ```
 
 usage

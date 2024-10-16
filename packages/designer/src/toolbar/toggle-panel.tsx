@@ -1,5 +1,5 @@
 import React from 'react';
-import { observer, useDesigner } from '@music163/tango-context';
+import { observer, useDesigner } from '@package/snwit-context';
 import { Box } from 'coral-system';
 import {
   OpenPanelFilledLeftOutlined,
@@ -7,7 +7,7 @@ import {
   OpenPanelLeftOutlined,
   OpenPanelRightOutlined,
   ToggleButton,
-} from '@music163/tango-ui';
+} from '@package/snwit-ui';
 
 export const TogglePanelTool = observer(() => {
   const designer = useDesigner();

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Box, css, Text } from 'coral-system';
-import { observer, useDesigner, useWorkspace } from '@music163/tango-context';
+import { observer, useDesigner, useWorkspace } from '@package/snwit-context';
 import { CloseOutlined } from '@ant-design/icons';
 
 const errorMessageStyle = css`

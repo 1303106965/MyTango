@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import cx from 'classnames';
 import { Box, css } from 'coral-system';
 import { format } from 'date-fns';
-import { observer, useWorkspace } from '@music163/tango-context';
+import { observer, useWorkspace } from '@package/snwit-context';
 
 export const HistoryPanel = observer(() => {
   const { history } = useWorkspace();

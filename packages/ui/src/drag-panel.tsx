@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Box, Text, styled } from 'coral-system';
 import Draggable from 'react-draggable';
 import { CloseOutlined, HolderOutlined } from '@ant-design/icons';
-import { noop } from '@music163/tango-helpers';
+import { noop } from '@package/snwit-helpers';
 import { Popover, PopoverProps } from './popover';
 
 // Dragging over an iframe stops dragging when moving the mouse too fast #613

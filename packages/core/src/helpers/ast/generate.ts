@@ -3,7 +3,7 @@
  */
 import generator, { GeneratorOptions } from '@babel/generator';
 import * as t from '@babel/types';
-import { Dict, logger, wrapCode } from '@music163/tango-helpers';
+import { Dict, logger, wrapCode } from '@package/snwit-helpers';
 import { formatCode } from '../string';
 
 const defaultGeneratorOptions: GeneratorOptions = {

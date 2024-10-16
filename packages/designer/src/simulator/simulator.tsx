@@ -1,6 +1,6 @@
 import React from 'react';
 import { css, Box, HTMLCoralProps } from 'coral-system';
-import { observer, useDesigner } from '@music163/tango-context';
+import { observer, useDesigner } from '@package/snwit-context';
 
 export interface SimulatorProps {
   children?: React.ReactNode;

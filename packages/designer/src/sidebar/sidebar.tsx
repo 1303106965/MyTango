@@ -2,8 +2,8 @@ import React, { useMemo } from 'react';
 import cx from 'classnames';
 import { Box, Text, css, HTMLCoralProps } from 'coral-system';
 import { Badge } from 'antd';
-import { ReactComponentProps } from '@music163/tango-helpers';
-import { observer, useDesigner, useWorkspace } from '@music163/tango-context';
+import { ReactComponentProps } from '@package/snwit-helpers';
+import { observer, useDesigner, useWorkspace } from '@package/snwit-context';
 import { ResizableBox } from './resizable-box';
 import { getWidget } from '../widgets';
 
@@ -102,7 +102,6 @@ function BaseSidebarPanel({ panelWidth: defaultPanelWidth = 266, footer, childre
   if (designer.activeView !== 'design') {
     return null;
   }
-  console.log(items, '-----------------------------');
 
   return (
     <Box display="flex" flexShrink={0} css={sidebarStyle} className="SidebarPanel">

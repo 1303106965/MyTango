@@ -8,7 +8,7 @@ import {
   isWrappedCode,
   getCodeOfWrappedCode,
   wrapCodeWithJSXExpressionContainer,
-} from '@music163/tango-helpers';
+} from '@package/snwit-helpers';
 import { getRelativePath, isFilepath } from './string';
 import type { IImportDeclarationPayload, IImportSpecifierData } from '../types';
 import { code2expression } from './ast';

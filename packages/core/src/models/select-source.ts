@@ -1,4 +1,4 @@
-import { ISelectedItemData, MousePoint } from '@music163/tango-helpers';
+import { ISelectedItemData, MousePoint } from '@package/snwit-helpers';
 import { action, computed, makeObservable, observable, toJS } from 'mobx';
 import { AbstractWorkspace } from './abstract-workspace';
 import { IViewFile } from './interfaces';

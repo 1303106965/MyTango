@@ -5,7 +5,7 @@ import {
   MousePoint,
   ISelectedItemData,
   parseDndId,
-} from '@music163/tango-helpers';
+} from '@package/snwit-helpers';
 
 // -----------
 // CONSTANTS

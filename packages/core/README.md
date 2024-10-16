@@ -5,7 +5,7 @@
 ## 如何使用
 
 ```js
-import { createEngine } from '@music163/tango-core';
+import { createEngine } from '@package/snwit-core';
 
 const engine = createEngine();
 ```

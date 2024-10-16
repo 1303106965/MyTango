@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Box } from 'coral-system';
 import { Input, Radio } from 'antd';
-import { Dict, isValidUrl } from '@music163/tango-helpers';
-import { FormItemComponentProps } from '@music163/tango-setting-form';
-import { useWorkspaceData } from '@music163/tango-context';
+import { Dict, isValidUrl } from '@package/snwit-helpers';
+import { FormItemComponentProps } from '@package/snwit-setting-form';
+import { useWorkspaceData } from '@package/snwit-context';
 import { PickerSetter } from './picker-setter';
 
 const routerModeMap: Dict = {

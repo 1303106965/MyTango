@@ -1,4 +1,4 @@
-import { Dict } from '@music163/tango-helpers';
+import { Dict } from '@package/snwit-helpers';
 import {
   InsertChildPositionType,
   IImportSpecifierSourceData,

@@ -1,6 +1,6 @@
 import React from 'react';
-import { useDesigner, observer } from '@music163/tango-context';
-import { ContextAction } from '@music163/tango-ui';
+import { useDesigner, observer } from '@package/snwit-context';
+import { ContextAction } from '@package/snwit-ui';
 import { CodeOutlined } from '@ant-design/icons';
 
 export const ViewSourceContextAction = observer(() => {

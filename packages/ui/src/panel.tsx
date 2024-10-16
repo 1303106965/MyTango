@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import cx from 'classnames';
 import { css, Box, Text, HTMLCoralProps } from 'coral-system';
-import { merge } from '@music163/tango-helpers';
+import { merge } from '@package/snwit-helpers';
 
 export interface PanelProps extends Omit<HTMLCoralProps<'div'>, 'title'> {
   /**

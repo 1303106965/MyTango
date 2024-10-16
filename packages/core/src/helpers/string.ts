@@ -1,5 +1,5 @@
 import path from 'path';
-import { camelCase, upperCamelCase } from '@music163/tango-helpers';
+import { camelCase, upperCamelCase } from '@package/snwit-helpers';
 import { FileType } from './../types';
 
 /**
@@ -193,7 +193,7 @@ export function getRelativePath(sourceFile: string, targetFile: string) {
  * @example ../pages/index.js -- yes
  * @example ../components -- yes
  * @example /src/pages/index.js -- yes
- * @example @music163/tango-designer -- no
+ * @example @package/snwit-designer -- no
  * @param str
  */
 export function isFilepath(str: string) {

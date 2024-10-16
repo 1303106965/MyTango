@@ -1,6 +1,6 @@
 import React from 'react';
-import { useWorkspace, observer } from '@music163/tango-context';
-import { ContextAction } from '@music163/tango-ui';
+import { useWorkspace, observer } from '@package/snwit-context';
+import { ContextAction } from '@package/snwit-ui';
 import { CopyOutlined } from '@ant-design/icons';
 
 export const CopyNodeContextAction = observer(() => {

@@ -12,7 +12,7 @@ import {
   Dict,
   parseDndId,
   upperCamelCase,
-} from '@music163/tango-helpers';
+} from '@package/snwit-helpers';
 import { keyNode2value, jsxAttributeValueNode2value, node2value, node2code } from './generate';
 import {
   value2jsxAttributeValueNode,
