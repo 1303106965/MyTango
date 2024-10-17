@@ -341,7 +341,6 @@ function MaterialGrid({ data }: MaterialProps) {
   const isLine = layout === 'line';
 
   const handleDragStart = (e: React.DragEvent) => {
-    debugger;
     e.dataTransfer.effectAllowed = 'move';
 
     workspace.dragSource.set({

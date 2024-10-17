@@ -196,7 +196,6 @@ export function useDnd({
     if (!workspace.dragSource.data) {
       return;
     }
-
     const closetDropTargetData = sandboxQuery.getDraggableParentsData(
       e.target as HTMLElement,
       false,
@@ -230,11 +229,11 @@ export function useDnd({
     // 校验结点的拖拽规则
     if (closetDropTargetPrototype.rules) {
       const { canMoveIn } = closetDropTargetPrototype.rules;
-      console.log(canMoveIn,'&&&&&&&&&&&&&&&&&');
+      console.log(canMoveIn,workspace.dragSource.name,workspace,closetDropTargetPrototype,'&&&&&&&&&&&&&&&&&');
       
-      if (canMoveIn && !canMoveIn(workspace.dragSource.name)) {
-        return;
-      }
+      // if (canMoveIn && !canMoveIn(workspace.dragSource.name)) {
+      //   return;
+      // }
     }
     let nextState: ISelectedItemData;
     let nextMethod: DropMethod;
