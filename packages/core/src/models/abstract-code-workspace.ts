@@ -35,12 +35,12 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
   /**
    * 数据服务模块
    */
-  serviceModules: Record<string, JsServiceFile>;
+  // serviceModules: Record<string, JsServiceFile>;
 
   constructor(options: IWorkspaceInitConfig) {
     super(options);
     this.storeModules = {};
-    this.serviceModules = {};
+    // this.serviceModules = {};
     if (options?.files) {
       this.addFiles(options.files);
     }
@@ -92,7 +92,7 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
         break;
       case FileType.JsServiceFile:
         module = new JsServiceFile(this, props);
-        this.serviceModules[module.name] = module;
+        // this.serviceModules[module.name] = module;
         break;
       case FileType.JsStoreFile:
         module = new JsStoreFile(this, props);
@@ -122,8 +122,8 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
   addServiceFile(serviceName: string, code: string) {
     const filename = `/src/services/${serviceName}.js`;
     this.addFile(filename, code, FileType.JsServiceFile);
-    const indexServiceModule = this.serviceModules.index;
-    indexServiceModule?.addImportDeclaration(`./${serviceName}`, []).update();
+    // const indexServiceModule = this.serviceModules.index;
+    // indexServiceModule?.addImportDeclaration(`./${serviceName}`, []).update();
   }
 
   addStoreFile(storeName: string, code: string) {
@@ -199,66 +199,66 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
    * @param serviceKey `services.list` 或 `services.sub.list`
    * @returns
    */
-  getServiceFunction(serviceKey: string) {
-    const { name, moduleName } = parseServiceVariablePath(serviceKey);
-    if (!name) {
-      return;
-    }
+  // getServiceFunction(serviceKey: string) {
+  //   const { name, moduleName } = parseServiceVariablePath(serviceKey);
+  //   if (!name) {
+  //     return;
+  //   }
 
-    return {
-      name,
-      moduleName,
-      config: this.serviceModules[moduleName]?.serviceFunctions[name],
-    };
-  }
+  //   return {
+  //     name,
+  //     moduleName,
+  //     config: this.serviceModules[moduleName]?.serviceFunctions[name],
+  //   };
+  // }
 
   /**
    * 获取服务函数的列表
    * @returns 返回服务函数的列表 { [serviceKey: string]: Dict }
    */
-  listServiceFunctions() {
-    const ret: Record<string, Dict> = {};
-    Object.keys(this.serviceModules).forEach((moduleName) => {
-      const module = this.serviceModules[moduleName];
-      Object.keys(module.serviceFunctions).forEach((name) => {
-        const serviceKey = moduleName === 'index' ? name : [moduleName, name].join('.');
-        ret[serviceKey] = module.serviceFunctions[name];
-      });
-    });
-    return ret;
-  }
+  // listServiceFunctions() {
+  //   const ret: Record<string, Dict> = {};
+  //   Object.keys(this.serviceModules).forEach((moduleName) => {
+  //     const module = this.serviceModules[moduleName];
+  //     Object.keys(module.serviceFunctions).forEach((name) => {
+  //       const serviceKey = moduleName === 'index' ? name : [moduleName, name].join('.');
+  //       ret[serviceKey] = module.serviceFunctions[name];
+  //     });
+  //   });
+  //   return ret;
+  // }
 
   /**
    * 更新服务函数
    */
-  updateServiceFunction(serviceName: string, payload: Dict, moduleName = 'index') {
-    this.serviceModules[moduleName].updateServiceFunction(serviceName, payload).update();
-  }
+  // updateServiceFunction(serviceName: string, payload: Dict, moduleName = 'index') {
+  //   this.serviceModules[moduleName].updateServiceFunction(serviceName, payload).update();
+  // }
 
   /**
    * 新增服务函数，支持批量添加
    */
-  addServiceFunction(name: string, config: Dict, moduleName = 'index') {
-    this.serviceModules[moduleName]?.addServiceFunction(name, config).update();
-  }
+  // addServiceFunction(name: string, config: Dict, moduleName = 'index') {
+  //   this.serviceModules[moduleName]?.addServiceFunction(name, config).update();
+  // }
 
-  addServiceFunctions(configs: Dict<Dict>, modName = 'index') {
-    this.serviceModules[modName]?.addServiceFunctions(configs).update();
-  }
+  // addServiceFunctions(configs: Dict<Dict>, modName = 'index') {
+  //   this.serviceModules[modName]?.addServiceFunctions(configs).update();
+  // }
 
   /**
    * 删除服务函数
    * @param name
    */
-  removeServiceFunction(serviceKey: string) {
-    const { moduleName, name } = parseServiceVariablePath(serviceKey);
-    this.serviceModules[moduleName]?.deleteServiceFunction(name).update();
-  }
+  // removeServiceFunction(serviceKey: string) {
+  //   const { moduleName, name } = parseServiceVariablePath(serviceKey);
+  //   this.serviceModules[moduleName]?.deleteServiceFunction(name).update();
+  // }
 
   /**
    * 更新服务的基础配置
    */
-  updateServiceBaseConfig(config: Dict, moduleName = 'index') {
-    this.serviceModules[moduleName]?.updateBaseConfig(config).update();
-  }
+  // updateServiceBaseConfig(config: Dict, moduleName = 'index') {
+  //   this.serviceModules[moduleName]?.updateBaseConfig(config).update();
+  // }
 }

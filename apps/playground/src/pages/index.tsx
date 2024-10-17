@@ -34,30 +34,30 @@ const menuData = {
       items: [
         'Button',
         'Section',
-        'Columns',
-        'Column',
+        // 'Columns',
+        // 'Column',
         'Box',
         'Text',
-        'Space',
-        'Typography',
-        'Title',
-        'Paragraph',
-        'Table',
-        'Each',
+        // 'Space',
+        // 'Typography',
+        // 'Title',
+        // 'Paragraph',
+        // 'Table',
+        // 'Each',
       ],
     },
-    {
-      title: '输入',
-      items: ['Input', 'InputNumber', 'Select'],
-    },
-    {
-      title: 'Formily表单',
-      items: ['FormilyForm', 'FormilyFormItem', 'FormilySubmit', 'FormilyReset'],
-    },
-    {
-      title: '数据展示',
-      items: ['Comment'],
-    },
+    // {
+    //   title: '输入',
+    //   items: ['Input', 'InputNumber', 'Select'],
+    // },
+    // {
+    //   title: 'Formily表单',
+    //   items: ['FormilyForm', 'FormilyFormItem', 'FormilySubmit', 'FormilyReset'],
+    // },
+    // {
+    //   title: '数据展示',
+    //   items: ['Comment'],
+    // },
   ],
 };
 

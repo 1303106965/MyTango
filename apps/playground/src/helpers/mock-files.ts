@@ -161,8 +161,6 @@ import {
   Table,
 } from "@music163/antd";
 import { Space } from "@music163/antd";
-import { LocalButton } from "../components";
-import { OutButton } from "../components";
 
 class App extends React.Component {
   render() {
@@ -236,12 +234,6 @@ registerComponentPrototype({
     { name: 'color', title: '文本色', setter: 'colorSetter'  },
   ],
 });
-`;
-
-const componentsEntryCode = `
-export { default as LocalButton } from './button';
-export { default as LocalInput } from './input';
-export { default as OutButton } from './out-button';
 `;
 
 const storeApp = `
@@ -344,10 +336,6 @@ export const sampleFiles = [
   { filename: '/src/index.js', code: entryCode },
   { filename: '/src/pages/list.js', code: viewHomeCode },
   { filename: '/src/pages/detail.js', code: emptyPageCode },
-  { filename: '/src/components/button.js', code: componentsButtonCode },
-  { filename: '/src/components/out-button.js', code: outButtonCode },
-  { filename: '/src/components/input.js', code: componentsInputCode },
-  { filename: '/src/components/index.js', code: componentsEntryCode },
   { filename: '/src/routes.js', code: routesCode },
   { filename: '/src/stores/index.js', code: storeIndexCode },
   { filename: '/src/stores/app.js', code: storeApp },
