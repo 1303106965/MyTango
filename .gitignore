@@ -10,3 +10,4 @@ coverage/
 .log
 .eslintcache
 *.pem
+yarn.lock
