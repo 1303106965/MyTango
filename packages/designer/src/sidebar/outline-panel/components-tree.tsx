@@ -147,6 +147,7 @@ export const ComponentsTree: React.FC<ComponentsTreeProps> = observer(
     const [contextMenuOpen, setContextMenuOpen] = useState(false);
 
     const handleSelect = (keys: React.Key[]) => {
+      debugger;
       const slotKey = keys?.[0] as string;
       const data = sandboxQuery.getDraggableParentsData(buildQueryBySlotId(slotKey), true);
       if (data && data.id) {
@@ -198,7 +199,6 @@ export const ComponentsTree: React.FC<ComponentsTreeProps> = observer(
             onExpand={(keys) => setExpandedKeys(keys as string[])}
             draggable
             onDragStart={(data) => {
-              debugger;
               const prototype = workspace.componentPrototypes.get(data.node.component);
               if (!prototype) {
                 return;

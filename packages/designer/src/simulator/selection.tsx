@@ -177,7 +177,7 @@ function SelectionBox({ showActions, actions, data }: SelectionBoxProps) {
                 <HolderOutlined
                   draggable
                   onDragStart={(e) => {
-                    debugger;
+                    // debugger;
                     e.dataTransfer.effectAllowed = 'move';
                     workspace.dragSource.set(data);
                     const ghost = getDragGhostElement();

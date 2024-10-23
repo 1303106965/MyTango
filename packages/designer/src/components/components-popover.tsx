@@ -57,6 +57,7 @@ export const ComponentsPopover = observer(
 
     const handleSelect = useCallback(
       (name: string) => {
+        console.log(type, workspace, '选中回调');
         switch (type) {
           case 'before':
             workspace.insertBeforeSelectedNode(name);
