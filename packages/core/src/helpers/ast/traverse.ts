@@ -218,7 +218,7 @@ export function appendChildToJSXElement(
   newNode: t.JSXElement,
   position: InsertChildPositionType,
 ) {
-  debugger
+  // debugger
   traverse(ast, {
     JSXElement(path) {
       if (isJSXElementById(path.node, targetJSXElementNodeId)) {

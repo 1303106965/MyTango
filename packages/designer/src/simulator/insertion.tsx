@@ -20,6 +20,7 @@ export const InsertionPrompt = observer(() => {
   const workspace = useWorkspace();
   const dragSource = workspace.dragSource;
   const dropTarget = dragSource.dropTarget;
+  console.log(dropTarget, 'dropTarget-------------');
 
   if (!dragSource.isDragging || !dropTarget.bounding) {
     // 没有拖拽，或没有着陆点的轮廓信息，不渲染

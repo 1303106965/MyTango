@@ -326,15 +326,15 @@ export const Sandbox = observer(
         ? combinedSandboxRef.current?.previewSandbox
         : combinedSandboxRef.current?.designSandbox;
     }
+    console.log(mode, designer, '?????????????');
 
     const onViewChange = (data: any, { isActive }: ISandboxEventHandlerConfig) => {
+      console.log(mode, designer, '-----------------');
       if (isActive) {
         navigatorRef.current.changeRelativeUrl(data?.pathname + data?.search);
       }
     };
     const onMessage = (data: any, config: any = {}) => {
-      console.log(workspace, 'caonima ');
-
       const { sandboxQuery, isActive } = config;
       if (data.type === 'start' && isActive) {
         // 每次沙箱重新渲染前记住 iframe 内的 scrollTop
