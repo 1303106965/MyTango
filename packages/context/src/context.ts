@@ -113,8 +113,8 @@ export const useWorkspaceData = () => {
   }));
 
   let actionVariables: IVariableTreeNode[] = [
-    buildVariableOptions('数据模型', '$stores', storeActionVariables),
-    buildVariableOptions('服务函数', '$services', serviceVariables),
+    buildVariableOptions('变量数据', '$stores', storeActionVariables),
+    // buildVariableOptions('服务函数', '$services', serviceVariables),
   ];
 
   if (ctx.config?.customActionVariables) {
@@ -123,8 +123,8 @@ export const useWorkspaceData = () => {
 
   let expressionVariables: IVariableTreeNode[] = [
     buildVariableOptions('当前页面组件实例', '$pageStore', pageStoreVariables),
-    buildVariableOptions('数据模型', '$stores', storeVariables),
-    buildVariableOptions('服务函数', '$services', serviceVariables),
+    buildVariableOptions('变量数据', '$stores', storeVariables),
+    // buildVariableOptions('服务函数', '$services', serviceVariables),
   ];
   if (ctx.config?.customExpressionVariables) {
     expressionVariables = expressionVariables.concat(ctx.config?.customExpressionVariables);

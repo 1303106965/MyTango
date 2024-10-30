@@ -2397,7 +2397,7 @@
 
 "@music163/antd@https://sanbox.snwit.com/antd/antd/pack.tar":
   version "0.2.10"
-  resolved "https://sanbox.snwit.com/antd/antd/pack.tar#99b4eadfac25615f006c3e358c1fd1cb342b4e8a"
+  resolved "https://sanbox.snwit.com/antd/antd/pack.tar#d0884c0eacd98e5cba18cc0ee757c9010db22b9a"
   dependencies:
     "@music163/formily" "^0.2.4"
     "@music163/foundation" "^0.2.3"

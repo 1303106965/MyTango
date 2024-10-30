@@ -39,6 +39,8 @@ const menuData = {
         // 'Column',
         'Box',
         'Text',
+        'List',
+        // 'View',
         // 'Space',
         // 'Typography',
         // 'Title',

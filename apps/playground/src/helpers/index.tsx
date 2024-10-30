@@ -15,32 +15,32 @@ import { ToggleButton } from '@package/snwit-ui';
 export * from './mock-files';
 
 export const bootHelperVariables: IVariableTreeNode[] = [
-  {
-    key: '$helpers',
-    title: '工具函数',
-    children: [
-      {
-        title: '设置变量值',
-        key: '() => tango.setStoreValue("variableName", "variableValue")',
-        type: 'function',
-        help: '设置状态值，tango.setStoreValue("variableName", "variableValue")',
-      },
-      {
-        title: '获取变量值',
-        key: '() => tango.getStoreValue("variableName")',
-        type: 'function',
-        help: '获取状态值',
-      },
-      { title: '打开弹窗', key: '() => tango.openModal("")', type: 'function' },
-      { title: '关闭弹窗', key: '() => tango.closeModal("")', type: 'function' },
-      { title: '切换路由', key: '() => tango.navigateTo("/")', type: 'function' },
-      {
-        title: '拷贝到剪贴板',
-        key: '() => tango.copyToClipboard("hello")',
-        type: 'function',
-      },
-    ],
-  },
+  // {
+  //   key: '$helpers',
+  //   title: '工具函数',
+  //   children: [
+  //     {
+  //       title: '设置变量值',
+  //       key: '() => tango.setStoreValue("variableName", "variableValue")',
+  //       type: 'function',
+  //       help: '设置状态值，tango.setStoreValue("variableName", "variableValue")',
+  //     },
+  //     {
+  //       title: '获取变量值',
+  //       key: '() => tango.getStoreValue("variableName")',
+  //       type: 'function',
+  //       help: '获取状态值',
+  //     },
+  //     { title: '打开弹窗', key: '() => tango.openModal("")', type: 'function' },
+  //     { title: '关闭弹窗', key: '() => tango.closeModal("")', type: 'function' },
+  //     { title: '切换路由', key: '() => tango.navigateTo("/")', type: 'function' },
+  //     {
+  //       title: '拷贝到剪贴板',
+  //       key: '() => tango.copyToClipboard("hello")',
+  //       type: 'function',
+  //     },
+  //   ],
+  // },
 ];
 
 // 注册自定义 setter

@@ -106,13 +106,13 @@ export default routes;
 
 const storeIndexCode = `
 export { default as app } from './app';
-export { default as counter } from './counter';
+// export { default as counter } from './counter';
 `;
 
 const entryCode = `
 import { runApp } from '@music163/tango-boot';
 import routes from './routes';
-import './services';
+// import './services';
 import './stores';
 import './index.less';
 
@@ -243,19 +243,6 @@ export default defineStore({
   title: 'Page Title',
 
   array: [1, 2, 3],
-
-  test: function() {
-    console.log('test');
-  },
-
-  submitForm: function(event) {
-    event.preventDefault();
-    const formData = new FormData(event.target);
-    const username = formData.get("username");
-    const password = formData.get("password");
-    const role = formData.get("role");
-    console.log("Submitted Data:", { username, password, role });
-  }
 }, 'app');
 `;
 
@@ -339,9 +326,9 @@ export const sampleFiles = [
   { filename: '/src/routes.js', code: routesCode },
   { filename: '/src/stores/index.js', code: storeIndexCode },
   { filename: '/src/stores/app.js', code: storeApp },
-  { filename: '/src/stores/counter.js', code: storeCounter },
-  { filename: '/src/services/index.js', code: serviceCode },
-  { filename: '/src/services/sub.js', code: subServiceCode },
+  // { filename: '/src/stores/counter.js', code: storeCounter },
+  // { filename: '/src/services/index.js', code: serviceCode },
+  // { filename: '/src/services/sub.js', code: subServiceCode },
   { filename: '/src/utils/index.js', code: helperCode },
 ];
 

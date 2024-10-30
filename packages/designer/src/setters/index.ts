@@ -14,6 +14,7 @@ import { OptionSetter } from './option-setter';
 import { PickerSetter } from './picker-setter';
 import { RenderSetter } from './render-setter';
 import { RouterSetter } from './router-setter';
+import { SelStoreSetter } from './selstore-setter';
 import {
   SpacingSetter,
   ColorSetter,
@@ -95,6 +96,10 @@ export const BUILT_IN_SETTERS: IFormItemCreateOptions[] = [
   {
     name: 'enumSetter',
     component: EnumSetter,
+  },
+  {
+    name: 'SelStoreSetter',
+    component: SelStoreSetter,
   },
   {
     name: 'eventSetter',

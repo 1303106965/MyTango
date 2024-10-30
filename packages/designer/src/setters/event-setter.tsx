@@ -6,6 +6,7 @@ import { FormItemComponentProps } from '@package/snwit-setting-form';
 import { useWorkspace, useWorkspaceData } from '@package/snwit-context';
 import { Dict, wrapCode } from '@package/snwit-helpers';
 import { ExpressionPopover, getCallbackValue } from './code-setter';
+import { SelStoreSetter } from './selstore-setter';
 import { value2code } from '@package/snwit-core';
 
 enum EventAction {
@@ -15,6 +16,7 @@ enum EventAction {
   OpenModal = 'openModal',
   CloseModal = 'closeModal',
   NavigateTo = 'navigateTo',
+  SetStoreValue = 'setStoreValue',
 }
 
 const wrapperStyle = css`
@@ -33,15 +35,16 @@ export type EventSetterProps = FormItemComponentProps<string>;
 export function EventSetter(props: EventSetterProps) {
   const { value, onChange, modalTitle, modalTip, template } = props;
   const [type, setType] = useState<EventAction>(); // 事件类型
-  const [temp, setTemp] = useState(''); // 二级暂存值
+  const [temp, setTemp] = useState<any>(''); // 二级暂存值
   const { actionVariables, routeOptions } = useWorkspaceData();
   const workspace = useWorkspace();
   const modalOptions = workspace.activeViewModule.listModals() || [];
-
   const code = value2code(value);
 
   const handleChange = useCallback<FormItemComponentProps['onChange']>(
     (nextValue: any, ...args) => {
+      console.log(nextValue, '-=-=-=-=-=-=-=-=-=-=');
+
       if (!nextValue) {
         onChange(undefined);
       }
@@ -55,26 +58,27 @@ export function EventSetter(props: EventSetterProps) {
     () => [
       { label: '无动作', value: EventAction.NoAction },
       { label: '打印事件', value: EventAction.ConsoleLog },
-      {
-        label: (
-          <ExpressionPopover
-            title={modalTitle}
-            subTitle={modalTip}
-            value={value}
-            template={template}
-            onOk={(nextValue) => {
-              handleChange(nextValue);
-            }}
-            dataSource={actionVariables}
-          >
-            <Text>绑定 JS 表达式</Text>
-          </ExpressionPopover>
-        ),
-        value: EventAction.BindExpression,
-      },
+      // {
+      //   label: (
+      //     <ExpressionPopover
+      //       title={modalTitle}
+      //       subTitle={modalTip}
+      //       value={value}
+      //       template={template}
+      //       onOk={(nextValue) => {
+      //         handleChange(nextValue);
+      //       }}
+      //       dataSource={actionVariables}
+      //     >
+      //       <Text>绑定 JS 表达式</Text>
+      //     </ExpressionPopover>
+      //   ),
+      //   value: EventAction.BindExpression,
+      // },
       { label: '打开页面', value: EventAction.NavigateTo },
-      { label: '打开弹窗', value: EventAction.OpenModal },
-      { label: '关闭弹窗', value: EventAction.CloseModal },
+      { label: '设置变量', value: EventAction.SetStoreValue },
+      // { label: '打开弹窗', value: EventAction.OpenModal },
+      // { label: '关闭弹窗', value: EventAction.CloseModal },
     ],
     [modalTitle, value, actionVariables, template, handleChange],
   );
@@ -143,6 +147,20 @@ export function EventSetter(props: EventSetterProps) {
           }}
         />
       )}
+      {type === EventAction.SetStoreValue && (
+        <SelStoreSetter
+          options={modalOptions}
+          value={temp}
+          onChange={setTemp}
+          setValueHandle={() => {
+            if (temp) {
+              console.log(temp, '-=-=-=-=-=-=-[][][[][][][][]');
+
+              handleChange(getExpressionValue(type, temp));
+            }
+          }}
+        />
+      )}
     </Box>
   );
 }
@@ -152,11 +170,15 @@ const handlerMap: Dict = {
   [EventAction.OpenModal]: 'tango.openModal',
   [EventAction.CloseModal]: 'tango.closeModal',
   [EventAction.NavigateTo]: 'tango.navigateTo',
+  [EventAction.SetStoreValue]: 'tango.setStoreValue',
 };
 
-function getExpressionValue(type: EventAction, value = '') {
+function getExpressionValue(type: EventAction, value: any = '') {
   const handler = handlerMap[type];
   if (handler) {
+    if (handler === 'tango.setStoreValue') {
+      return getCallbackValue(`${handler}("app.title","${value?.varValue}");`);
+    }
     return getCallbackValue(`${handler}("${value}");`);
   }
 }
