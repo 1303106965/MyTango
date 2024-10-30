@@ -26,6 +26,7 @@ import {
   createFromIconfontCN,
 } from '@ant-design/icons';
 import { Action, PackageOutlined } from '@package/snwit-ui';
+import { setupExpoProject } from '../../setupExpoProject';
 
 const menuData = {
   common: [
@@ -100,8 +101,13 @@ createFromIconfontCN({
 export default function App() {
   const [showNewPageModal, setShowNewPageModal] = useState(false);
   const [form] = Form.useForm();
-  const publishApk = () => {
-    console.log(workspace.listFiles(), '-=======-=-=');
+  const publishApk = async () => {
+    let projectFiles = workspace.listFiles();
+    await fetch('http://localhost:3001/create-expo-project', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ projectFiles }),
+    });
   };
   return (
     <Designer

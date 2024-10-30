@@ -77,10 +77,11 @@ export function SelStoreSetter(props: SelStoreSetterProps) {
   useEffect(() => {
     setSelVar(valueProp.storeVar);
     setVarValue(valueProp.varValue);
+    setValueHandle();
   }, [valueProp]);
   const submitConfig = (e: any) => {
+    // @ts-ignore
     onChange({ func: 'SetStoreValue', storeVar: selVar, varValue: varValue });
-    setValueHandle();
   };
   return (
     <div className="ExpressionSetter">
