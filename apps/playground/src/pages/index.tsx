@@ -107,12 +107,12 @@ export default function App() {
   const publishApk = async () => {
     let projectFiles = workspace.listFiles();
     console.log(projectFiles);
-
-    // await fetch('http://localhost:3001/create-expo-project', {
-    //   method: 'POST',
-    //   headers: { 'Content-Type': 'application/json' },
-    //   body: JSON.stringify({ projectFiles }),
-    // });
+    setModalVisible(true);
+    await fetch('http://localhost:3001/create-expo-project', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ projectFiles: projectFiles /* 传入的文件数据 */ }),
+    }).catch((error) => console.error('请求失败', error));
   };
 
   const CreateExpoProjectModal = ({ visible, onClose }: any) => {
@@ -122,11 +122,17 @@ export default function App() {
     useEffect(() => {
       if (!visible) return;
 
-      const eventSource = new EventSource('http://localhost:3001/create-expo-project');
-
+      const eventSource = new EventSource('http://localhost:3001/event-stream');
+      eventSource.onerror = (event) => {
+        console.error('EventSource failed:', event);
+        message.error('连接失败，请稍后重试。');
+        eventSource.close();
+        onClose();
+      };
       eventSource.onmessage = (event) => {
         const data = JSON.parse(event.data);
         setStatusMessage(data.message);
+        console.log(data, '-=-=-=-=-=');
 
         if (data.step === 'create') {
           setCurrent(1);
@@ -150,7 +156,7 @@ export default function App() {
     }, [visible, onClose]);
 
     return (
-      <Modal title="创建 Expo 项目" visible={visible} onCancel={onClose} footer={null}>
+      <Modal title="发布安卓应用" visible={visible} onCancel={onClose} footer={null}>
         <Steps direction="vertical" current={current}>
           <Step title="初始化" description="准备创建 Expo 项目" />
           <Step title="创建项目" description={current >= 1 ? statusMessage : '等待中...'} />
