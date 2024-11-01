@@ -35,8 +35,8 @@ export interface FormItemProps extends IComponentProp {
 }
 
 export interface FormItemComponentProps<T = any> {
-  value?: T;
-  onChange: (value: T, detail?: ISetterOnChangeCallbackDetail) => void;
+  value?: any;
+  onChange: (value: any, detail?: ISetterOnChangeCallbackDetail) => void;
   readOnly?: boolean;
   disabled?: boolean;
   status?: InputProps['status'];
@@ -215,6 +215,8 @@ export function createFormItem(options: IFormItemCreateOptions) {
       value: setterValue,
       defaultValue,
       onChange(value, detail = {}) {
+        console.log(value, 'hahahahhahaahahha');
+
         if ((setterType === 'code' || isCodeSetter) && isString(value) && value) {
           detail.rawCode = value; // 在 detail 中记录原始的 code
           value = wrapCode(value);
@@ -273,7 +275,6 @@ export function createFormItem(options: IFormItemCreateOptions) {
     const showToggleCodeButton = getShowToggleCodeButton(
       disableSwitchExpressionSetter || disableVariableSetter,
     );
-
     return (
       <FormControl
         visible={getVisible(model)}
@@ -308,7 +309,6 @@ export function createFormItem(options: IFormItemCreateOptions) {
 
 // 已注册的 setter 查找表
 const REGISTERED_FORM_ITEM_MAP: Record<string, ReturnType<typeof createFormItem>> = {};
-
 /**
  * 获取已注册的 setter
  * @param name

@@ -125,7 +125,9 @@ export class DndQuery {
   }
 
   getDraggableParents(selector: Selector) {
-    const closestElement = this.get(selector).closest(DRAGGABLE_SELECTOR).get(0);
+    const debu1 = this.get(selector);
+    const debu2 = debu1.closest(DRAGGABLE_SELECTOR)
+    const closestElement = debu2.get(0);
     const parents = this.get(selector).parents(DRAGGABLE_SELECTOR).get();
 
     // 对于只有一层结构的组件，需要额外将自身加到列表里

@@ -74,6 +74,8 @@ export function useDnd({
   let upListener: any;
 
   const onMouseDown = (e: React.MouseEvent) => {
+    console.log(e,'down$$$$$$$$$$$$$$');
+    
     if (designer.isPreview) {
       return;
     }
@@ -131,6 +133,8 @@ export function useDnd({
   };
 
   const onClick = (e: React.MouseEvent) => {
+    console.log(e,'click!!!!!!!!!!!!!!!!!!!');
+    
     if (designer.showContextMenu) {
       designer.toggleContextMenu(false);
     }
@@ -143,7 +147,7 @@ export function useDnd({
   };
 
   const onDragStart = (e: React.DragEvent) => {
-    debugger;
+    // debugger;
     e.dataTransfer.effectAllowed = 'move';
     const dragSourceData = sandboxQuery.getDraggableParentsData(e.target as HTMLElement, false);
     if (!dragSourceData || !dragSourceData.name) {
@@ -228,9 +232,7 @@ export function useDnd({
 
     // 校验结点的拖拽规则
     if (closetDropTargetPrototype.rules) {
-      const { canMoveIn } = closetDropTargetPrototype.rules;
-      console.log(canMoveIn,workspace.dragSource.name,workspace,closetDropTargetPrototype,'&&&&&&&&&&&&&&&&&');
-      
+      const { canMoveIn } = closetDropTargetPrototype.rules;      
       // if (canMoveIn && !canMoveIn(workspace.dragSource.name)) {
       //   return;
       // }

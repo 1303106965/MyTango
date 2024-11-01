@@ -87,24 +87,24 @@ export const useWorkspaceData = () => {
     });
   });
 
-  // Object.values(workspace.serviceModules).forEach((file) => {
-  //   const prefix = file.name !== 'index' ? `services.${file.name}` : 'services';
-  //   serviceVariables.push({
-  //     title: file.name,
-  //     key: prefix,
-  //     selectable: false,
-  //     showAddButton: true,
-  //     children: Object.entries(file.serviceFunctions || {}).map(([key, value]) => {
-  //       const title = value.description ? `${key}(${value.description})` : key;
-  //       return {
-  //         title,
-  //         key: [prefix, key].join('.'),
-  //         type: 'function',
-  //         showRemoveButton: true,
-  //       };
-  //     }),
-  //   });
-  // });
+  Object.values(workspace.serviceModules).forEach((file) => {
+    const prefix = file.name !== 'index' ? `services.${file.name}` : 'services';
+    serviceVariables.push({
+      title: file.name,
+      key: prefix,
+      selectable: false,
+      showAddButton: true,
+      children: Object.entries(file.serviceFunctions || {}).map(([key, value]) => {
+        const title = value.description ? `${key}(${value.description})` : key;
+        return {
+          title,
+          key: [prefix, key].join('.'),
+          type: 'function',
+          showRemoveButton: true,
+        };
+      }),
+    });
+  });
 
   // 路由选项列表
   const routeOptions = workspace.pages?.map((item) => ({
@@ -113,8 +113,8 @@ export const useWorkspaceData = () => {
   }));
 
   let actionVariables: IVariableTreeNode[] = [
-    buildVariableOptions('数据模型', '$stores', storeActionVariables),
-    buildVariableOptions('服务函数', '$services', serviceVariables),
+    buildVariableOptions('变量数据', '$stores', storeActionVariables),
+    // buildVariableOptions('服务函数', '$services', serviceVariables),
   ];
 
   if (ctx.config?.customActionVariables) {
@@ -123,8 +123,8 @@ export const useWorkspaceData = () => {
 
   let expressionVariables: IVariableTreeNode[] = [
     buildVariableOptions('当前页面组件实例', '$pageStore', pageStoreVariables),
-    buildVariableOptions('数据模型', '$stores', storeVariables),
-    buildVariableOptions('服务函数', '$services', serviceVariables),
+    buildVariableOptions('变量数据', '$stores', storeVariables),
+    // buildVariableOptions('服务函数', '$services', serviceVariables),
   ];
   if (ctx.config?.customExpressionVariables) {
     expressionVariables = expressionVariables.concat(ctx.config?.customExpressionVariables);

@@ -41,6 +41,8 @@ export const jsonValueValidate = (value: string) => {
  * @returns
  */
 export function getCallbackValue(value: string, template?: string) {
+  console.log(value, 'caonima');
+
   if (!value) {
     return;
   }
@@ -77,7 +79,7 @@ export function CodeSetter(props: CodeSetterProps) {
     modalTip,
     autoCompleteOptions,
     template,
-    placeholder = '在这里输入代码',
+    placeholder = '请输入文本',
     value: valueProp,
     status,
     allowClear = true,
@@ -233,7 +235,6 @@ export function ExpressionPopover({
   useEffect(() => {
     setExp(value);
   }, [value]);
-
   return (
     <DragPanel
       width={700}

@@ -96,7 +96,6 @@ function useSandbox({
     prev[filename] = { code };
     return prev;
   }, {});
-  console.log(files, workspace.entry, 'files, workspace.entry-=-=');
 
   files = fixSandboxFiles(files, workspace.entry);
   if (filesFormatter) {
@@ -196,7 +195,6 @@ const DesignSandbox = observer(
       ...rest,
     });
 
-    console.log('sandboxProps', sandboxProps, 'rest:', rest);
     return (
       <Box display={display} width="100%" height="100%">
         <CodeSandbox ref={ref} iframeId={DESIGN_SANDBOX_ID} {...sandboxProps} {...rest} />
@@ -314,7 +312,7 @@ export const Sandbox = observer(
     navigatorExtra,
     ...props
   }: SandboxProps) => {
-    const bundlerUrl = bundlerURL ?? 'https://codesandbox.fn.netease.com';
+    const bundlerUrl = bundlerURL;
     const lastScrollTopRef = useRef<number>();
     const sandboxRef = useRef<CodeSandbox>(null);
     const combinedSandboxRef = useRef<CombinedSandboxRef>(null);
@@ -328,8 +326,10 @@ export const Sandbox = observer(
         ? combinedSandboxRef.current?.previewSandbox
         : combinedSandboxRef.current?.designSandbox;
     }
+    console.log(mode, designer, '?????????????');
 
     const onViewChange = (data: any, { isActive }: ISandboxEventHandlerConfig) => {
+      console.log(mode, designer, '-----------------');
       if (isActive) {
         navigatorRef.current.changeRelativeUrl(data?.pathname + data?.search);
       }

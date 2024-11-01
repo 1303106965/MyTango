@@ -6,7 +6,7 @@ import { SettingFormItem, useSetterValue } from './form-item';
 import { FormModelProvider, useFormModel } from './context';
 import { FormControlGroup, ToggleCodeButton } from './form-ui';
 import { isValidNestProps } from './helpers';
-import { CodeSetter } from './setters';
+// import { CodeSetter } from './setters';
 
 export type SettingFormObjectProps = IComponentProp;
 
@@ -56,7 +56,7 @@ export const SettingFormObject = observer(
             //   />
             // }
           >
-            {isCodeSetter ? (
+            {/* {isCodeSetter ? (
               <CodeSetter
                 value={setterValue}
                 onChange={(val) => {
@@ -72,7 +72,7 @@ export const SettingFormObject = observer(
                 }
                 return <SettingFormItem key={prop.name} {...prop} />;
               })
-            )}
+            )} */}
           </FormControlGroup>
         </Box>
       </FormModelProvider>

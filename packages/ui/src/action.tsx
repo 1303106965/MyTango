@@ -113,7 +113,6 @@ export function Action({
       </Button>
     );
   }
-
   if (tooltip) {
     return (
       <Tooltip title={tooltip} {...tooltipProps}>

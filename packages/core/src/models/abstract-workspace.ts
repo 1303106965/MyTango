@@ -879,10 +879,9 @@ export abstract class AbstractWorkspace extends EventTarget {
    * 将节点拽入视图中
    */
   dropNode() {
+    // debugger
     const dragSource = this.dragSource;
     const dropTarget = dragSource.dropTarget;
-    console.log('wocaosinidema',dragSource,dropTarget);
-    
     if (!dragSource.prototype || !dropTarget.id) {
       // 无效的 drag source 或 drop target，提前退出
       logger.error('invalid dragSource or dropTarget');
