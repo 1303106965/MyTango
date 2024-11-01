@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box } from 'coral-system';
-import { Button, Form, Input, Modal, Space } from 'antd';
+import { Button, Form, Input, Modal, Space, Steps, message } from 'antd';
 import {
   Designer,
   DesignerPanel,
@@ -27,6 +27,8 @@ import {
 } from '@ant-design/icons';
 import { Action, PackageOutlined } from '@package/snwit-ui';
 import { setupExpoProject } from '../../setupExpoProject';
+
+const { Step } = Steps;
 
 const menuData = {
   common: [
@@ -100,15 +102,65 @@ createFromIconfontCN({
  */
 export default function App() {
   const [showNewPageModal, setShowNewPageModal] = useState(false);
+  const [modalVisible, setModalVisible] = useState(false);
   const [form] = Form.useForm();
   const publishApk = async () => {
     let projectFiles = workspace.listFiles();
-    await fetch('http://localhost:3001/create-expo-project', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ projectFiles }),
-    });
+    console.log(projectFiles);
+
+    // await fetch('http://localhost:3001/create-expo-project', {
+    //   method: 'POST',
+    //   headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify({ projectFiles }),
+    // });
   };
+
+  const CreateExpoProjectModal = ({ visible, onClose }: any) => {
+    const [current, setCurrent] = useState(0); // 当前步骤
+    const [statusMessage, setStatusMessage] = useState(''); // 状态信息
+
+    useEffect(() => {
+      if (!visible) return;
+
+      const eventSource = new EventSource('http://localhost:3001/create-expo-project');
+
+      eventSource.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+        setStatusMessage(data.message);
+
+        if (data.step === 'create') {
+          setCurrent(1);
+        } else if (data.step === 'writeFiles') {
+          setCurrent(2);
+        } else if (data.step === 'done') {
+          setCurrent(3);
+          message.success('项目创建成功');
+          eventSource.close();
+          onClose();
+        } else if (data.step === 'error') {
+          setCurrent(0);
+          message.error(data.message);
+          eventSource.close();
+        }
+      };
+
+      return () => {
+        eventSource.close(); // 组件卸载时关闭连接
+      };
+    }, [visible, onClose]);
+
+    return (
+      <Modal title="创建 Expo 项目" visible={visible} onCancel={onClose} footer={null}>
+        <Steps direction="vertical" current={current}>
+          <Step title="初始化" description="准备创建 Expo 项目" />
+          <Step title="创建项目" description={current >= 1 ? statusMessage : '等待中...'} />
+          <Step title="写入文件" description={current >= 2 ? statusMessage : '等待中...'} />
+          <Step title="完成" description={current === 3 ? '项目创建完成' : '等待中...'} />
+        </Steps>
+      </Modal>
+    );
+  };
+
   return (
     <Designer
       theme={themeLight}
@@ -229,6 +281,7 @@ export default function App() {
         </WorkspacePanel>
         <SettingPanel />
       </DesignerPanel>
+      <CreateExpoProjectModal visible={modalVisible} onClose={() => setModalVisible(false)} />
     </Designer>
   );
 }
