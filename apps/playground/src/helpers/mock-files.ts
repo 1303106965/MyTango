@@ -2,10 +2,10 @@ const packageJson = {
   name: 'demo',
   private: true,
   dependencies: {
-    '@music163/antd': '0.2.5',
+    '@music163/antd': 'https://sanbox.snwit.com/antd/antd/pack.tar',
     '@music163/tango-boot': '0.3.5',
-    react: '17.0.2',
-    'react-dom': '17.0.2',
+    react: '18.2.0',
+    'react-dom': '18.2.0',
     'prop-types': '15.7.2',
     tslib: '2.5.0',
   },
@@ -161,16 +161,9 @@ import {
   Table,
 } from "@music163/antd";
 import { Space } from "@music163/antd";
-
-class App extends React.Component {
-  render() {
-    return (
-      <Page>
-      </Page>
-    );
-  }
-}
-export default definePage(App);
+export default function App() {
+  return (<Page>
+  </Page>)}
 `;
 
 export const emptyPageCode = `
