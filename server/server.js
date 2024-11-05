@@ -25,7 +25,7 @@ app.get('/event-stream', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache');
   res.setHeader('Connection', 'keep-alive');
 
-  clients.push(res); // 保存连接
+  clients.push(res);
 
   req.on('close', () => {
     clients = clients.filter((client) => client !== res);
@@ -39,21 +39,8 @@ function sendEvent(data) {
   });
 }
 
-// 执行命令的 Promise 封装
-function execPromise(command) {
-  return new Promise((resolve, reject) => {
-    exec(command, (error, stdout, stderr) => {
-      if (error) {
-        reject(stderr);
-      } else {
-        resolve(stdout);
-      }
-    });
-  });
-}
-
-// 创建 Expo 项目
-app.post('/create-expo-project', async (req, res) => {
+// 创建 Expo 项目并逐步执行
+app.post('/create-expo-project', (req, res) => {
   const { projectFiles } = req.body;
 
   if (!projectFiles || typeof projectFiles !== 'object') {
@@ -64,30 +51,46 @@ app.post('/create-expo-project', async (req, res) => {
   // 第一步：创建项目
   sendEvent({ step: 'create', message: '正在创建 Expo 项目...' });
   console.log('正在创建 Expo 项目...');
-  try {
-    console.log('开始创建 Expo 项目...');
-    await execPromise('npx create-expo-app expo-project'); // 等待项目创建完成
+  exec('npx create-expo-app expo-project', (error, stdout, stderr) => {
+    if (error) {
+      sendEvent({ step: 'error', message: 'Expo 项目创建失败', details: stderr });
+      cleanUpProject();
+      return res.status(500).end();
+    }
     console.log('Expo 项目创建完成');
-
     sendEvent({ step: 'writeFiles', message: '写入项目文件...' });
 
     // 第二步：写入文件
-    console.log('开始写入项目文件...');
+    const packageJsonPath = path.join(projectPath, 'package.json');
+    let packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
+
     for (const [filename, content] of Object.entries(projectFiles)) {
+      let inputContent = content;
+      if (filename === '/package.json') {
+        const dependencies = JSON.parse(content).dependencies;
+        packageJson.dependencies = { ...packageJson.dependencies, ...dependencies };
+        inputContent = JSON.stringify(packageJson);
+      }
       const filePath = path.join(projectPath, filename);
       fs.mkdirSync(path.dirname(filePath), { recursive: true });
-      fs.writeFileSync(filePath, content, 'utf8');
+      fs.writeFileSync(filePath, inputContent, 'utf8');
       console.log(`已写入文件: ${filePath}`);
     }
 
-    sendEvent({ step: 'done', message: '项目创建完成' });
-    console.log('所有文件写入完成');
-  } catch (error) {
-    sendEvent({ step: 'error', message: '操作失败', details: error });
-    cleanUpProject();
-  }
+    // 第三步：安装依赖
+    sendEvent({ step: 'install', message: '安装项目依赖...' });
+    exec('yarn install', { cwd: projectPath }, (installError, installStdout, installStderr) => {
+      if (installError) {
+        sendEvent({ step: 'error', message: '依赖安装失败', details: installStderr });
+        cleanUpProject();
+        return res.status(500).end();
+      }
+      console.log('依赖安装完成');
+      sendEvent({ step: 'done', message: '项目创建和依赖安装完成' });
+    });
+  });
 
-  res.status(202).end(); // 接受请求并处理
+  res.status(202).end();
 });
 
 app.listen(3001, () => console.log('Server is running on port 3001'));
