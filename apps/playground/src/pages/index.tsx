@@ -40,8 +40,6 @@ const menuData = {
         'AntdButton',
         // 'Columns',
         // 'Column',
-        'Box',
-        'Text',
         'List',
         // 'View',
         // 'Space',

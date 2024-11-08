@@ -2,7 +2,7 @@ const packageJson = {
   name: 'demo',
   private: true,
   dependencies: {
-    '@music163/antd': 'https://sanbox.snwit.com/antd/antd/pack.tar',
+    'snwit-android-components': '0.0.6',
     '@music163/tango-boot': '0.3.5',
     react: '18.2.0',
     'react-dom': '18.2.0',
@@ -54,18 +54,18 @@ const tangoConfigJson = {
       resources: ['https://unpkg.com/@music163/tango-boot@{{version}}/dist/boot.js'],
       // resources: ['http://localhost:9001/boot.js'],
     },
-    '@music163/antd': {
-      description: '云音乐低代码中后台应用基础物料',
-      version: '0.2.6',
+    'snwit-android-components': {
+      description: '安卓低代码中后台应用基础物料',
+      version: '0.0.6',
       library: 'TangoAntd',
       type: 'baseDependency',
       resources: [
-        'https://sanbox.snwit.com/antd/antd/dist/index.js',
+        'https://unpkg.com/snwit-android-components@latest/dist/index.js',
         // 'http://localhost:9002/designer.js',
         'https://unpkg.com/antd@4.24.13/dist/antd.css',
       ],
       designerResources: [
-        'https://sanbox.snwit.com/antd/antd/dist/designer.js',
+        'https://unpkg.com/snwit-android-components@latest/dist/designer.js',
         'https://unpkg.com/antd@4.24.13/dist/antd.css',
       ],
     },
@@ -150,19 +150,12 @@ export default counter;
 const viewHomeCode = `
 import React from "react";
 import { definePage } from "@music163/tango-boot";
-import {
-  Page,
-  Section,
-  Box,
-  Button,
-  Input,
-  FormilyForm,
-  FormilyFormItem,
-  Table,
-} from "@music163/antd";
-import { Space } from "@music163/antd";
+// import * as Snwit from 'snwit-android-components';
+import { Page,Section } from 'snwit-android-components';
+console.log(Page,'snwit-android-componentssnwit-android-componentssnwit-android-components')
 export default function App() {
   return (<Page>
+    <Section></Section>
   </Page>)}
 `;
 
@@ -172,7 +165,7 @@ import { definePage } from "@music163/tango-boot";
 import {
   Page,
   Section,
-} from "@music163/antd";
+} from "snwit-android-components";
 
 function App() {
   return (<Page title="Detail Page">
@@ -330,7 +323,7 @@ export const genDefaultPage = (index: number) => ({
   code: `
   import React from 'react';
   import tango, { definePage } from '@music163/tango-boot';
-  import { Page, Section } from '@music163/antd';
+  import { Page, Section } from 'snwit-android-components';
 
   function App() {
     return (
