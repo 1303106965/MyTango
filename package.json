@@ -72,10 +72,10 @@
     ]
   },
   "dependencies": {
-    "@music163/antd": "https://sanbox.snwit.com/antd/antd/pack.tar",
     "@rneui/base": "^4.0.0-rc.8",
     "@rneui/themed": "^4.0.0-rc.8",
     "react-native-vector-icons": "^10.2.0",
-    "react-native-web": "^0.19.12"
+    "react-native-web": "^0.19.12",
+    "snwit-android-components": "^0.0.5"
   }
 }

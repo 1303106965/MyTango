@@ -1,4 +1,4 @@
-import * as basePrototypes from '@music163/antd/prototypes';
+import * as basePrototypes from 'snwit-android-components/prototypes';
 import type { IComponentPrototype, Dict } from '@package/snwit-helpers';
 
 const sampleBlockCode = `
@@ -22,7 +22,7 @@ const SnippetSuccessResult: IComponentPrototype = {
   title: '成功结果',
   icon: 'icon-tupian',
   type: 'snippet',
-  package: '@music163/antd',
+  package: 'snwit-android-components',
   initChildren: sampleBlockCode,
   relatedImports: ['Section', 'Result', 'Button'],
 };
@@ -32,7 +32,7 @@ const Snippet2ColumnLayout: IComponentPrototype = {
   title: '两列布局',
   icon: 'icon-columns',
   type: 'snippet',
-  package: '@music163/antd',
+  package: 'snwit-android-components',
   initChildren: `
   <Columns columns={12}>
     <Column colSpan={6}></Column>
@@ -47,7 +47,7 @@ const Snippet3ColumnLayout: IComponentPrototype = {
   title: '三列布局',
   icon: 'icon-column-3',
   type: 'snippet',
-  package: '@music163/antd',
+  package: 'snwit-android-components',
   initChildren: `
   <Columns columns={12}>
     <Column colSpan={4}>
@@ -66,7 +66,7 @@ const SnippetButtonGroup: IComponentPrototype = {
   title: '按钮组',
   icon: 'icon-anniuzu',
   type: 'snippet',
-  package: '@music163/antd',
+  package: 'snwit-android-components',
   initChildren: `
   <Space>
     <Button type="primary">按钮1</Button>
@@ -205,7 +205,7 @@ const prototypes: Dict<IComponentPrototype> = {
     title: '盒子',
     icon: 'icon-mianban',
     type: 'container',
-    package: '@music163/antd',
+    package: 'snwit-android-components',
     hasChildren: true,
     siblingNames: ['Box'],
     props: [
@@ -269,7 +269,7 @@ const prototypes: Dict<IComponentPrototype> = {
     name: 'Columns',
     type: 'container',
     icon: 'icon-column-4',
-    package: '@music163/antd',
+    package: 'snwit-android-components',
     hasChildren: true,
     childrenNames: ['Column'],
   },
@@ -277,7 +277,7 @@ const prototypes: Dict<IComponentPrototype> = {
     name: 'Column',
     type: 'container',
     icon: 'icon-juxing',
-    package: '@music163/antd',
+    package: 'snwit-android-components',
     hasChildren: true,
     siblingNames: ['Column'],
   },
@@ -285,18 +285,18 @@ const prototypes: Dict<IComponentPrototype> = {
     name: 'Text',
     type: 'element',
     icon: 'icon-wenzi',
-    package: '@music163/antd',
+    package: 'snwit-android-components',
     initChildren: '文本内容',
   },
   Placeholder: {
     name: 'Placeholder',
     type: 'element',
-    package: '@music163/antd',
+    package: 'snwit-android-components',
   },
   ButtonGroup: {
     name: 'ButtonGroup',
     type: 'element',
-    package: '@music163/antd',
+    package: 'snwit-android-components',
     hasChildren: true,
     childrenNames: ['Button'],
   },

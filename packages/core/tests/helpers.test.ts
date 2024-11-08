@@ -122,12 +122,12 @@ describe('string helpers', () => {
   it('namesToImportDeclarations', () => {
     expect(
       namesToImportDeclarations(['Button', 'Box', 'React'], {
-        Button: { source: '@music163/antd' },
-        Box: { source: '@music163/antd' },
+        Button: { source: 'snwit-android-components' },
+        Box: { source: 'snwit-android-components' },
         React: { source: 'react', isDefault: true },
       }),
     ).toEqual([
-      { sourcePath: '@music163/antd', specifiers: ['Button', 'Box'] },
+      { sourcePath: 'snwit-android-components', specifiers: ['Button', 'Box'] },
       { sourcePath: 'react', defaultSpecifier: 'React' },
     ]);
   });
