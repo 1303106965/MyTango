@@ -2,7 +2,7 @@ const packageJson = {
   name: 'demo',
   private: true,
   dependencies: {
-    'snwit-android-components': '0.0.6',
+    'snwit-android-components': 'latest',
     '@music163/tango-boot': '0.3.5',
     react: '18.2.0',
     'react-dom': '18.2.0',
@@ -56,7 +56,7 @@ const tangoConfigJson = {
     },
     'snwit-android-components': {
       description: '安卓低代码中后台应用基础物料',
-      version: '0.0.6',
+      version: 'latest',
       library: 'TangoAntd',
       type: 'baseDependency',
       resources: [

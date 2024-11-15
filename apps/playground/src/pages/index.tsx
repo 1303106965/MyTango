@@ -41,7 +41,7 @@ const menuData = {
         // 'Columns',
         // 'Column',
         'List',
-        // 'View',
+        'View',
         // 'Space',
         // 'Typography',
         // 'Title',

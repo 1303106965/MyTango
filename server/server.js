@@ -54,6 +54,7 @@ app.post('/create-expo-project', (req, res) => {
   exec('npx create-expo-app expo-project', (error, stdout, stderr) => {
     if (error) {
       sendEvent({ step: 'error', message: 'Expo 项目创建失败', details: stderr });
+      console.log('Expo 项目创建失败', stderr);
       cleanUpProject();
       return res.status(500).end();
     }
@@ -79,15 +80,15 @@ app.post('/create-expo-project', (req, res) => {
 
     // 第三步：安装依赖
     sendEvent({ step: 'install', message: '安装项目依赖...' });
-    exec('yarn install', { cwd: projectPath }, (installError, installStdout, installStderr) => {
-      if (installError) {
-        sendEvent({ step: 'error', message: '依赖安装失败', details: installStderr });
-        cleanUpProject();
-        return res.status(500).end();
-      }
-      console.log('依赖安装完成');
-      sendEvent({ step: 'done', message: '项目创建和依赖安装完成' });
-    });
+    // exec('yarn install --ignore-engines', { cwd: projectPath }, (installError, installStdout, installStderr) => {
+    //   if (installError) {
+    //     sendEvent({ step: 'error', message: '依赖安装失败', details: installStderr });
+    //     cleanUpProject();
+    //     return res.status(500).end();
+    //   }
+    //   console.log('依赖安装完成');
+    //   sendEvent({ step: 'done', message: '项目创建和依赖安装完成' });
+    // });
   });
 
   res.status(202).end();
