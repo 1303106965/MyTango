@@ -21,3 +21,6 @@ workspace-panel -> workspace-view -> Simulator -> Viewport -> DesignSandbox
 本地登录可以 禁用 SSL 检查（只在信任网络环境下使用） npm config set strict-ssl false
 如果提示一直超时或者代理问题可以 直接在命令中提供凭据 有时可以将用户名、密码和邮箱直接传入登录命令，以减少交互性输入引发的超时问题：npm login --registry=https://registry.npmjs.org --scope=@your-scope --always-auth
 其中 @your-scope 是你的 npm 作用域。如果你的账号没有作用域，可以省略 --scope。
+if(typeof window === "undefined"){
+return false
+}
