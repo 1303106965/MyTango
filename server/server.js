@@ -81,7 +81,7 @@ app.post('/create-expo-project', (req, res) => {
     // 第三步：安装依赖
     sendEvent({ step: 'install', message: '安装项目依赖...' });
     exec(
-      'yarn install --ignore-engines',
+      'yarn install --ignore-engines --registry https://mirrors.cloud.tencent.com/npm/',
       { cwd: projectPath },
       (installError, installStdout, installStderr) => {
         if (installError) {
@@ -94,7 +94,26 @@ app.post('/create-expo-project', (req, res) => {
       },
     );
   });
+  // 第五步：打包 APK
+  sendEvent({ step: 'build', message: '开始打包 APK...' });
+  exec(
+    'gradlew.bat assembleRelease', // Windows 上使用 gradlew.bat
+    { cwd: path.join(projectPath, 'android') }, // 指向 android/ 目录
+    (buildError, buildStdout, buildStderr) => {
+      if (buildError) {
+        sendEvent({ step: 'error', message: 'APK 打包失败', details: buildStderr });
+        cleanUpProject();
+        return res.status(500).end();
+      }
+      console.log('APK 打包完成');
+      sendEvent({
+        step: 'apkReady',
+        message: 'APK 已打包完成，位于 /android/app/build/outputs/apk/release/app-release.apk',
+      });
 
+      // 你可以在这里进一步处理 APK，如提供下载链接等
+    },
+  );
   res.status(202).end();
 });
 

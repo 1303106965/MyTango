@@ -1,8 +1,9 @@
 {
-  "name": "expo-project",
   "license": "0BSD",
   "main": "expo-router/entry",
-  "version": "1.0.0",
+  "name": "snwit-expo-template",
+  "version": "0.0.5",
+  "description": "自动发布apk的expo模板",
   "scripts": {
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
@@ -26,8 +27,8 @@
     "expo-font": "~13.0.1",
     "expo-haptics": "~14.0.0",
     "expo-linking": "~7.0.2",
-    "expo-router": "~4.0.6",
-    "expo-splash-screen": "~0.29.11",
+    "expo-router": "~4.0.5",
+    "expo-splash-screen": "~0.29.10",
     "expo-status-bar": "~2.0.0",
     "expo-symbols": "~0.2.0",
     "expo-system-ui": "~4.0.3",
@@ -39,10 +40,10 @@
     "react-native-gesture-handler": "~2.20.2",
     "react-native-reanimated": "~3.16.1",
     "react-native-safe-area-context": "4.12.0",
-    "react-native-screens": "~4.1.0",
+    "react-native-screens": "~4.0.0",
     "react-native-web": "~0.19.13",
     "react-native-webview": "13.12.2",
-    "snwit-android-components": "latest",
+    "snwit-android-components": "0.0.21",
     "styled-components": "^6.1.13",
     "tslib": "2.5.0"
   },
@@ -52,9 +53,8 @@
     "@types/react": "~18.3.12",
     "@types/react-test-renderer": "^18.3.0",
     "jest": "^29.2.1",
-    "jest-expo": "~52.0.2",
+    "jest-expo": "~52.0.1",
     "react-test-renderer": "18.3.1",
     "typescript": "^5.3.3"
-  },
-  "private": true
+  }
 }
