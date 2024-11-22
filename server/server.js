@@ -93,6 +93,7 @@ app.post('/create-expo-project', (req, res) => {
       sendEvent({ step: 'done', message: '项目初始化和依赖安装完成' });
 
       // 第四步：调用 EAS CLI 打包 APK
+      console.log('开始打包 APK...');
       sendEvent({ step: 'build', message: '开始打包 APK...' });
       exec(
         'eas build -p android --profile preview --non-interactive',

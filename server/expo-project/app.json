@@ -6,7 +6,6 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "myapp",
-    "jsEngine": "jsc",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -46,6 +45,7 @@
       "eas": {
         "projectId": "f5ba16e5-19e1-4c8b-a4ad-1468b9b8668a"
       }
-    }
+    },
+    "owner": "yzh"
   }
 }
