@@ -24,3 +24,8 @@ workspace-panel -> workspace-view -> Simulator -> Viewport -> DesignSandbox
 if(typeof window === "undefined"){
 return false
 }
+页面状态 tango\packages\designer\src\sidebar\outline-panel\index.tsx StateTree
+
+变量
+packages\designer\src\components\variable-tree-modal.tsx
+-VariableTree

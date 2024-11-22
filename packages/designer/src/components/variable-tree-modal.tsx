@@ -17,6 +17,7 @@ export function VariableTreeModal({
   onSelect = noop,
   ...rest
 }: VariableTreeModalProps) {
+  console.log('rest ===> ', rest);
   const [node, setNode] = useState<IVariableTreeNode>();
   const [visible, { on, off }] = useBoolean(false);
   return (

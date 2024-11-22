@@ -157,6 +157,7 @@ export function VariableTree(props: VariableTreeProps) {
 
   const treeData = useMemo(() => {
     const pattern = new RegExp(keyword, 'ig');
+    console.log(keyword, pattern, dataSource, '-------------');
     return keyword
       ? filterTreeData(dataSource, (leaf) => pattern.test(leaf.title), 'children', true)
       : dataSource;

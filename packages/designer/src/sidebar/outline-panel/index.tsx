@@ -23,7 +23,7 @@ export function OutlinePanel({ showStateView = true, ...treeProps }: OutlineView
       >
         <ComponentsTree {...treeProps} />
       </CollapsePanel>
-      {showStateView && <StateTree />}
+      {/* {showStateView && <StateTree />} */}
     </Box>
   );
 }
