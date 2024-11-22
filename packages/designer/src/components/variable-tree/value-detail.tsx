@@ -5,10 +5,10 @@ import { Box } from 'coral-system';
 import { InputCode, Panel } from '@package/snwit-ui';
 import { isValidExpressionCode } from '@package/snwit-core';
 
-const previewOptions = [
-  { label: '运行时', value: 'runtime' },
-  { label: '定义', value: 'define' },
-];
+// const previewOptions = [
+//   { label: '运行时', value: 'runtime' },
+//   { label: '定义', value: 'define' },
+// ];
 
 export type ValueDetailModeType = 'runtime' | 'define';
 
@@ -23,18 +23,18 @@ export function ValueDetail({ defaultMode = 'runtime', children }: ValueDetailPr
     <Panel
       title="变量详情"
       shape="solid"
-      extra={
-        <Radio.Group
-          optionType="button"
-          buttonStyle="solid"
-          size="small"
-          value={mode}
-          onChange={(e) => {
-            setMode(e.target.value);
-          }}
-          options={previewOptions}
-        />
-      }
+      // extra={
+      //   <Radio.Group
+      //     optionType="button"
+      //     buttonStyle="solid"
+      //     size="small"
+      //     value={mode}
+      //     onChange={(e) => {
+      //       setMode(e.target.value);
+      //     }}
+      //     options={previewOptions}
+      //   />
+      // }
     >
       {children(mode)}
     </Panel>

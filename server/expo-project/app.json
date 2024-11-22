@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "expo-project",
+    "name": "snwitDemo",
     "slug": "expo-project",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "myapp",
@@ -15,7 +15,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "package": "com.yzh.expoproject"
     },
     "web": {
       "bundler": "metro",
@@ -36,6 +37,15 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "f5ba16e5-19e1-4c8b-a4ad-1468b9b8668a"
+      }
+    },
+    "owner": "yzh"
   }
 }

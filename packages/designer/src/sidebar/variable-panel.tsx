@@ -23,12 +23,12 @@ export const VariablePanel = observer(
       <Panel
         className="ModelView"
         height="100%"
-        title="视图模型与变量管理"
-        extra={
-          <Button size="small" type="primary" icon={<FileAddOutlined />} onClick={on}>
-            新建模型
-          </Button>
-        }
+        title="变量管理"
+        // extra={
+        //   <Button size="small" type="primary" icon={<FileAddOutlined />} onClick={on}>
+        //     新建模型
+        //   </Button>
+        // }
         bodyProps={{ p: 'm', height: '100%' }}
       >
         {isAdd ? (

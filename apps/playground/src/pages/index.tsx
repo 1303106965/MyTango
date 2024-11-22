@@ -116,6 +116,7 @@ export default function App() {
   const CreateExpoProjectModal = ({ visible, onClose }: any) => {
     const [current, setCurrent] = useState(0); // 当前步骤
     const [statusMessage, setStatusMessage] = useState(''); // 状态信息
+    const [stepDescription, setStepDescription] = useState(''); // 步骤描述信息
 
     useEffect(() => {
       if (!visible) return;
@@ -127,22 +128,29 @@ export default function App() {
         eventSource.close();
         onClose();
       };
+
       eventSource.onmessage = (event) => {
         const data = JSON.parse(event.data);
-        setStatusMessage(data.message);
+        setStatusMessage(data.message); // 更新状态信息
+        setStepDescription(data.message); // 更新当前步骤的描述信息
+
         console.log(data, '-=-=-=-=-=');
 
         if (data.step === 'create') {
           setCurrent(1);
+          setStepDescription('正在创建 Expo 项目...');
         } else if (data.step === 'writeFiles') {
           setCurrent(2);
+          setStepDescription('正在写入项目文件...');
         } else if (data.step === 'done') {
           setCurrent(3);
+          setStepDescription('项目创建完成！');
           message.success('项目创建成功');
           eventSource.close();
           onClose();
         } else if (data.step === 'error') {
           setCurrent(0);
+          setStepDescription('发生错误，请重试');
           message.error(data.message);
           eventSource.close();
         }
@@ -156,10 +164,10 @@ export default function App() {
     return (
       <Modal title="发布安卓应用" visible={visible} onCancel={onClose} footer={null}>
         <Steps direction="vertical" current={current}>
-          <Step title="初始化" description="准备创建 Expo 项目" />
-          <Step title="创建项目" description={current >= 1 ? statusMessage : '等待中...'} />
-          <Step title="写入文件" description={current >= 2 ? statusMessage : '等待中...'} />
-          <Step title="完成" description={current === 3 ? '项目创建完成' : '等待中...'} />
+          <Step title="初始化" description={current >= 1 ? '准备创建 Expo 项目' : '等待中...'} />
+          <Step title="创建项目" description={current >= 1 ? stepDescription : '等待中...'} />
+          <Step title="写入文件" description={current >= 2 ? stepDescription : '等待中...'} />
+          <Step title="完成" description={current === 3 ? stepDescription : '等待中...'} />
         </Steps>
       </Modal>
     );
