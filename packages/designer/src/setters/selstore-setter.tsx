@@ -70,6 +70,8 @@ export function SelStoreSetter(props: SelStoreSetterProps) {
     expressionType,
     setValueHandle,
   } = props;
+  console.log(props, 'wocaonimade!!!!!!!!!!!!!');
+
   const [configData, setConfigData] = useState<any>(valueProp);
   const [selVar, setSelVar] = useState<string>('');
   const [varValue, setVarValue] = useState('');
@@ -184,36 +186,6 @@ export function ExpressionPopover({
       }}
       body={
         <Box display="flex" flexDirection="column">
-          {/* <Box p="m">
-            <InputCodeComponent
-              shape="inset"
-              minHeight="56px"
-              maxHeight="160px"
-              value={exp}
-              placeholder={placeholder}
-              onChange={handleExpInputChange}
-              onBlur={() => {
-                if (exp) {
-                  setError(expressionValueValidate(exp));
-                }
-              }}
-              autoCompleteContext={evaluateContext}
-              autoCompleteOptions={autoCompleteOptions}
-            />
-            {error ? (
-              <Text color="red" fontSize="12px" as="div">
-                出错了！输入的表达式存在语法错误，请修改后再提交！
-              </Text>
-            ) : null}
-            <Box fontSize="12px" color="text2">
-              <Text display="block">说明：</Text>
-              {subTitle && <Text display="block">{subTitle}</Text>}
-              <Text display="block">
-                你可以在上面的代码输入框里输入常规的 javascript 代码，还可以直接使用 jsx
-                代码，但需要符合该属性的接受值定义。
-              </Text>
-            </Box>
-          </Box> */}
           <Panel
             title="从变量列表中选中"
             shape="solid"
@@ -319,15 +291,7 @@ export function ExpressionPopover({
         </Box>
       )}
     >
-      {children || (
-        // <Action
-        //   tooltip="变量选择面板"
-        //   tooltipProps={{ placement: 'topLeft' }}
-        //   icon={<PopOutOutlined />}
-        //   size="small"
-        // />
-        <Button block>{value ? value : '打开变量弹窗选择变量'}</Button>
-      )}
+      {children || <Button block>{value ? value : '打开变量弹窗选择变量'}</Button>}
     </DragPanel>
   );
 }

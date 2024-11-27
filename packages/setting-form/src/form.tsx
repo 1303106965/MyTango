@@ -210,6 +210,7 @@ export function SettingForm({
       setModel(modelProp);
     }
   }, [modelProp]);
+  console.log('showIdentifier=>', showIdentifier);
 
   return (
     <FormVariableProvider value={{ disableSwitchExpressionSetter, showItemSubtitle }}>

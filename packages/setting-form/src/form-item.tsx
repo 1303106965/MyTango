@@ -165,6 +165,7 @@ export function createFormItem(options: IFormItemCreateOptions) {
   const renderSetter =
     options.render ?? ((props: any) => React.createElement(options.component, props));
   const setterType = options.type ?? 'value'; // 设置器的模式
+  console.log(options, '____________--------------');
 
   function getShowToggleCodeButton(disableVariableSetter = options.disableVariableSetter) {
     if (setterType === 'code') {
@@ -251,19 +252,21 @@ export function createFormItem(options: IFormItemCreateOptions) {
     }
 
     const getSetterProps = getSetterPropsProp || defaultGetSetterProps;
-    // 从注册表中获取 expSetter
-    const CodeSetter = REGISTERED_FORM_ITEM_MAP['codeSetter']?.config?.component;
-
-    const setterNode = isCodeSetter ? (
-      <CodeSetter {...expProps} {...baseComponentProps} {...setterProps} />
-    ) : (
-      renderSetter({
-        ...expProps,
-        ...baseComponentProps,
-        ...setterProps, // setterProps 优先级大于快捷属性
+    console.log(
+      {
+        expProps,
+        baseComponentProps,
+        setterProps, // setterProps 优先级大于快捷属性
         ...getSetterProps(model),
-      })
+      },
+      'cao',
     );
+    const setterNode = renderSetter({
+      ...expProps,
+      ...baseComponentProps,
+      ...setterProps, // setterProps 优先级大于快捷属性
+      ...getSetterProps(model),
+    });
 
     const getVisible = getVisibleProp || defaultGetVisible;
 

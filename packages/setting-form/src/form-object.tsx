@@ -6,7 +6,6 @@ import { SettingFormItem, useSetterValue } from './form-item';
 import { FormModelProvider, useFormModel } from './context';
 import { FormControlGroup, ToggleCodeButton } from './form-ui';
 import { isValidNestProps } from './helpers';
-// import { CodeSetter } from './setters';
 
 export type SettingFormObjectProps = IComponentProp;
 
@@ -48,32 +47,7 @@ export const SettingFormObject = observer(
               parent.setValue(name, nextValue);
               parent.onChange(name, nextValue); // 非 Field 发起， 主动调一次
             }}
-            // extra={
-            //   <ToggleCodeButton
-            //     confirm={forceCodeSetter}
-            //     selected={isCodeSetter}
-            //     onToggle={toggleSetter}
-            //   />
-            // }
-          >
-            {/* {isCodeSetter ? (
-              <CodeSetter
-                value={setterValue}
-                onChange={(val) => {
-                  const nextVal = val ? wrapCode(val) : undefined;
-                  parent.setValue(name, nextVal);
-                  parent.onChange(name, nextVal); // 非 Field 发起， 主动调一次
-                }}
-              />
-            ) : (
-              props.map((prop) => {
-                if (isValidNestProps(prop.props)) {
-                  return <SettingFormObject key={prop.name} {...prop} />;
-                }
-                return <SettingFormItem key={prop.name} {...prop} />;
-              })
-            )} */}
-          </FormControlGroup>
+          ></FormControlGroup>
         </Box>
       </FormModelProvider>
     );

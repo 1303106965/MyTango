@@ -5,9 +5,6 @@ import { CssSetter } from './css-setter';
 import { DateRangeSetter, DateSetter, TimeRangeSetter } from './date-setter';
 import { EnumSetter } from './enum-setter';
 import { EventSetter } from './event-setter';
-import { CodeSetter } from './code-setter';
-import { JSONSetter } from './json-setter';
-import { JsxSetter } from './jsx-setter';
 import { ListSetter } from './list-setter';
 import { ModelSetter } from './model-setter';
 import { OptionSetter } from './option-setter';
@@ -27,38 +24,9 @@ import {
   FlexDirectionSetter,
 } from './style-setter';
 import { ChoiceSetter } from './choice-setter';
-import { ClassNameSetter } from './classname-setter';
-import { isValidExpressionCode } from '@package/snwit-core';
-
-const codeValidate: IFormItemCreateOptions['validate'] = (value, field) => {
-  if (!value) return;
-  const rawCode = field.detail.rawCode;
-  if (!rawCode) return;
-  return isValidExpressionCode(rawCode) ? '' : '请输入合法的 Javascript 代码片段';
-};
-
-const jsonValidate: IFormItemCreateOptions['validate'] = (value, field) => {
-  if (!value) return;
-  try {
-    JSON.parse(field.detail.rawCode);
-    return;
-  } catch (e) {
-    return '请输入合法的 JSON 字符串';
-  }
-};
+// import { isValidExpressionCode } from '@package/snwit-core';
 
 export const BUILT_IN_SETTERS: IFormItemCreateOptions[] = [
-  {
-    name: 'codeSetter',
-    alias: ['expSetter', 'expressionSetter'],
-    component: CodeSetter,
-    type: 'code',
-    validate: codeValidate,
-  },
-  {
-    name: 'classNameSetter',
-    component: ClassNameSetter,
-  },
   {
     name: 'radioGroupSetter',
     alias: ['choiceSetter'],
@@ -107,18 +75,6 @@ export const BUILT_IN_SETTERS: IFormItemCreateOptions[] = [
     component: EventSetter,
   },
   {
-    name: 'jsonSetter',
-    component: JSONSetter,
-    type: 'code',
-    validate: jsonValidate,
-  },
-  {
-    name: 'jsxSetter',
-    component: JsxSetter,
-    type: 'code',
-    validate: codeValidate,
-  },
-  {
     name: 'listSetter',
     component: ListSetter as any,
   },
@@ -134,13 +90,6 @@ export const BUILT_IN_SETTERS: IFormItemCreateOptions[] = [
     name: 'selectSetter',
     alias: ['pickerSetter'],
     component: PickerSetter,
-  },
-  {
-    name: 'renderSetter',
-    alias: ['renderPropsSetter'],
-    component: RenderSetter,
-    type: 'code',
-    validate: codeValidate,
   },
   {
     name: 'routerSetter',
