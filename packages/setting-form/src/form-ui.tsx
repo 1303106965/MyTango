@@ -283,7 +283,7 @@ export function ToggleCodeButton({ confirm, selected, onToggle }: ToggleCodeButt
   if (confirm && selected) {
     return (
       <Popconfirm
-        title="当前代码在切换模式后可能会解析失败，是否确认切换？"
+        title="xxxxxxxx"
         color="#fff2f0"
         onConfirm={(e) => {
           e.stopPropagation();

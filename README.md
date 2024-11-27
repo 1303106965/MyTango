@@ -29,3 +29,9 @@ return false
 变量
 packages\designer\src\components\variable-tree-modal.tsx
 -VariableTree
+
+事件层级关系
+设置变量
+SettingPanel => SettingForm(form.tsx) => form-item => event-setter => selstore-setter
+
+为什么会触发

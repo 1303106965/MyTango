@@ -40,6 +40,7 @@ export function EventSetter(props: EventSetterProps) {
   const workspace = useWorkspace();
   const modalOptions = workspace.activeViewModule.listModals() || [];
   const code = value2code(value);
+  console.log(props, '-=-=-=-=-=');
 
   const handleChange = useCallback<FormItemComponentProps['onChange']>(
     (nextValue: any, ...args) => {
@@ -155,7 +156,6 @@ export function EventSetter(props: EventSetterProps) {
           setValueHandle={() => {
             if (temp) {
               console.log(temp, '-=-=-=-=-=-=-[][][[][][][][]');
-
               handleChange(getExpressionValue(type, temp));
             }
           }}
