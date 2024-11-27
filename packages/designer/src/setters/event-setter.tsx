@@ -4,8 +4,7 @@ import { AutoComplete, Input } from 'antd';
 import { ActionSelect } from '@package/snwit-ui';
 import { FormItemComponentProps } from '@package/snwit-setting-form';
 import { useWorkspace, useWorkspaceData } from '@package/snwit-context';
-import { Dict, wrapCode } from '@package/snwit-helpers';
-import { ExpressionPopover, getCallbackValue } from './code-setter';
+import { Dict, wrapCode, interpolate } from '@package/snwit-helpers';
 import { SelStoreSetter } from './selstore-setter';
 import { value2code } from '@package/snwit-core';
 
@@ -59,27 +58,8 @@ export function EventSetter(props: EventSetterProps) {
     () => [
       { label: '无动作', value: EventAction.NoAction },
       { label: '打印事件', value: EventAction.ConsoleLog },
-      // {
-      //   label: (
-      //     <ExpressionPopover
-      //       title={modalTitle}
-      //       subTitle={modalTip}
-      //       value={value}
-      //       template={template}
-      //       onOk={(nextValue) => {
-      //         handleChange(nextValue);
-      //       }}
-      //       dataSource={actionVariables}
-      //     >
-      //       <Text>绑定 JS 表达式</Text>
-      //     </ExpressionPopover>
-      //   ),
-      //   value: EventAction.BindExpression,
-      // },
       { label: '打开页面', value: EventAction.NavigateTo },
       { label: '设置变量', value: EventAction.SetStoreValue },
-      // { label: '打开弹窗', value: EventAction.OpenModal },
-      // { label: '关闭弹窗', value: EventAction.CloseModal },
     ],
     [modalTitle, value, actionVariables, template, handleChange],
   );
@@ -172,7 +152,20 @@ const handlerMap: Dict = {
   [EventAction.NavigateTo]: 'tango.navigateTo',
   [EventAction.SetStoreValue]: 'tango.setStoreValue',
 };
+/**
+ * 拼装回调函数
+ * @param value 回调函数体
+ * @param template 回调函数模板
+ * @returns
+ */
+function getCallbackValue(value: string, template?: string) {
+  console.log(value, 'caonima');
 
+  if (!value) {
+    return;
+  }
+  return template ? interpolate(template, { content: value }) : `() => {\n  ${value}\n}`;
+}
 function getExpressionValue(type: EventAction, value: any = '') {
   const handler = handlerMap[type];
   if (handler) {
