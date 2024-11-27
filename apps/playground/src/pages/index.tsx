@@ -37,11 +37,9 @@ const menuData = {
       items: [
         'Button',
         'Section',
-        'AntdButton',
         // 'Columns',
         // 'Column',
         'List',
-        'View',
         // 'Space',
         // 'Typography',
         // 'Title',
