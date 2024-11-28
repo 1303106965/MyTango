@@ -165,8 +165,6 @@ export function createFormItem(options: IFormItemCreateOptions) {
   const renderSetter =
     options.render ?? ((props: any) => React.createElement(options.component, props));
   const setterType = options.type ?? 'value'; // 设置器的模式
-  console.log(options, '____________--------------');
-
   function getShowToggleCodeButton(disableVariableSetter = options.disableVariableSetter) {
     if (setterType === 'code') {
       // codeSetter 无需切换按钮
@@ -195,7 +193,6 @@ export function createFormItem(options: IFormItemCreateOptions) {
     extra,
     footer,
     noStyle,
-    validate = options.validate,
   }: FormItemProps) {
     const { disableSwitchExpressionSetter, showItemSubtitle } = useFormVariable();
     const model = useFormModel();
@@ -207,11 +204,6 @@ export function createFormItem(options: IFormItemCreateOptions) {
       setter: setterProp,
       setterType,
     });
-
-    field.setConfig({
-      validate: setter === 'codeSetter' ? getSetter('codeSetter').config.validate : validate,
-    });
-
     let baseComponentProps: FormItemComponentProps = {
       value: setterValue,
       defaultValue,
@@ -252,15 +244,6 @@ export function createFormItem(options: IFormItemCreateOptions) {
     }
 
     const getSetterProps = getSetterPropsProp || defaultGetSetterProps;
-    console.log(
-      {
-        expProps,
-        baseComponentProps,
-        setterProps, // setterProps 优先级大于快捷属性
-        ...getSetterProps(model),
-      },
-      'cao',
-    );
     const setterNode = renderSetter({
       ...expProps,
       ...baseComponentProps,
