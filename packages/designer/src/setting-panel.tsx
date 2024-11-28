@@ -8,6 +8,7 @@ import { registerBuiltinSetters } from './setters';
 
 let registered = false;
 if (!registered) {
+  // 注册setter组件
   registerBuiltinSetters();
   registered = true;
 }
