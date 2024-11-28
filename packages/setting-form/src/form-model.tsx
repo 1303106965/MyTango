@@ -207,6 +207,7 @@ export class Field {
 
     const { validate } = this.config;
     const value = this.value;
+    console.log(validate, this.config, '[[[[[[[[[[[[[[[[[[[[[[[');
 
     const actualValidate = async () => {
       if (validate) {

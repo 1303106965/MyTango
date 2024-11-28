@@ -193,6 +193,7 @@ export function createFormItem(options: IFormItemCreateOptions) {
     extra,
     footer,
     noStyle,
+    validate = options.validate,
   }: FormItemProps) {
     const { disableSwitchExpressionSetter, showItemSubtitle } = useFormVariable();
     const model = useFormModel();
@@ -203,6 +204,9 @@ export function createFormItem(options: IFormItemCreateOptions) {
       fieldValue,
       setter: setterProp,
       setterType,
+    });
+    field.setConfig({
+      validate: validate,
     });
     let baseComponentProps: FormItemComponentProps = {
       value: setterValue,
