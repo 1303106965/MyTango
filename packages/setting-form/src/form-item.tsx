@@ -198,6 +198,7 @@ export function createFormItem(options: IFormItemCreateOptions) {
     const { disableSwitchExpressionSetter, showItemSubtitle } = useFormVariable();
     const model = useFormModel();
     const field = model.getField(name);
+    console.log(name, setterProp, field, model, '~~~~~~~~~~~~~~~~~~~~~');
 
     const fieldValue = toJS(field.value ?? defaultValue);
     const { setterValue, setter, isCodeSetter, toggleSetter } = useSetterValue({

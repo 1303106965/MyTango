@@ -53,6 +53,8 @@ export class FormModel implements IFormModel {
   }
 
   setValue(name: string, value: any) {
+    console.log(name, value, 'fk!!!!!!!!!!!!');
+
     observableSetIn(this.values, name, value);
   }
 
@@ -207,8 +209,6 @@ export class Field {
 
     const { validate } = this.config;
     const value = this.value;
-    console.log(validate, this.config, '[[[[[[[[[[[[[[[[[[[[[[[');
-
     const actualValidate = async () => {
       if (validate) {
         // FIXME: 重构 validate 的逻辑，和 antd Form 保持一致
