@@ -52,6 +52,7 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
       if (!name) {
         return;
       }
+      console.log('到这里了debugger', name, value, field);
 
       if (name === 'tid' && workspace.activeViewModule.hasNodeByCodeId(value)) {
         // 存在重复的 tid，不支持修改
@@ -78,7 +79,7 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
       } else if (!field.error) {
         // 针对 Form.Item 变化的情况
         workspace.updateSelectedNodeAttributes(
-          { [firstName]: realValue },
+          { [firstName]: realValue, detail: field.detail },
           field.detail?.relatedImports,
         );
       }

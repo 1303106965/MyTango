@@ -70,9 +70,6 @@ export function SelStoreSetter(props: SelStoreSetterProps) {
     expressionType,
     setValueHandle,
   } = props;
-  console.log(props, 'wocaonimade!!!!!!!!!!!!!');
-
-  const [configData, setConfigData] = useState<any>(valueProp);
   const [selVar, setSelVar] = useState<string>('');
   const [varValue, setVarValue] = useState('');
   // when receive new value, sync state
