@@ -1,5 +1,5 @@
-import React, { useCallback, useMemo, useState } from 'react';
-import { css, Box, Text } from 'coral-system';
+import React, { useCallback, useMemo, useState, useEffect } from 'react';
+import { css, Box } from 'coral-system';
 import { AutoComplete, Input } from 'antd';
 import { ActionSelect } from '@package/snwit-ui';
 import { FormItemComponentProps } from '@package/snwit-setting-form';
@@ -7,7 +7,6 @@ import { useWorkspace, useWorkspaceData } from '@package/snwit-context';
 import { Dict, wrapCode, interpolate } from '@package/snwit-helpers';
 import { SelStoreSetter } from './selstore-setter';
 import { value2code } from '@package/snwit-core';
-
 enum EventAction {
   NoAction = 'noAction',
   ConsoleLog = 'consoleLog',
@@ -32,19 +31,23 @@ export type EventSetterProps = FormItemComponentProps<string>;
  * 事件监听函数绑定器
  */
 export function EventSetter(props: EventSetterProps) {
-  const { value, onChange, modalTitle, modalTip, template } = props;
+  console.log(props, 'eventprops!!!!!!!!!');
+
+  const { value, onChange, modalTitle, modalTip, template, detail } = props;
   const [type, setType] = useState<EventAction>(); // 事件类型
   const [temp, setTemp] = useState<any>(''); // 二级暂存值
   const { actionVariables, routeOptions } = useWorkspaceData();
   const workspace = useWorkspace();
   const modalOptions = workspace.activeViewModule.listModals() || [];
   const code = value2code(value);
-  console.log(props, 'asdfasdfasdfasdfsadfasdf');
-
+  useEffect(() => {
+    if (detail) {
+      setType(detail.func);
+      setTemp({ ...detail });
+    }
+  }, [detail]);
   const handleChange = useCallback<FormItemComponentProps['onChange']>(
     (nextValue: any, ...args) => {
-      console.log(nextValue, ...args, '-=-=-=-=-=-=-=-=-=-=');
-
       if (!nextValue) {
         onChange(undefined);
       }
@@ -76,7 +79,12 @@ export function EventSetter(props: EventSetterProps) {
 
   return (
     <Box css={wrapperStyle}>
-      <ActionSelect options={options} onSelect={onAction} defaultText="请选择动作类型" />
+      <ActionSelect
+        options={options}
+        value={type}
+        onSelect={onAction}
+        defaultText="请选择动作类型"
+      />
       {type === EventAction.ConsoleLog && (
         <Input
           placeholder="输入 Console.log 日志内容"
@@ -135,7 +143,6 @@ export function EventSetter(props: EventSetterProps) {
           onChange={setTemp}
           setValueHandle={() => {
             if (temp) {
-              console.log(temp, '-=-=-=-=-=-=-[][][[][][][][]');
               handleChange(getExpressionValue(type, temp), temp);
             }
           }}
@@ -159,8 +166,6 @@ const handlerMap: Dict = {
  * @returns
  */
 function getCallbackValue(value: string, template?: string) {
-  console.log(value, 'caonima');
-
   if (!value) {
     return;
   }

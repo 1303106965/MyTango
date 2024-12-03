@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Box, css, Text } from 'coral-system';
 import { Button, Dropdown, Input, Menu } from 'antd';
 import { DownOutlined, PlusSquareOutlined } from '@ant-design/icons';
@@ -38,6 +38,8 @@ interface ActionSelectProps {
    * 选择的菜单列表
    */
   options?: ActionOptionType[];
+  /**值 */
+  value?: string;
 }
 
 const actionInputStyle = css`
@@ -69,6 +71,7 @@ const inputStyle = { width: 'calc(100% - 82px)' };
 
 export function ActionSelect({
   showInput = false,
+  value = '',
   defaultInputValue,
   text: textProp,
   defaultText,
@@ -77,6 +80,14 @@ export function ActionSelect({
   onInputChange,
 }: ActionSelectProps) {
   const [text, setText] = useState<string>(defaultText);
+  useEffect(() => {
+    if (value) {
+      const selectedOption = options.find((option) => option.value === value);
+      if (selectedOption) {
+        setText((selectedOption.label as string) || '');
+      }
+    }
+  }, [value, options]);
   const menu = (
     <Menu>
       {options.map((item) => (

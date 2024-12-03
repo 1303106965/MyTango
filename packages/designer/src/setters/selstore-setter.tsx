@@ -1,25 +1,14 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { Box, Text, css } from 'coral-system';
-import { Dropdown, Button, Input } from 'antd';
-import { isValidExpressionCode } from '@package/snwit-core';
+import React, { useState, useEffect } from 'react';
+import { Box, css } from 'coral-system';
+import { Button, Input } from 'antd';
 import { getValue, interpolate, IVariableTreeNode, noop } from '@package/snwit-helpers';
-import { CloseCircleFilled, MenuOutlined } from '@ant-design/icons';
-import {
-  Panel,
-  InputCode,
-  Action,
-  DragPanel,
-  PopOutOutlined,
-  InputCodeProps,
-  InputStyleCode,
-} from '@package/snwit-ui';
+import { Panel, DragPanel, InputCodeProps } from '@package/snwit-ui';
 import { FormItemComponentProps } from '@package/snwit-setting-form';
 import { useWorkspace, useWorkspaceData } from '@package/snwit-context';
 import { VariableTree } from '../components';
 import { useSandboxQuery } from '../context';
 import { CODE_TEMPLATES } from '../helpers';
 import { shapeServiceValues } from '../sidebar/datasource-panel/interface-config';
-import MenuDivider from 'antd/lib/menu/MenuDivider';
 
 /**
  * 拼装回调函数
@@ -80,7 +69,7 @@ export function SelStoreSetter(props: SelStoreSetterProps) {
   }, [valueProp]);
   const submitConfig = (e: any) => {
     // @ts-ignore
-    onChange({ func: 'SetStoreValue', storeVar: selVar, varValue: varValue });
+    onChange({ func: 'setStoreValue', storeVar: selVar, varValue: varValue });
   };
   return (
     <div className="ExpressionSetter">
