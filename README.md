@@ -33,5 +33,17 @@ packages\designer\src\components\variable-tree-modal.tsx
 事件层级关系
 设置变量
 SettingPanel => SettingForm(form.tsx) => form-item => event-setter => selstore-setter
-
+保存的事件数据通过SettingPanel的getSettingValue获取到选中节点的相关数据后在form-model管理
 为什么会触发
+
+表单验证
+form-model中的validate()
+
+在 MobX 中，makeObservable 是一个用于将类中的字段和方法变成响应式的函数。它的作用是让 MobX 能够追踪该类中哪些属性是响应式的（observable），哪些方法是可以修改状态的（action），哪些属性是衍生计算出来的（computed）。
+
+makeObservable 的作用
+声明响应式属性 (observable)： 使用 observable 可以让 MobX 追踪对象的属性，以便在这些属性发生变化时，相关的组件或计算属性能够重新渲染或更新。
+
+声明计算属性 (computed)： 使用 computed 可以声明那些基于其他响应式数据计算得出的值。这些值会在依赖的响应式数据变化时自动更新。
+
+声明动作方法 (action)： 使用 action 声明方法，表示该方法会修改状态。MobX 会优化这些方法的执行，确保在执行时不会产生不必要的副作用（例如不必要的计算或渲染）。

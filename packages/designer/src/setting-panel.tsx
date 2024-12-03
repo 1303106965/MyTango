@@ -52,8 +52,6 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
       if (!name) {
         return;
       }
-      console.log('到这里了debugger', name, value, field);
-
       if (name === 'tid' && workspace.activeViewModule.hasNodeByCodeId(value)) {
         // 存在重复的 tid，不支持修改
         return;
@@ -61,7 +59,6 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
 
       let firstName = name;
       let realValue = value;
-
       const namePaths = name.split('.');
       if (namePaths.length > 1) {
         firstName = namePaths[0];

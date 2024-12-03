@@ -103,12 +103,12 @@ export default function App() {
   const publishApk = async () => {
     let projectFiles = workspace.listFiles();
     console.log(projectFiles);
-    setModalVisible(true);
-    await fetch('http://localhost:3001/create-expo-project', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ projectFiles: projectFiles /* 传入的文件数据 */ }),
-    }).catch((error) => console.error('请求失败', error));
+    // setModalVisible(true);
+    // await fetch('http://localhost:3001/create-expo-project', {
+    //   method: 'POST',
+    //   headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify({ projectFiles: projectFiles /* 传入的文件数据 */ }),
+    // }).catch((error) => console.error('请求失败', error));
   };
 
   const CreateExpoProjectModal = ({ visible, onClose }: any) => {
@@ -131,9 +131,6 @@ export default function App() {
         const data = JSON.parse(event.data);
         setStatusMessage(data.message); // 更新状态信息
         setStepDescription(data.message); // 更新当前步骤的描述信息
-
-        console.log(data, '-=-=-=-=-=');
-
         if (data.step === 'create') {
           setCurrent(1);
           setStepDescription('正在创建 Expo 项目...');

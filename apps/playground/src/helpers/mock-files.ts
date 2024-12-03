@@ -152,7 +152,6 @@ import React from "react";
 import { definePage } from "@music163/tango-boot";
 // import * as Snwit from 'snwit-android-components';
 import { Page,Section } from 'snwit-android-components';
-console.log(Page,'snwit-android-componentssnwit-android-componentssnwit-android-components')
 export default function App() {
   return (<Page>
     <Section></Section>

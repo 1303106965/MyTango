@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { toJS } from 'mobx';
 import { observer } from 'mobx-react-lite';
 import {
@@ -198,14 +198,13 @@ export function createFormItem(options: IFormItemCreateOptions) {
     const { disableSwitchExpressionSetter, showItemSubtitle } = useFormVariable();
     const model = useFormModel();
     const field = model.getField(name);
-    console.log(name, setterProp, field, model, '~~~~~~~~~~~~~~~~~~~~~');
-
     const fieldValue = toJS(field.value ?? defaultValue);
     const { setterValue, setter, isCodeSetter, toggleSetter } = useSetterValue({
       fieldValue,
       setter: setterProp,
       setterType,
     });
+
     field.setConfig({
       validate: validate,
     });
@@ -213,14 +212,13 @@ export function createFormItem(options: IFormItemCreateOptions) {
       value: setterValue,
       defaultValue,
       onChange(value, detail = {}) {
-        console.log(value, 'hahahahhahaahahha');
-
         if ((setterType === 'code' || isCodeSetter) && isString(value) && value) {
           detail.rawCode = value; // 在 detail 中记录原始的 code
           value = wrapCode(value);
         }
         field.setValue(value, detail);
       },
+      detail: field.detail,
       status: field.error ? 'error' : undefined,
       placeholder,
       options: setterOptions,
@@ -325,6 +323,7 @@ export function SettingFormItem(props: FormItemProps) {
   if (props === undefined || props.setter === undefined) {
     return;
   }
+  // const detail = useContext(FormModelProvider)
   const { setter } = props;
   const Comp = REGISTERED_FORM_ITEM_MAP[setter];
   if (Comp == null) {

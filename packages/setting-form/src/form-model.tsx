@@ -9,6 +9,7 @@ export interface IFormModel {
   getField: (name: string) => Field;
   getSubModel: (name: string) => SubModel;
   onChange: (name: string, value: any, field?: Field) => void;
+  getAllValue?: () => any;
 }
 
 export interface FormModelOptionsType {
@@ -51,15 +52,16 @@ export class FormModel implements IFormModel {
   getValue(name: string, defaultValue?: any) {
     return observableGetIn(this.values, name, defaultValue);
   }
-
+  getAllValue() {
+    return this.values;
+  }
   setValue(name: string, value: any) {
-    console.log(name, value, 'fk!!!!!!!!!!!!');
-
     observableSetIn(this.values, name, value);
   }
 
   getField(name: string) {
     let field: Field = this._fieldMap.get(name);
+
     if (field == null) {
       field = new Field({ parent: this, name });
       this._fieldMap.set(name, field);
@@ -146,6 +148,7 @@ class SubModel implements IFormModel {
 interface FieldCreateOptionsType {
   parent: IFormModel;
   name: string;
+  getAllValue?: any;
 }
 
 interface FieldConfigType {
@@ -190,7 +193,7 @@ export class Field {
   constructor(options: FieldCreateOptionsType) {
     this.parent = options.parent;
     this.name = options.name;
-
+    this.detail = options.parent.getAllValue()?.detail;
     makeObservable(this, {
       state: observable,
       value: computed,
@@ -201,12 +204,12 @@ export class Field {
     });
   }
 
+  // 验证
   validate = async (trigger: FieldValidateTriggerType = '*') => {
     const shouldValidate = ['*', 'blur', 'change'].includes(trigger);
     if (!shouldValidate) {
       return;
     }
-
     const { validate } = this.config;
     const value = this.value;
     const actualValidate = async () => {
@@ -225,7 +228,6 @@ export class Field {
       this.state.cancelValidation = null;
       this.state.validating = false;
     });
-
     return actualValidate().then(
       action((error) => {
         if (cancelled) {
@@ -252,7 +254,7 @@ export class Field {
   setValue = (nextValue: any, valueDetail: any) => {
     this.detail = valueDetail;
     this.value = nextValue;
-    return this.validate('change');
+    this.parent?.onChange?.(this.name, this.value, this);
   };
 
   setConfig(config: FieldConfigType) {
