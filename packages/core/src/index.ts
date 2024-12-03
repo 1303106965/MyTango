@@ -6,3 +6,4 @@ export * from './types';
 export { default as generator } from '@babel/generator';
 export { default as traverse } from '@babel/traverse';
 export * from '@babel/parser';
+export * from './store'

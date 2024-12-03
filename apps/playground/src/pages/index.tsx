@@ -14,7 +14,7 @@ import {
   DndQuery,
   themeLight,
 } from '@package/snwit-designer';
-import { createEngine, Workspace } from '@package/snwit-core';
+import { createEngine, Workspace, store } from '@package/snwit-core';
 import prototypes from '../helpers/prototypes';
 import { Logo, ProjectDetail, bootHelperVariables, emptyPageCode, sampleFiles } from '../helpers';
 import {
@@ -26,8 +26,7 @@ import {
   createFromIconfontCN,
 } from '@ant-design/icons';
 import { Action, PackageOutlined } from '@package/snwit-ui';
-import { setupExpoProject } from '../../setupExpoProject';
-
+import { Provider } from 'react-redux';
 const { Step } = Steps;
 
 const menuData = {
@@ -169,88 +168,89 @@ export default function App() {
   };
 
   return (
-    <Designer
-      theme={themeLight}
-      engine={engine}
-      config={{
-        customActionVariables: bootHelperVariables,
-        customExpressionVariables: bootHelperVariables,
-      }}
-      sandboxQuery={sandboxQuery}
-    >
-      <DesignerPanel
-        logo={<Logo />}
-        description={<ProjectDetail />}
-        actions={
-          <Box px="l">
-            <Toolbar>
-              <Toolbar.Item key="routeSwitch" placement="left" activeViews={['design']} />
-              <Toolbar.Item key="addPage" placement="left" activeViews={['design']}>
-                <Action
-                  tooltip="添加页面"
-                  shape="outline"
-                  icon={<PlusOutlined />}
-                  onClick={() => setShowNewPageModal(true)}
-                />
-              </Toolbar.Item>
-              <Toolbar.Item key="history" placement="left" activeViews={['design']} />
-              <Toolbar.Item key="preview" placement="left" activeViews={['design']} />
-              <Toolbar.Item key="togglePanel" placement="right" activeViews={['design']} />
-              <Toolbar.Item key="modeSwitch" placement="right" />
-              <Toolbar.Separator />
-              <Toolbar.Item placement="right">
-                <Space>
-                  <Button type="primary" onClick={publishApk}>
-                    发布
-                  </Button>
-                </Space>
-              </Toolbar.Item>
-            </Toolbar>
-            <Modal
-              title="添加新页面"
-              open={showNewPageModal}
-              onCancel={() => setShowNewPageModal(false)}
-              footer={null}
-            >
-              <Form
-                form={form}
-                onFinish={(values) => {
-                  workspace.addViewFile(values.name, emptyPageCode);
-                  setShowNewPageModal(false);
-                }}
-                layout="vertical"
-              >
-                <Form.Item label="文件名" name="name" required rules={[{ required: true }]}>
-                  <Input placeholder="请输入文件名" />
-                </Form.Item>
-                <Form.Item>
-                  <Button type="primary" htmlType="submit">
-                    提交
-                  </Button>
-                </Form.Item>
-              </Form>
-            </Modal>
-          </Box>
-        }
+    <Provider store={store}>
+      <Designer
+        theme={themeLight}
+        engine={engine}
+        config={{
+          customActionVariables: bootHelperVariables,
+          customExpressionVariables: bootHelperVariables,
+        }}
+        sandboxQuery={sandboxQuery}
       >
-        <Sidebar>
-          <Sidebar.Item
-            key="components"
-            label="组件"
-            icon={<AppstoreAddOutlined />}
-            widgetProps={{
-              menuData,
-            }}
-          />
-          <Sidebar.Item key="outline" label="结构" icon={<BuildOutlined />} />
-          <Sidebar.Item
-            key="variables"
-            label="变量"
-            icon={<FunctionOutlined />}
-            isFloat
-            width={800}
-          />
-          {/* <Sidebar.Item key="dataSource" label="接口" icon={<ApiOutlined />} isFloat width={800} />
+        <DesignerPanel
+          logo={<Logo />}
+          description={<ProjectDetail />}
+          actions={
+            <Box px="l">
+              <Toolbar>
+                <Toolbar.Item key="routeSwitch" placement="left" activeViews={['design']} />
+                <Toolbar.Item key="addPage" placement="left" activeViews={['design']}>
+                  <Action
+                    tooltip="添加页面"
+                    shape="outline"
+                    icon={<PlusOutlined />}
+                    onClick={() => setShowNewPageModal(true)}
+                  />
+                </Toolbar.Item>
+                <Toolbar.Item key="history" placement="left" activeViews={['design']} />
+                <Toolbar.Item key="preview" placement="left" activeViews={['design']} />
+                <Toolbar.Item key="togglePanel" placement="right" activeViews={['design']} />
+                <Toolbar.Item key="modeSwitch" placement="right" />
+                <Toolbar.Separator />
+                <Toolbar.Item placement="right">
+                  <Space>
+                    <Button type="primary" onClick={publishApk}>
+                      发布
+                    </Button>
+                  </Space>
+                </Toolbar.Item>
+              </Toolbar>
+              <Modal
+                title="添加新页面"
+                open={showNewPageModal}
+                onCancel={() => setShowNewPageModal(false)}
+                footer={null}
+              >
+                <Form
+                  form={form}
+                  onFinish={(values) => {
+                    workspace.addViewFile(values.name, emptyPageCode);
+                    setShowNewPageModal(false);
+                  }}
+                  layout="vertical"
+                >
+                  <Form.Item label="文件名" name="name" required rules={[{ required: true }]}>
+                    <Input placeholder="请输入文件名" />
+                  </Form.Item>
+                  <Form.Item>
+                    <Button type="primary" htmlType="submit">
+                      提交
+                    </Button>
+                  </Form.Item>
+                </Form>
+              </Modal>
+            </Box>
+          }
+        >
+          <Sidebar>
+            <Sidebar.Item
+              key="components"
+              label="组件"
+              icon={<AppstoreAddOutlined />}
+              widgetProps={{
+                menuData,
+              }}
+            />
+            <Sidebar.Item key="outline" label="结构" icon={<BuildOutlined />} />
+            <Sidebar.Item
+              key="variables"
+              label="变量"
+              icon={<FunctionOutlined />}
+              isFloat
+              width={800}
+            />
+            {/* <Sidebar.Item key="dataSource" label="接口" icon={<ApiOutlined />} isFloat width={800} />
           <Sidebar.Item
             key="dependency"
             label="依赖"
@@ -258,37 +258,38 @@ export default function App() {
             isFloat
             width={800}
           /> */}
-        </Sidebar>
-        <WorkspacePanel>
-          {/* <WorkspaceView mode="code">
+          </Sidebar>
+          <WorkspacePanel>
+            {/* <WorkspaceView mode="code">
             <CodeEditor />
           </WorkspaceView> */}
-          <WorkspaceView mode="design">
-            <Sandbox
-              bundlerURL="https://sanbox.snwit.com/"
-              onMessage={(e: any) => {
-                if (e.type === 'done') {
-                  const sandboxWindow: any = sandboxQuery.window;
-                  if (sandboxWindow.TangoAntd) {
-                    // if (sandboxWindow.TangoAntd.menuData) {
-                    //   setMenuData(sandboxWindow.TangoAntd.menuData);
-                    // }
-                    if (sandboxWindow.TangoAntd.prototypes) {
-                      workspace.setComponentPrototypes(sandboxWindow.TangoAntd.prototypes);
+            <WorkspaceView mode="design">
+              <Sandbox
+                bundlerURL="https://sanbox.snwit.com/"
+                onMessage={(e: any) => {
+                  if (e.type === 'done') {
+                    const sandboxWindow: any = sandboxQuery.window;
+                    if (sandboxWindow.TangoAntd) {
+                      // if (sandboxWindow.TangoAntd.menuData) {
+                      //   setMenuData(sandboxWindow.TangoAntd.menuData);
+                      // }
+                      if (sandboxWindow.TangoAntd.prototypes) {
+                        workspace.setComponentPrototypes(sandboxWindow.TangoAntd.prototypes);
+                      }
+                    }
+                    if (sandboxWindow.localTangoComponentPrototypes) {
+                      workspace.setComponentPrototypes(sandboxWindow.localTangoComponentPrototypes);
                     }
                   }
-                  if (sandboxWindow.localTangoComponentPrototypes) {
-                    workspace.setComponentPrototypes(sandboxWindow.localTangoComponentPrototypes);
-                  }
-                }
-              }}
-              navigatorExtra={<Button size="small">保存</Button>}
-            />
-          </WorkspaceView>
-        </WorkspacePanel>
-        <SettingPanel />
-      </DesignerPanel>
-      <CreateExpoProjectModal visible={modalVisible} onClose={() => setModalVisible(false)} />
-    </Designer>
+                }}
+                navigatorExtra={<Button size="small">保存</Button>}
+              />
+            </WorkspaceView>
+          </WorkspacePanel>
+          <SettingPanel />
+        </DesignerPanel>
+        <CreateExpoProjectModal visible={modalVisible} onClose={() => setModalVisible(false)} />
+      </Designer>
+    </Provider>
   );
 }
