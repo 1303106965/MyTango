@@ -52,6 +52,8 @@ export const VariablePanel = observer(
               workspace.removeStoreVariable(variableKey);
             }}
             onUpdateStoreVariable={(variableKey, code) => {
+              console.log(variableKey, code, 'variableKey, codevariableKey, code');
+
               workspace.updateStoreVariable(variableKey, code);
             }}
           />

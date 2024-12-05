@@ -17,7 +17,6 @@ import { InputProps } from 'antd';
 import { useFormModel, useFormVariable } from './context';
 import { FormControl, ToggleCodeButton } from './form-ui';
 import { Box, Text } from 'coral-system';
-import { ISetterOnChangeCallbackDetail } from './types';
 
 export interface FormItemProps extends IComponentProp {
   /**
@@ -36,7 +35,7 @@ export interface FormItemProps extends IComponentProp {
 
 export interface FormItemComponentProps<T = any> {
   value?: any;
-  onChange: (value: any, detail?: ISetterOnChangeCallbackDetail) => void;
+  onChange: (value: any, detail?: any) => void;
   readOnly?: boolean;
   disabled?: boolean;
   status?: InputProps['status'];
@@ -212,10 +211,11 @@ export function createFormItem(options: IFormItemCreateOptions) {
       value: setterValue,
       defaultValue,
       onChange(value, detail = {}) {
-        if ((setterType === 'code' || isCodeSetter) && isString(value) && value) {
+        if ((setterType === 'code' || detail.paramType === 'param') && isString(value) && value) {
           detail.rawCode = value; // 在 detail 中记录原始的 code
           value = wrapCode(value);
         }
+        console.log(value, detail, isCodeSetter);
         field.setValue(value, detail);
       },
       detail: field.detail,
@@ -327,17 +327,17 @@ export function SettingFormItem(props: FormItemProps) {
   const { setter } = props;
   const Comp = REGISTERED_FORM_ITEM_MAP[setter];
   if (Comp == null) {
-    const Fallback = REGISTERED_FORM_ITEM_MAP.codeSetter;
-    return (
-      <Fallback
-        {...props}
-        footer={
-          <Text color="#faad14" mt="m">
-            invalid {props.setter}, fallback to codeSetter
-          </Text>
-        }
-      />
-    );
+    // const Fallback = REGISTERED_FORM_ITEM_MAP.codeSetter;
+    // return (
+    //   <Fallback
+    //     {...props}
+    //     footer={
+    //       <Text color="#faad14" mt="m">
+    //         invalid {props.setter}, fallback to codeSetter
+    //       </Text>
+    //     }
+    //   />
+    // );
     return;
   }
   return React.createElement(Comp, props);
