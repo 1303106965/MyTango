@@ -157,7 +157,6 @@ export function VariableTree(props: VariableTreeProps) {
 
   const treeData = useMemo(() => {
     const pattern = new RegExp(keyword, 'ig');
-    console.log(keyword, pattern, dataSource, '-------------');
     return keyword
       ? filterTreeData(dataSource, (leaf) => pattern.test(leaf.title), 'children', true)
       : dataSource;
@@ -205,7 +204,7 @@ export function VariableTree(props: VariableTreeProps) {
                     {node.showRemoveButton && (
                       <Popconfirm
                         zIndex={99999}
-                        title={`确认删除吗 ${node.title}？该操作会导致引用此模型的代码报错，请谨慎操作！`}
+                        title={`确认删除吗 ${node.title}？该操作会影响使用此变量的，请谨慎操作！`}
                         onCancel={(e) => {
                           e.stopPropagation();
                         }}
@@ -341,6 +340,8 @@ export function VariableTree(props: VariableTreeProps) {
                     <ValueDefine
                       data={activeNode}
                       onSave={(variableKey, code) => {
+                        console.log(variableKey, activeNode, '%%%%%%%%%%%%%%%%%%%');
+
                         onUpdateStoreVariable(variableKey, code);
                         // 更新当前节点 code
                         setActiveNode((pre) => ({ ...pre, raw: code }));

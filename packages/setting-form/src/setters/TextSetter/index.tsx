@@ -4,7 +4,6 @@ import { FormItemComponentProps } from '../../form-item';
 import styles from './style.module.scss';
 import { ExpressionPopover } from '../VariablePopover';
 const noop = () => {};
-
 export function TextSetter({
   value: valueProp,
   onChange = noop,
@@ -17,11 +16,13 @@ export function TextSetter({
   const handleChange = (value: string) => {
     setParamType(value);
   };
+  console.log(valueProp, props, '@@@@@@@@@@@@@@@@@');
+
   useEffect(() => {
     setValue(valueProp);
   }, [valueProp]);
-  const submitParam = (value: string) => {
-    
+  const submitParam = (value: any) => {
+    onChange(value, { paramType, value: value, selVar });
   };
   return (
     <>
@@ -53,9 +54,9 @@ export function TextSetter({
           placeholder="选择变量"
           autoCompleteOptions={['']}
           value={selVar}
-          onOk={(value) => {
-            setSelVar(value);
-            submitParam(value);
+          onOk={(path, value) => {
+            setSelVar(path);
+            submitParam(path);
           }}
         />
       )}

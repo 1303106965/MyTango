@@ -329,7 +329,6 @@ export const Sandbox = observer(
     console.log(mode, designer, '?????????????');
 
     const onViewChange = (data: any, { isActive }: ISandboxEventHandlerConfig) => {
-      console.log(mode, designer, '-----------------');
       if (isActive) {
         navigatorRef.current.changeRelativeUrl(data?.pathname + data?.search);
       }

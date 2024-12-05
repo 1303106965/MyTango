@@ -11,7 +11,7 @@ export interface ExpressionPopoverProps {
   placeholder?: string;
   defaultValue?: string;
   value?: string;
-  onOk?: (value: string) => void;
+  onOk?: (path: string, value: any) => void;
   dataSource?: any[];
   autoCompleteOptions?: string[];
   /**
@@ -165,7 +165,6 @@ export function ExpressionPopover({
                 if (node.type === 'function') {
                   return;
                 }
-
                 return getValue(evaluateContext['tango'], node.key);
               }}
             />
@@ -179,7 +178,7 @@ export function ExpressionPopover({
             size="small"
             onClick={() => {
               if (!error) {
-                onOk(exp);
+                onOk(exp, getValue(evaluateContext['tango'], exp));
                 close();
               }
             }}
