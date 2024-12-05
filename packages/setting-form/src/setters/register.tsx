@@ -1,7 +1,7 @@
 import React from 'react';
 import { BoolSetter } from './bool-setter';
 import { IdSetter } from './id-setter';
-import { TextAreaSetter, TextSetter } from './text-setter';
+import { TextAreaSetter, TextSetter } from './TextSetter';
 import { NumberSetter, SliderSetter } from './number-setter';
 import { IFormItemCreateOptions, register } from '../form-item';
 
