@@ -23,17 +23,6 @@ export function getCallbackValue(value: string, template?: string) {
   return template ? interpolate(template, { content: value }) : `() => {\n  ${value}\n}`;
 }
 
-const suffixStyle = css`
-  display: flex;
-  align-items: center;
-  .anticon-close-circle {
-    color: rgba(0, 0, 0, 0.25);
-    &:hover {
-      color: rgba(0, 0, 0, 0.45);
-    }
-  }
-`;
-
 export interface SelStoreSetterProps extends FormItemComponentProps<string> {
   modalTitle?: string;
   modalTip?: string;

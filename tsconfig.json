@@ -6,6 +6,8 @@
     "sourceMap": true,
     "resolveJsonModule": true,
     "strictFunctionTypes": true,
+    "typeRoots": ["./node_modules/@types", "./"], // 确保包含根目录
+    "moduleResolution": "node",
     "paths": {
       "@package/snwit-helpers": ["packages/helpers/src/index.ts"],
       "@package/snwit-core": ["packages/core/src/index.ts"],
