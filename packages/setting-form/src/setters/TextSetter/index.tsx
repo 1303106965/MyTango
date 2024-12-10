@@ -10,9 +10,10 @@ export function TextSetter({
   placeholder = '请输入文本',
   ...props
 }: FormItemComponentProps<string>) {
-  const [selVar, setSelVar] = useState<string>('');
-  const [valueState, setValue] = useState(valueProp);
-  const [paramType, setParamType] = useState('');
+  const { detail } = props;
+  const [selVar, setSelVar] = useState<string>(detail?.selVar || '');
+  const [valueState, setValue] = useState(detail?.value || '');
+  const [paramType, setParamType] = useState(detail?.paramType || '');
   const handleChange = (value: string) => {
     setParamType(value);
   };
@@ -22,13 +23,15 @@ export function TextSetter({
     setValue(valueProp);
   }, [valueProp]);
   const submitParam = (value: any) => {
-    onChange(value, { paramType, value: value, selVar });
+    onChange(value, { paramType, value: value, selVar: value });
   };
   return (
     <>
       <Select
         onChange={handleChange}
         style={{ width: 303 }}
+        value={paramType}
+        placeholder="选择参数类型"
         options={[
           { value: 'param', label: '参数' },
           { value: 'value', label: '值' },

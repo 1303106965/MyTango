@@ -47,6 +47,8 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
   };
 
   const formValue = getSettingValue(workspace.selectSource.firstNode?.props || {});
+  console.log(formValue, '-formValueformValue-');
+
   const formModel = new FormModel(formValue, {
     onChange(name, value, field) {
       if (!name) {

@@ -102,12 +102,12 @@ export default function App() {
   const publishApk = async () => {
     let projectFiles = workspace.listFiles();
     console.log(projectFiles);
-    // setModalVisible(true);
-    // await fetch('http://localhost:3001/create-expo-project', {
-    //   method: 'POST',
-    //   headers: { 'Content-Type': 'application/json' },
-    //   body: JSON.stringify({ projectFiles: projectFiles /* 传入的文件数据 */ }),
-    // }).catch((error) => console.error('请求失败', error));
+    setModalVisible(true);
+    await fetch('http://localhost:3001/create-expo-project', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ projectFiles: projectFiles /* 传入的文件数据 */ }),
+    }).catch((error) => console.error('请求失败', error));
   };
 
   const CreateExpoProjectModal = ({ visible, onClose }: any) => {

@@ -129,32 +129,13 @@ runApp({
 });
 `;
 
-const storeCounter = `
-import { defineStore } from '@music163/tango-boot';
-
-const counter = defineStore({
-  // state
-  num: 0,
-
-  // action
-  increment: () => counter.num++,
-
-  decrement: () => {
-    counter.num--;
-  },
-}, 'counter');
-
-export default counter;
-`;
-
 const viewHomeCode = `
 import React from "react";
 import { definePage } from "@music163/tango-boot";
 // import * as Snwit from 'snwit-android-components';
 import { Page,Section } from 'snwit-android-components';
 export default function App() {
-  return (<Page>
-    <Section></Section>
+  return (<Page title="Page">
   </Page>)}
 `;
 
@@ -175,51 +156,6 @@ function App() {
 export default definePage(App);
 `;
 
-const componentsButtonCode = `
-import React from 'react';
-import { registerComponentPrototype } from '../utils';
-
-export default function MyButton(props) {
-  return <button {...props}>my button</button>
-}
-
-registerComponentPrototype({
-  name: 'LocalButton',
-  title: 'Local Button',
-  exportType: 'namedExport',
-  package: '/src/components',
-  props: [
-    { name: 'background', title: '背景色', setter: 'colorSetter'  },
-  ],
-});
-`;
-
-const outButtonCode = `
-import React from 'react';
-
-export default function OutButton(props) {
-  return <button {...props}>Out button (from other file)</button>
-}
-`;
-
-const componentsInputCode = `
-import React from 'react';
-import { registerComponentPrototype } from '../utils';
-
-export default function MyInput(props) {
-  return <input {...props} />;
-}
-
-registerComponentPrototype({
-  name: 'LocalInput',
-  title: 'Local Input',
-  exportType: 'namedExport',
-  package: '/src/components',
-  props: [
-    { name: 'color', title: '文本色', setter: 'colorSetter'  },
-  ],
-});
-`;
 
 const storeApp = `
 import { defineStore } from '@music163/tango-boot';
@@ -229,57 +165,6 @@ export default defineStore({
 
   array: [1, 2, 3],
 }, 'app');
-`;
-
-const serviceCode = `
-import { defineServices } from '@music163/tango-boot';
-import './sub';
-
-export default defineServices({
-  longLongLongLongLongLongLongLongGet: {
-    url: 'https://nei.hz.netease.com/api/apimock-v2/cc974ffbaa7a85c77f30e4ce67deb67f/api/getUserProfile',
-    formatter: res => res.data,
-    headers: {
-      'Content-Type': 'application/json',
-    }
-  },
-  get: {
-    url: 'https://nei.hz.netease.com/api/apimock-v2/cc974ffbaa7a85c77f30e4ce67deb67f/api/getUserProfile',
-    formatter: res => res.data,
-    headers: {
-      'Content-Type': 'application/json',
-    }
-  },
-  list: {
-    url: 'https://nei.hz.netease.com/api/apimock-v2/c45109399a1d33d83e32a59984b25b00/anchor-list-normal',
-  },
-  add: {
-    url: 'https://nei.hz.netease.com/api/apimock-v2/c45109399a1d33d83e32a59984b25b00/api/users',
-    method: 'post',
-    description: '新增用户'
-  },
-  update: {
-    url: 'https://nei.hz.netease.com/api/apimock-v2/c45109399a1d33d83e32a59984b25b00/api/users',
-    method: 'post',
-    description: '更新用户'
-  },
-  delete: {
-    url: 'https://nei.hz.netease.com/api/apimock-v2/c45109399a1d33d83e32a59984b25b00/api/users?id=1',
-    description: '删除用户'
-  },
-});
-`;
-
-const subServiceCode = `
-import { defineServices } from '@music163/tango-boot';
-
-export default defineServices({
-  list: {
-    url: 'https://nei.hz.netease.com/api/apimock-v2/c45109399a1d33d83e32a59984b25b00/anchor-list-normal',
-  },
-}, {
-  namespace: 'sub',
-});
 `;
 
 const lessCode = `
