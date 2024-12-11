@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useBoolean } from '@package/snwit-helpers';
 import { Panel } from '@package/snwit-ui';
 import { observer, useWorkspace, useWorkspaceData } from '@package/snwit-context';
@@ -6,7 +6,6 @@ import { VariableTree } from '../components';
 import { CODE_TEMPLATES } from '../helpers';
 import { AddStoreForm } from '../components/variable-tree/add-store';
 import { useDispatch, useSelector } from 'react-redux';
-
 export interface VariablePanelProps {
   newStoreTemplate?: string;
 }
@@ -19,6 +18,8 @@ export const VariablePanel = observer(
     const storeNames = storeVariables.map((item) => item.title) as string[];
     const user = useSelector((state: any) => state.user);
     const dispatch = useDispatch();
+    console.log(storeVariables, '---storeVariablesstoreVariables---');
+    const [variables, setVariables] = useState(storeVariables);
     return (
       <Panel
         className="ModelView"
@@ -44,7 +45,7 @@ export const VariablePanel = observer(
           <VariableTree
             height="100%"
             defaultValueDetailMode="define"
-            dataSource={storeVariables}
+            dataSource={variables}
             onAddStoreVariable={(storeName, data) => {
               workspace.addStoreState(storeName, data.name, data.initialValue);
             }}
@@ -52,8 +53,6 @@ export const VariablePanel = observer(
               workspace.removeStoreVariable(variableKey);
             }}
             onUpdateStoreVariable={(variableKey, code) => {
-              console.log(variableKey, code, 'variableKey, codevariableKey, code');
-
               workspace.updateStoreVariable(variableKey, code);
             }}
           />

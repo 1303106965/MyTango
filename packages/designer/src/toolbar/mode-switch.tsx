@@ -21,7 +21,7 @@ export const ModeSwitchTool = observer(() => {
       >
         <BorderOutlined />
       </ToggleButton>
-      <ToggleButton
+      {/* <ToggleButton
         shape="ghost"
         selected={designer.activeView === 'code'}
         onClick={() => {
@@ -42,7 +42,7 @@ export const ModeSwitchTool = observer(() => {
         tooltip="双屏视图"
       >
         <DualOutlined />
-      </ToggleButton>
+      </ToggleButton> */}
     </Group>
   );
 });
