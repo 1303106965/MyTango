@@ -132,13 +132,19 @@ export default function App() {
         setStepDescription(data.message); // 更新当前步骤的描述信息
         if (data.step === 'create') {
           setCurrent(1);
-          setStepDescription('正在创建 Expo 项目...');
+          setStepDescription('正在整理文件...');
         } else if (data.step === 'writeFiles') {
           setCurrent(2);
           setStepDescription('正在写入项目文件...');
-        } else if (data.step === 'done') {
+        } else if (data.step === 'install') {
           setCurrent(3);
-          setStepDescription('项目创建完成！');
+          setStepDescription('构建项目依赖...');
+        } else if (data.step === 'build') {
+          setCurrent(4);
+          setStepDescription('打包APK...');
+        } else if (data.step === 'apkReady') {
+          setCurrent(5);
+          setStepDescription('项目创建成功');
           message.success('项目创建成功');
           eventSource.close();
           onClose();
@@ -159,9 +165,10 @@ export default function App() {
       <Modal title="发布安卓应用" visible={visible} onCancel={onClose} footer={null}>
         <Steps direction="vertical" current={current}>
           <Step title="初始化" description={current >= 1 ? '准备创建 Expo 项目' : '等待中...'} />
-          <Step title="创建项目" description={current >= 1 ? stepDescription : '等待中...'} />
           <Step title="写入文件" description={current >= 2 ? stepDescription : '等待中...'} />
-          <Step title="完成" description={current === 3 ? stepDescription : '等待中...'} />
+          <Step title="构建项目依赖" description={current >= 3 ? stepDescription : '等待中...'} />
+          <Step title="打包APK" description={current >= 4 ? stepDescription : '等待中...'} />
+          <Step title="完成" description={current === 5 ? stepDescription : '等待中...'} />
         </Steps>
       </Modal>
     );
@@ -250,19 +257,8 @@ export default function App() {
               isFloat
               width={800}
             />
-            {/* <Sidebar.Item key="dataSource" label="接口" icon={<ApiOutlined />} isFloat width={800} />
-          <Sidebar.Item
-            key="dependency"
-            label="依赖"
-            icon={<PackageOutlined />}
-            isFloat
-            width={800}
-          /> */}
           </Sidebar>
           <WorkspacePanel>
-            {/* <WorkspaceView mode="code">
-            <CodeEditor />
-          </WorkspaceView> */}
             <WorkspaceView mode="design">
               <Sandbox
                 bundlerURL="https://sanbox.snwit.com/"

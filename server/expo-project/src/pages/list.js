@@ -1,7 +1,11 @@
-import React from "react";
-import { definePage } from "@music163/tango-boot"; // import * as Snwit from 'snwit-android-components';
+import React, { useState, useEffect } from "react";
+import globalTango, { definePage } from "@music163/tango-boot"; // import * as Snwit from 'snwit-android-components';
 import { Page, Section, Button } from "snwit-android-components";
-export default function App() {
+const App = () => {
+  const [tango, setTango] = useState(globalTango);
+  useEffect(() => {
+    setTango(globalTango);
+  }, []);
   return (
     <Page
       title={tango.stores.app?.title}
@@ -26,4 +30,5 @@ export default function App() {
       />
     </Page>
   );
-}
+};
+export default App;

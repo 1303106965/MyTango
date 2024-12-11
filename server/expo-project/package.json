@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@expo/vector-icons": "^14.0.2",
+    "@music163/tango-boot": "0.3.5",
     "@react-navigation/bottom-tabs": "^7.0.0",
     "@react-navigation/native": "^7.0.0",
     "expo": "~52.0.9",
@@ -30,6 +31,9 @@
     "expo-symbols": "~0.2.0",
     "expo-system-ui": "~4.0.3",
     "expo-web-browser": "~14.0.1",
+    "mobx": "^6.13.5",
+    "mobx-react-lite": "^4.0.7",
+    "prop-types": "15.7.2",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-native": "0.76.2",
@@ -40,8 +44,7 @@
     "react-native-web": "~0.19.13",
     "react-native-webview": "13.12.4",
     "snwit-android-components": "latest",
-    "@music163/tango-boot": "0.3.5",
-    "prop-types": "15.7.2",
+    "styled-components": "^6.1.13",
     "tslib": "2.5.0"
   },
   "devDependencies": {

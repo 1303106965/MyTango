@@ -17,8 +17,6 @@ export function TextSetter({
   const handleChange = (value: string) => {
     setParamType(value);
   };
-  console.log(valueProp, props, '@@@@@@@@@@@@@@@@@');
-
   useEffect(() => {
     setValue(valueProp);
   }, [valueProp]);

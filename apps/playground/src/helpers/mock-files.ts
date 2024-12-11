@@ -130,13 +130,14 @@ runApp({
 `;
 
 const viewHomeCode = `
-import React from "react";
-import { definePage } from "@music163/tango-boot";
-// import * as Snwit from 'snwit-android-components';
-import { Page,Section } from 'snwit-android-components';
-export default function App() {
+import React,{useState,useEffect} from "react";
+import tango,{ definePage } from "@music163/tango-boot";
+import { Page } from 'snwit-android-components';
+const App = ()=>{
   return (<Page title="Page">
-  </Page>)}
+  </Page>)
+}
+export default definePage(App);
 `;
 
 export const emptyPageCode = `
