@@ -133,6 +133,7 @@ const viewHomeCode = `
 import React,{useState,useEffect} from "react";
 import tango,{ definePage } from "@music163/tango-boot";
 import { Page } from 'snwit-android-components';
+import '../stores/app';
 const App = ()=>{
   return (<Page title="Page">
   </Page>)
