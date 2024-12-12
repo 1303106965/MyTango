@@ -9,7 +9,6 @@ import {
   Toolbar,
   WorkspacePanel,
   WorkspaceView,
-  CodeEditor,
   Sandbox,
   DndQuery,
   themeLight,
@@ -39,26 +38,13 @@ const menuData = {
         // 'Columns',
         // 'Column',
         'List',
-        // 'Space',
-        // 'Typography',
-        // 'Title',
-        // 'Paragraph',
-        // 'Table',
-        // 'Each',
+        'Input',
       ],
     },
-    // {
-    //   title: '输入',
-    //   items: ['Input', 'InputNumber', 'Select'],
-    // },
-    // {
-    //   title: 'Formily表单',
-    //   items: ['FormilyForm', 'FormilyFormItem', 'FormilySubmit', 'FormilyReset'],
-    // },
-    // {
-    //   title: '数据展示',
-    //   items: ['Comment'],
-    // },
+    {
+      title: '输入',
+      items: ['Input'],
+    },
   ],
 };
 

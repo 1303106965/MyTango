@@ -204,7 +204,7 @@ function MaterialList({ data, filterKeyword, type = 'common' }: MaterialListProp
   const workspace = useWorkspace();
   const { layout } = usePanelContext();
   const isGrid = layout === 'grid';
-
+  console.log(data, 'data-=-=-=-=-=-=');
   return (
     <Box className="ComponentsViewList">
       {data.map((cate) => {

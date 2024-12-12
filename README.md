@@ -47,3 +47,109 @@ makeObservable 的作用
 声明计算属性 (computed)： 使用 computed 可以声明那些基于其他响应式数据计算得出的值。这些值会在依赖的响应式数据变化时自动更新。
 
 声明动作方法 (action)： 使用 action 声明方法，表示该方法会修改状态。MobX 会优化这些方法的执行，确保在执行时不会产生不必要的副作用（例如不必要的计算或渲染）。
+
+组件开发流程
+tips: 不管什么组件首先一定是从react-native中导入的组件,自定义组件也要严格按照react-native的要求实现
+
+1. 在项目snwit-android-components中进行组件的开发
+2. 在src/components下以组件名称创建文件的前端结构代码并在index文件里导出
+3. 在src/prototypes下进行组件边栏配置
+4. 主要配置信息export interface IComponentProp<T = any> {
+   /**
+   _ 属性名
+   _/
+   name: string;
+   /**
+   _ 属性中文名
+   _/
+   title?: string;
+   /**
+   _ 属性提示信息
+   _/
+   tip?: string;
+   /**
+   _ 属性的分组
+   _ - basic 常用属性
+   _ - style 样式属性
+   _ - advanced 高级属性
+   _ - event 事件属性
+   _ - data 数据属性
+   _/
+   group?: 'basic' | 'event' | 'style' | 'data' | 'advanced';
+   /\*\*
+   _ 帮助文档链接地址
+   _ @example https://foo.bar/help
+   _/
+   docs?: string;
+   /**
+   _ 组件默认展示的值
+   _/
+   defaultValue?: any;
+   /**
+   _ 首次拖拽后用来初始化组件的属性值
+   _ @example "str" 字符串
+   _ @example 1 数字
+   _ @example "{() => {}}" 函数
+   _ @example "{1}" 表达式
+   _ @example "%random()%" 内置命令
+   _/
+   initValue?: any;
+   /\*\*
+   _ 如果是对象属性，这里声明子属性列表
+   _/
+   props?: IComponentProp[];
+   /\*\*
+   _ 输入提示
+   _/
+   placeholder?: string;
+   /\*\*
+   _ 如果没提供 initValue，是否自动初始化
+   _/
+   autoInitValue?: boolean;
+   /\*\*
+   _ 自动补全的提示值，仅对 ExpressionSetter 有效
+   _/
+   autoCompleteOptions?: string[];
+   /\*\*
+   _ value 的模板，一般用于函数类型的属性，便于 setter 用来拼装返回值
+   _ @example "(arg1, arg2, arg3) => { {{content}}}"
+   _/
+   template?: string;
+   /**
+   _ 设置器
+   _/
+   setter?: string;
+   /**
+   _ 传递给设置器的属性
+   _/
+   setterProps?: T;
+   /**
+   _ 动态设置传递给 setter 的属性
+   _ @deprecated 请使用 getProp 代替
+   \*/
+   getSetterProps?: (form: any) => T;
+   /**
+   _ 动态设置属性，覆盖已有的 prop 对象
+   _/
+   getProp?: (form: any) => Partial<Omit<IComponentProp<T>, 'getProp'>>;
+   /**
+   _ 配置项的可选值，setterProps.options 的简写
+   _/
+   options?: IOptionItem[];
+   /**
+   _ 是否禁用变量绑定
+   _/
+   disableVariableSetter?: boolean;
+   /**
+   _ 动态设置表单项是否展示
+   _/
+   getVisible?: (form: any) => boolean;
+   /**
+   _ 表单值校验逻辑
+   _/
+   validate?: ComponentPropValidate;
+   /\*\*
+   _ 标记属性是否已废弃
+   _/
+   deprecated?: boolean | string;
+   }
