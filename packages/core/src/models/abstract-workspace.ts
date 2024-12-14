@@ -30,7 +30,7 @@ import { JsAppEntryFile } from './js-app-entry-file';
 import { AbstractFile } from './abstract-file';
 import { JsonFile } from './json-file';
 import { AbstractJsFile } from './abstract-js-file';
-
+import { addComponent } from '../store/componentsSlice';
 export interface IWorkspaceInitConfig {
   /**
    * 入口文件
@@ -240,7 +240,6 @@ export abstract class AbstractWorkspace extends EventTarget {
     this.activeViewFile = '';
     this.files = new Map();
     this.isReady = false;
-
     if (options?.onFilesChange) {
       // 使用用户提供的 onFilesChange
       this.onFilesChange = options.onFilesChange;
@@ -879,7 +878,7 @@ export abstract class AbstractWorkspace extends EventTarget {
    * 将节点拽入视图中
    */
   dropNode() {
-    // debugger
+    debugger
     const dragSource = this.dragSource;
     const dropTarget = dragSource.dropTarget;
     if (!dragSource.prototype || !dropTarget.id) {
@@ -887,7 +886,8 @@ export abstract class AbstractWorkspace extends EventTarget {
       logger.error('invalid dragSource or dropTarget');
       return;
     }
-
+    console.log(dragSource,'-----------!!!!!---------');
+    
     // TODO: 这里需要一个额外的信息，DropTarget 的最近容器节点，用于判断目标元素是否可以被置入容器中
     const dragSourcePrototype = dragSource.prototype;
 
@@ -897,7 +897,6 @@ export abstract class AbstractWorkspace extends EventTarget {
         tid: this.activeViewModule.idGenerator.generateId(dragSource.prototype.name).id,
       };
     }
-
     let newNode;
     if (dragSource.id) {
       // 来自画布，完整的克隆该节点

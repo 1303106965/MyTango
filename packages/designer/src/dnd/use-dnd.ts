@@ -179,6 +179,7 @@ export function useDnd({
 
   let latestEnterId: string;
 
+  // 放置组件
   const onDrop = (e: React.DragEvent) => {
     e.preventDefault();
     if (
@@ -189,8 +190,8 @@ export function useDnd({
     ) {
       return;
     }
-
     workspace.dropNode();
+    console.log(workspace.dragSource,'wocao!!!!!!!!!!!!!!!!!');
     latestEnterId = undefined;
     moveListener?.off();
     upListener?.off();

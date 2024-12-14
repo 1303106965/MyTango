@@ -153,3 +153,19 @@ tips: 不管什么组件首先一定是从react-native中导入的组件,自定�
    _/
    deprecated?: boolean | string;
    }
+5.
+
+使用redux的状态
+添加组件配置
+dispatch(addComponent({ id: 'button1' }));
+更新组件属性
+dispatch(updateAttributes({ id: 'button1', attributes: { text: 'Click me' } }));
+更新组件事件
+dispatch(updateEvents({ id: 'button1', events: { onClick: () => console.log('Clicked!') } }));
+更新组件样式
+dispatch(updateStyles({ id: 'button1', styles: { color: 'red', fontSize: '16px' } }));
+删除组件
+dispatch(removeComponent({ id: 'button1' }));
+获取完整组件配置
+在需要保存时，可以从 Redux Store 获取所有组件配置：
+const componentsConfig = useSelector((state: RootState) => state.components.components);
