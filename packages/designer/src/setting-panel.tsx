@@ -5,7 +5,8 @@ import { Panel } from '@package/snwit-ui';
 import { clone, Dict, parseDndId } from '@package/snwit-helpers';
 import { observer, useDesigner, useWorkspace } from '@package/snwit-context';
 import { registerBuiltinSetters } from './setters';
-
+import { updateEvents } from '@package/snwit-core';
+import { useDispatch } from 'react-redux';
 let registered = false;
 if (!registered) {
   // 注册setter组件
@@ -24,7 +25,7 @@ const headerProps = {
 export const SettingPanel = observer((props: SettingPanelProps) => {
   const workspace = useWorkspace();
   const designer = useDesigner();
-
+  const dispatch = useDispatch();
   if (!designer.showRightPanel) {
     return <Box className="SettingPanel" />;
   }
@@ -76,9 +77,11 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
       } else if (!field.error) {
         // 针对 Form.Item 变化的情况
         workspace.updateSelectedNodeAttributes(
-          { [firstName]: realValue, detail: field.detail },
+          { [firstName]: realValue },
           field.detail?.relatedImports,
         );
+        console.log(name, value, field, formValue, 'hahahhahahahahahahahahaah');
+        dispatch(updateEvents({ id: formValue.tid, events: { detail: field.detail } }));
       }
     },
   });

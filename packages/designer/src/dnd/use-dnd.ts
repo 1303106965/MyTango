@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
 import { DropMethod, FileType, Designer, AbstractCodeWorkspace } from '@package/snwit-core';
-import { ISelectedItemData, events, getHotkey } from '@package/snwit-helpers';
+import { ISelectedItemData, events, getHotkey,uuid } from '@package/snwit-helpers';
 import {
   setElementStyle,
   getElementCSSDisplay,
@@ -10,7 +10,6 @@ import {
 import { DndQuery, DRAGGABLE_SELECTOR } from '.';
 import { Hotkey } from './hotkey';
 import { SelectModeType } from '../types';
-
 interface UseDndProps {
   workspace: AbstractCodeWorkspace;
   designer: Designer;
@@ -147,9 +146,9 @@ export function useDnd({
   };
 
   const onDragStart = (e: React.DragEvent) => {
-    // debugger;
+    debugger;
     e.dataTransfer.effectAllowed = 'move';
-    const dragSourceData = sandboxQuery.getDraggableParentsData(e.target as HTMLElement, false);
+    let dragSourceData:any = sandboxQuery.getDraggableParentsData(e.target as HTMLElement, false);
     if (!dragSourceData || !dragSourceData.name) {
       // 如果没有找到可拖拽元素，直接退出
       return;
@@ -159,16 +158,14 @@ export function useDnd({
     if (!prototype) {
       return;
     }
-
+    dragSourceData.comConfigId = uuid(dragSourceData.name,4)
     const { canDrag } = prototype.rules || {};
     if (canDrag && !canDrag()) {
       e.preventDefault();
       e.stopPropagation();
       return;
     }
-
     workspace.dragSource.set(dragSourceData);
-
     const ghost = getDragGhostElement();
     e.dataTransfer.setDragImage(ghost, 0, 0);
   };
@@ -191,7 +188,6 @@ export function useDnd({
       return;
     }
     workspace.dropNode();
-    console.log(workspace.dragSource,'wocao!!!!!!!!!!!!!!!!!');
     latestEnterId = undefined;
     moveListener?.off();
     upListener?.off();
