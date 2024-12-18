@@ -14,3 +14,6 @@ export type RootState = ReturnType<typeof store.getState>;
 
 // 定义 Dispatch 类型
 export type AppDispatch = typeof store.dispatch;
+
+// 导出componentsSlice的所有方法和属性
+export * from './componentsSlice';

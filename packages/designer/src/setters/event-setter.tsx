@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useState, useEffect } from 'react';
+import { useMount } from 'ahooks';
 import { css, Box } from 'coral-system';
 import { AutoComplete, Input } from 'antd';
 import { ActionSelect } from '@package/snwit-ui';
@@ -7,6 +8,8 @@ import { useWorkspace, useWorkspaceData } from '@package/snwit-context';
 import { Dict, wrapCode, interpolate } from '@package/snwit-helpers';
 import { SelStoreSetter } from './selstore-setter';
 import { value2code } from '@package/snwit-core';
+import { useSelector } from 'react-redux';
+import { selectComponentEventById, RootState } from '@package/snwit-core'; // 引入获取事件的 selector和store
 enum EventAction {
   NoAction = 'noAction',
   ConsoleLog = 'consoleLog',
@@ -31,21 +34,21 @@ export type EventSetterProps = FormItemComponentProps<string>;
  * 事件监听函数绑定器
  */
 export function EventSetter(props: EventSetterProps) {
-  console.log(props, 'eventprops!!!!!!!!!');
-
-  const { value, onChange, modalTitle, modalTip, template, detail } = props;
+  const { value, onChange, modalTitle, template } = props;
   const [type, setType] = useState<EventAction>(); // 事件类型
   const [temp, setTemp] = useState<any>(''); // 二级暂存值
   const { actionVariables, routeOptions } = useWorkspaceData();
   const workspace = useWorkspace();
   const modalOptions = workspace.activeViewModule.listModals() || [];
   const code = value2code(value);
-  useEffect(() => {
-    if (detail) {
-      setType(detail.func);
-      setTemp({ ...detail });
+  const { tid } = workspace.selectSource.firstNode?.props;
+  const events = useSelector((state: RootState) => selectComponentEventById(state, tid));
+  useMount(() => {
+    if (events.detail) {
+      setType(events.detail.func);
+      setTemp({ ...events.detail });
     }
-  }, [detail]);
+  });
   const handleChange = useCallback<FormItemComponentProps['onChange']>(
     (nextValue: any, ...args) => {
       if (!nextValue) {
@@ -173,9 +176,10 @@ function getCallbackValue(value: string, template?: string) {
 }
 function getExpressionValue(type: EventAction, value: any = '') {
   const handler = handlerMap[type];
+  let path = value.storeVar.replace(/^([^\.]+\.){2}/, '').replace(/\?/g, ''); // 裁剪变量路径给boot的setStoreValue使用
   if (handler) {
     if (handler === 'tango.setStoreValue') {
-      return getCallbackValue(`${handler}("app.title","${value?.varValue}");`);
+      return getCallbackValue(`${handler}("${path}","${value?.varValue}");`);
     }
     return getCallbackValue(`${handler}("${value}");`);
   }

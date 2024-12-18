@@ -31,6 +31,7 @@ import { AbstractFile } from './abstract-file';
 import { JsonFile } from './json-file';
 import { AbstractJsFile } from './abstract-js-file';
 import { addComponent } from '../store/componentsSlice';
+import { AppDispatch,store } from '../store'
 export interface IWorkspaceInitConfig {
   /**
    * 入口文件
@@ -135,12 +136,11 @@ export abstract class AbstractWorkspace extends EventTarget {
    * 移除事件
    */
   off = this.removeEventListener;
-
   /**
    * 工作区是否就绪
    */
+  dispatch:AppDispatch
   private isReady: boolean;
-
   /**
    * 拷贝的暂存区
    */
@@ -240,6 +240,7 @@ export abstract class AbstractWorkspace extends EventTarget {
     this.activeViewFile = '';
     this.files = new Map();
     this.isReady = false;
+    this.dispatch = store.dispatch.bind(store);
     if (options?.onFilesChange) {
       // 使用用户提供的 onFilesChange
       this.onFilesChange = options.onFilesChange;
@@ -878,7 +879,6 @@ export abstract class AbstractWorkspace extends EventTarget {
    * 将节点拽入视图中
    */
   dropNode() {
-    debugger
     const dragSource = this.dragSource;
     const dropTarget = dragSource.dropTarget;
     if (!dragSource.prototype || !dropTarget.id) {
@@ -897,6 +897,7 @@ export abstract class AbstractWorkspace extends EventTarget {
         tid: this.activeViewModule.idGenerator.generateId(dragSource.prototype.name).id,
       };
     }
+    this.dispatch(addComponent({id:injectedProps.tid}));
     let newNode;
     if (dragSource.id) {
       // 来自画布，完整的克隆该节点

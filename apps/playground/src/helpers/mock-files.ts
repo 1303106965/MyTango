@@ -3,7 +3,7 @@ const packageJson = {
   private: true,
   dependencies: {
     'snwit-android-components': 'latest',
-    '@music163/tango-boot': '0.3.5',
+    'snwit-boot': '0.0.1',
     react: '18.2.0',
     'react-dom': '18.2.0',
     'prop-types': '15.7.2',
@@ -46,12 +46,12 @@ const tangoConfigJson = {
       type: 'dependency',
       resources: ['https://unpkg.com/moment@{{version}}/moment.js'],
     },
-    '@music163/tango-boot': {
-      description: '云音乐低代码运行时框架',
-      version: '0.3.5',
+    'snwit-boot': {
+      description: '低代码运行时框架',
+      version: '0.0.2',
       library: 'TangoBoot',
       type: 'baseDependency',
-      resources: ['https://unpkg.com/@music163/tango-boot@{{version}}/dist/boot.js'],
+      resources: ['https://unpkg.com/snwit-boot@{{version}}/dist/boot.js'],
       // resources: ['http://localhost:9001/boot.js'],
     },
     'snwit-android-components': {
@@ -110,7 +110,7 @@ export { default as app } from './app';
 `;
 
 const entryCode = `
-import { runApp } from '@music163/tango-boot';
+import { runApp } from 'snwit-boot';
 import routes from './routes';
 // import './services';
 import './stores';
@@ -131,7 +131,7 @@ runApp({
 
 const viewHomeCode = `
 import React,{useState,useEffect} from "react";
-import tango,{ definePage } from "@music163/tango-boot";
+import tango,{ definePage } from "snwit-boot";
 import { Page } from 'snwit-android-components';
 import '../stores/app';
 const App = ()=>{
@@ -143,7 +143,7 @@ export default definePage(App);
 
 export const emptyPageCode = `
 import React from "react";
-import { definePage } from "@music163/tango-boot";
+import { definePage } from "snwit-boot";
 import {
   Page,
   Section,
@@ -160,7 +160,7 @@ export default definePage(App);
 
 
 const storeApp = `
-import { defineStore } from '@music163/tango-boot';
+import { defineStore } from 'snwit-boot';
 
 export default defineStore({
   title: 'Page Title',
@@ -208,7 +208,7 @@ export const genDefaultPage = (index: number) => ({
   name: 'new-page',
   code: `
   import React from 'react';
-  import tango, { definePage } from '@music163/tango-boot';
+  import tango, { definePage } from 'snwit-boot';
   import { Page, Section } from 'snwit-android-components';
 
   function App() {
