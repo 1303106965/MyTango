@@ -3,7 +3,7 @@ const packageJson = {
   private: true,
   dependencies: {
     'snwit-android-components': 'latest',
-    'snwit-boot': '0.0.1',
+    'snwit-boot': '0.0.5',
     react: '18.2.0',
     'react-dom': '18.2.0',
     'prop-types': '15.7.2',
@@ -48,7 +48,7 @@ const tangoConfigJson = {
     },
     'snwit-boot': {
       description: '低代码运行时框架',
-      version: '0.0.2',
+      version: '0.0.5',
       library: 'TangoBoot',
       type: 'baseDependency',
       resources: ['https://unpkg.com/snwit-boot@{{version}}/dist/boot.js'],
@@ -61,12 +61,9 @@ const tangoConfigJson = {
       type: 'baseDependency',
       resources: [
         'https://unpkg.com/snwit-android-components@latest/dist/index.js',
-        // 'http://localhost:9002/designer.js',
-        'https://unpkg.com/antd@4.24.13/dist/antd.css',
       ],
       designerResources: [
         'https://unpkg.com/snwit-android-components@latest/dist/designer.js',
-        'https://unpkg.com/antd@4.24.13/dist/antd.css',
       ],
     },
   },
@@ -91,13 +88,11 @@ import Detail from "./pages/detail";
 const routes = [
   {
     path: '/',
-    exact: true,
-    component: Index
+    element: <Index />
   },
   {
     path: '/detail',
-    exact: true,
-    component: Detail
+    element: <Detail />
   },
 ];
 
