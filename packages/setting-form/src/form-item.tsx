@@ -31,6 +31,8 @@ export interface FormItemProps extends IComponentProp {
    * 表单项底部自定义区域
    */
   footer?: React.ReactNode;
+  // 所属的group类型
+  groupType?: string;
 }
 
 export interface FormItemComponentProps<T = any> {
@@ -193,6 +195,7 @@ export function createFormItem(options: IFormItemCreateOptions) {
     footer,
     noStyle,
     validate = options.validate,
+    groupType,
   }: FormItemProps) {
     const { disableSwitchExpressionSetter, showItemSubtitle } = useFormVariable();
     const model = useFormModel();
@@ -215,7 +218,8 @@ export function createFormItem(options: IFormItemCreateOptions) {
           detail.rawCode = value; // 在 detail 中记录原始的 code
           value = wrapCode(value);
         }
-        console.log(value, detail, isCodeSetter);
+        detail.groupType = groupType; // 在 detail 中记录此项属于是属性、事件还是样式
+        console.log(detail, 'detail^^^^^^^^^^');
         field.setValue(value, detail);
       },
       detail: field.detail,
@@ -241,6 +245,8 @@ export function createFormItem(options: IFormItemCreateOptions) {
       expProps = {
         modalTitle: title,
         modalTip: tip,
+        modalName: name,
+        groupType,
         autoCompleteOptions,
         template,
       };

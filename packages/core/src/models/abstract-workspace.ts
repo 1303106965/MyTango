@@ -752,8 +752,6 @@ export abstract class AbstractWorkspace extends EventTarget {
    * @returns
    */
   insertToNode(targetNodeId: string, sourceName: string | IComponentPrototype) {
-    console.log(targetNodeId, sourceName,'!!!!!!!!!!!!');
-    
     if (!targetNodeId || !sourceName) {
       return;
     }
@@ -886,18 +884,17 @@ export abstract class AbstractWorkspace extends EventTarget {
       logger.error('invalid dragSource or dropTarget');
       return;
     }
-    console.log(dragSource,'-----------!!!!!---------');
     
     // TODO: 这里需要一个额外的信息，DropTarget 的最近容器节点，用于判断目标元素是否可以被置入容器中
     const dragSourcePrototype = dragSource.prototype;
-
+    let getComponentsId = this.activeViewModule.idGenerator.generateId(dragSource.prototype.name);
     let injectedProps; // 额外注入给节点的属性
     if (this.projectConfig?.designerConfig?.autoGenerateComponentId) {
       injectedProps = {
-        tid: this.activeViewModule.idGenerator.generateId(dragSource.prototype.name).id,
+        tid: getComponentsId.id,
       };
     }
-    this.dispatch(addComponent({id:injectedProps.tid}));
+    this.dispatch(addComponent({id:getComponentsId.fullId}));
     let newNode;
     if (dragSource.id) {
       // 来自画布，完整的克隆该节点

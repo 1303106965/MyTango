@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { DropMethod, FileType, Designer, AbstractCodeWorkspace } from '@package/snwit-core';
+import { DropMethod, FileType, Designer, AbstractCodeWorkspace,addComponent,AppDispatch,store,selectHasComponentById} from '@package/snwit-core';
 import { ISelectedItemData, events, getHotkey,uuid } from '@package/snwit-helpers';
 import {
   setElementStyle,
@@ -38,7 +38,7 @@ export function useDnd({
   onViewChange,
 }: UseDndProps) {
   const selectSource = workspace.selectSource;
-
+  const dispatch:AppDispatch= store.dispatch.bind(store) // 给dispatch绑定store
   useEffect(() => {
     workspace.ready();
   }, [workspace]);
@@ -132,12 +132,19 @@ export function useDnd({
   };
 
   const onClick = (e: React.MouseEvent) => {
-    console.log(e,'click!!!!!!!!!!!!!!!!!!!');
-    
     if (designer.showContextMenu) {
       designer.toggleContextMenu(false);
     }
     const data = sandboxQuery.getDraggableParentsData(e.target as HTMLElement, true);
+    console.log(data,'click!!!!!!!!!!!!!!!!!!!!!!!!!!!!');
+    // 页面的注册在其他地方并且不好直接创建状态，在选择时创建页面状态
+    if(data?.name==='Page'){
+      const state = store.getState();
+      let storeHasPage = selectHasComponentById(state.components, data.id);
+      if(storeHasPage===undefined){
+        dispatch(addComponent({id:data.id}))
+      }
+    }
     if (data && data.id) {
       selectSource.select(data);
       // 画布选中节点时，自动唤起 right-panel
@@ -178,6 +185,7 @@ export function useDnd({
 
   // 放置组件
   const onDrop = (e: React.DragEvent) => {
+    debugger;
     e.preventDefault();
     if (
       !workspace.dragSource.prototype || // 没有原型

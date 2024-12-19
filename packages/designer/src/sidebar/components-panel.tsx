@@ -342,7 +342,6 @@ function MaterialGrid({ data }: MaterialProps) {
 
   const handleDragStart = (e: React.DragEvent) => {
     e.dataTransfer.effectAllowed = 'move';
-
     workspace.dragSource.set({
       name: data.name,
     });
