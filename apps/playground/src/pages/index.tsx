@@ -87,7 +87,8 @@ export default function App() {
   const [form] = Form.useForm();
   const publishApk = async () => {
     let projectFiles = workspace.listFiles();
-    console.log(projectFiles);
+    console.log(projectFiles, 'projectFilesprojectFiles');
+
     setModalVisible(true);
     await fetch('http://localhost:3001/create-expo-project', {
       method: 'POST',

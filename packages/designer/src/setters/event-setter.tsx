@@ -34,19 +34,20 @@ export type EventSetterProps = FormItemComponentProps<string>;
  * 事件监听函数绑定器
  */
 export function EventSetter(props: EventSetterProps) {
-  const { value, onChange, modalTitle, template } = props;
+  const { value, onChange, modalTitle, modalName, template } = props;
   const [type, setType] = useState<EventAction>(); // 事件类型
   const [temp, setTemp] = useState<any>(''); // 二级暂存值
   const { actionVariables, routeOptions } = useWorkspaceData();
   const workspace = useWorkspace();
   const modalOptions = workspace.activeViewModule.listModals() || [];
   const code = value2code(value);
-  const { tid } = workspace.selectSource.firstNode?.props;
-  const events = useSelector((state: RootState) => selectComponentEventById(state, tid));
+  const { id } = workspace.selectSource.firstNode;
+  const events = useSelector((state: RootState) => selectComponentEventById(state, id));
+  console.log(events, modalName, 'workspace.selectSource');
   useMount(() => {
-    if (events.detail) {
-      setType(events.detail.func);
-      setTemp({ ...events.detail });
+    if (events !== undefined && events[modalName]) {
+      setType(events[modalName].func || '');
+      setTemp({ ...(events[modalName] || '') });
     }
   });
   const handleChange = useCallback<FormItemComponentProps['onChange']>(

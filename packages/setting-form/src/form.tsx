@@ -192,6 +192,7 @@ export function SettingForm({
         const childProp = {
           ...rest,
           ...getProp?.(model),
+          groupType: item.group || 'basic', // 传递表单项所属的group，在配置时调用不同的方法
         };
         if (isValidNestProps(childProp.props)) {
           return <SettingFormObject key={item.name} {...childProp} />;

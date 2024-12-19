@@ -249,7 +249,6 @@ export class Designer {
   }
 
   setActiveSidebarPanel(panel: string) {
-    console.log(panel, 'panelpanelpanelpanel');
     if (panel && panel !== this.activeSidebarPanel) {
       this._activeSidebarPanel = panel;
     } else {

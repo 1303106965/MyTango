@@ -3,17 +3,34 @@ import { Button, Input, Select } from 'antd';
 import { FormItemComponentProps } from '../../form-item';
 import styles from './style.module.scss';
 import { ExpressionPopover } from '../VariablePopover';
+import { useWorkspace } from '@package/snwit-context';
+import { useSelector } from 'react-redux';
+import { selectComponentById, RootState } from '@package/snwit-core'; // 引入获取事件的 selector和store
+import { useMount } from 'ahooks';
+
 const noop = () => {};
 export function TextSetter({
   value: valueProp,
   onChange = noop,
   placeholder = '请输入文本',
+  modalName,
+  groupType,
+  detail,
   ...props
 }: FormItemComponentProps<string>) {
-  const { detail } = props;
-  const [selVar, setSelVar] = useState<string>(detail?.selVar || '');
-  const [valueState, setValue] = useState(detail?.value || '');
-  const [paramType, setParamType] = useState(detail?.paramType || '');
+  const workspace = useWorkspace();
+  const { id } = workspace.selectSource.firstNode;
+  const [selVar, setSelVar] = useState<string>();
+  const [valueState, setValue] = useState<string | number>();
+  const [paramType, setParamType] = useState<string>();
+  const comState = useSelector((state: RootState) => selectComponentById(state, id));
+  useMount(() => {
+    if (groupType === 'basic') {
+      setParamType(comState.basic[modalName]?.paramType);
+      setValue(comState.basic[modalName]?.value);
+      setSelVar(comState.basic[modalName]?.selVar);
+    }
+  });
   const handleChange = (value: string) => {
     setParamType(value);
   };

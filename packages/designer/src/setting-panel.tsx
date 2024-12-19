@@ -5,7 +5,7 @@ import { Panel } from '@package/snwit-ui';
 import { clone, Dict, parseDndId } from '@package/snwit-helpers';
 import { observer, useDesigner, useWorkspace } from '@package/snwit-context';
 import { registerBuiltinSetters } from './setters';
-import { updateEvents } from '@package/snwit-core';
+import { updateBasic, updateEvents } from '@package/snwit-core';
 import { useDispatch } from 'react-redux';
 let registered = false;
 if (!registered) {
@@ -47,6 +47,7 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
     return ret;
   };
 
+  const selectNode = workspace.selectSource.firstNode;
   const formValue = getSettingValue(workspace.selectSource.firstNode?.props || {});
   const formModel = new FormModel(formValue, {
     onChange(name, value, field) {
@@ -80,8 +81,26 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
           { [firstName]: realValue },
           field.detail?.relatedImports,
         );
-        console.log(name, value, field, formValue, 'hahahhahahahahahahahahaah');
-        dispatch(updateEvents({ id: formValue.tid, events: { detail: field.detail } }));
+        console.log(
+          name,
+          value,
+          field,
+          updateEvents,
+          '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!',
+        );
+        const { detail } = field;
+        switch (detail?.groupType) {
+          case 'basic':
+            dispatch(updateBasic({ id: selectNode.id, basic: { [firstName]: field.detail } }));
+            break;
+          case 'event':
+            dispatch(updateEvents({ id: selectNode.id, events: { [firstName]: field.detail } }));
+            break;
+          case 'style':
+            break;
+          default:
+            break;
+        }
       }
     },
   });
