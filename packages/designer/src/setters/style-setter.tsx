@@ -4,46 +4,9 @@ import { InputNumber, Dropdown, Input, Radio, Popover, Button } from 'antd';
 import { SketchPicker } from 'react-color';
 import Color from 'color';
 import { BgColorsOutlined, EyeInvisibleOutlined, FileImageOutlined } from '@ant-design/icons';
-import { SingleMonacoEditor, LineSolidOutlined, LineDashedOutlined } from '@package/snwit-ui';
+import { LineSolidOutlined, LineDashedOutlined } from '@package/snwit-ui';
 import { FormItemComponentProps } from '@package/snwit-setting-form';
 import { ChoiceSetter } from './choice-setter';
-
-function getRawCssValue(value: string) {
-  if (value && value.startsWith('{css`')) {
-    return value.split('').slice(5, -2).join('').trim();
-  }
-  return value;
-}
-
-// TODO: style object setter
-
-/**
- * 不稳定，暂不推荐使用
- */
-export function CssCodeSetter({ value, onChange }: FormItemComponentProps<string>) {
-  const contentValue = getRawCssValue(value);
-  return (
-    <Popover
-      placement="leftBottom"
-      title="自定义样式（CSS in JS）"
-      content={
-        <Box height={480} width={400}>
-          <SingleMonacoEditor
-            language="css"
-            value={contentValue}
-            onBlur={(newCode) => {
-              if (newCode != contentValue) {
-                onChange(`{css\`${newCode}\`}`, {});
-              }
-            }}
-          />
-        </Box>
-      }
-    >
-      <Button block>编写样式</Button>
-    </Popover>
-  );
-}
 
 /**
  * css display

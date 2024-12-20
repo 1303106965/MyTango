@@ -60,10 +60,10 @@ const tangoConfigJson = {
       library: 'TangoAntd',
       type: 'baseDependency',
       resources: [
-        'https://unpkg.com/snwit-android-components@latest/dist/index.js',
+        'https://unpkg.com/snwit-android-components@{{version}}/dist/index.js',
       ],
       designerResources: [
-        'https://unpkg.com/snwit-android-components@latest/dist/designer.js',
+        'https://unpkg.com/snwit-android-components@{{version}}/dist/designer.js',
       ],
     },
   },

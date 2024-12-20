@@ -219,7 +219,6 @@ export function createFormItem(options: IFormItemCreateOptions) {
           value = wrapCode(value);
         }
         detail.groupType = groupType; // 在 detail 中记录此项属于是属性、事件还是样式
-        console.log(detail, 'detail^^^^^^^^^^');
         field.setValue(value, detail);
       },
       detail: field.detail,

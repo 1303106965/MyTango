@@ -43,6 +43,7 @@ export function useDnd({
     workspace.ready();
   }, [workspace]);
 
+  // 键盘绑定事件
   const hotkey = useMemo(() => {
     return new Hotkey({
       esc: () => {
@@ -153,7 +154,6 @@ export function useDnd({
   };
 
   const onDragStart = (e: React.DragEvent) => {
-    debugger;
     e.dataTransfer.effectAllowed = 'move';
     let dragSourceData:any = sandboxQuery.getDraggableParentsData(e.target as HTMLElement, false);
     if (!dragSourceData || !dragSourceData.name) {
@@ -185,7 +185,6 @@ export function useDnd({
 
   // 放置组件
   const onDrop = (e: React.DragEvent) => {
-    debugger;
     e.preventDefault();
     if (
       !workspace.dragSource.prototype || // 没有原型

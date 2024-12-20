@@ -8,7 +8,6 @@ import {
   BgSetter,
   BorderSetter,
   ColorSetter,
-  CssCodeSetter,
   DisplaySetter,
   FlexAlignItemsSetter,
   FlexDirectionSetter,
@@ -212,9 +211,6 @@ export function CssSetter(props: FormItemComponentProps<string>) {
             changeStyle(v, 'opacity');
           }}
         />
-      </ItemGroup>
-      <ItemGroup title="样式编写">
-        <CssCodeSetter value={contentValue} onChange={codeEditorChange} />
       </ItemGroup>
     </Box>
   );
