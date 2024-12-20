@@ -6,7 +6,6 @@ export * from './setting-panel';
 export * from './workspace-view';
 export * from './simulator';
 export * from './dnd';
-export * from './editor';
 export * from './sandbox';
 export * from './sidebar';
 export * from './toolbar';

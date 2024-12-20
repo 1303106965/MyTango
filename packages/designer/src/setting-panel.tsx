@@ -5,7 +5,7 @@ import { Panel } from '@package/snwit-ui';
 import { clone, Dict, parseDndId } from '@package/snwit-helpers';
 import { observer, useDesigner, useWorkspace } from '@package/snwit-context';
 import { registerBuiltinSetters } from './setters';
-import { updateBasic, updateEvents } from '@package/snwit-core';
+import { updateBasic, updateEvents, updateStyles } from '@package/snwit-core';
 import { useDispatch } from 'react-redux';
 let registered = false;
 if (!registered) {
@@ -81,13 +81,7 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
           { [firstName]: realValue },
           field.detail?.relatedImports,
         );
-        console.log(
-          name,
-          value,
-          field,
-          updateEvents,
-          '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!',
-        );
+        console.log(name, value, field, '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!');
         const { detail } = field;
         switch (detail?.groupType) {
           case 'basic':
@@ -97,6 +91,7 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
             dispatch(updateEvents({ id: selectNode.id, events: { [firstName]: field.detail } }));
             break;
           case 'style':
+            dispatch(updateStyles({ id: selectNode.id, styles: { [firstName]: field.detail } }));
             break;
           default:
             break;
