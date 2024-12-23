@@ -7,6 +7,7 @@ const packageJson = {
     react: '18.2.0',
     'react-dom': '18.2.0',
     'prop-types': '15.7.2',
+    "react-router-dom": "6",
     tslib: '2.5.0',
   },
 };

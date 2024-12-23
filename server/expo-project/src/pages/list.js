@@ -1,31 +1,25 @@
-import React, { useState, useEffect } from 'react';
-import tango, { definePage } from '@music163/tango-boot';
-import { Page, Button } from 'snwit-android-components';
-import '../stores/app';
+import React, { useState, useEffect } from "react";
+import tango, { definePage } from "snwit-boot";
+import { Page, Button, List } from "snwit-android-components";
+import "../stores/app";
 const App = () => {
-  console.log(tango, 'm');
   return (
-    <Page
-      title={tango.stores.app?.title}
-      detail={{
-        paramType: 'param',
-        value: 'tango.stores.app?.title',
-        selVar: 'tango.stores.app?.title',
-        rawCode: 'tango.stores.app?.title',
-      }}
-    >
+    <Page title="Page">
       <Button
         children="按钮"
         tid="button1"
-        onClick={() => {
-          tango.setStoreValue('app.title', '123123');
-        }}
-        detail={{
-          func: 'setStoreValue',
-          storeVar: 'tango.stores.app?.title',
-          varValue: '123123',
-        }}
+        style={{ backgroundColor: "#251b1b" }}
+        isText={true}
       />
+      <List
+        dataSource={[
+          { id: "bd7acbea-c1b1-46c2-aed5-3ad53abb28ba", title: "First Item" },
+          { id: "3ac68afc-c605-48d3-a4f8-fbd91aa97f63", title: "Second Item" },
+          { id: "58694a0f-3da1-471f-bd96-145571e29d72", title: "Third Item" },
+        ]}
+        tid="list1"
+        bordered={false}
+      ></List>
     </Page>
   );
 };
