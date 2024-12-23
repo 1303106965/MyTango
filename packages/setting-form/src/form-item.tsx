@@ -230,7 +230,6 @@ export function createFormItem(options: IFormItemCreateOptions) {
 
     let expProps = {};
 
-    // FIXME: 重新考虑这段代码的位置，外置这个逻辑
     if (
       [
         'codeSetter',
@@ -332,17 +331,6 @@ export function SettingFormItem(props: FormItemProps) {
   const { setter } = props;
   const Comp = REGISTERED_FORM_ITEM_MAP[setter];
   if (Comp == null) {
-    // const Fallback = REGISTERED_FORM_ITEM_MAP.codeSetter;
-    // return (
-    //   <Fallback
-    //     {...props}
-    //     footer={
-    //       <Text color="#faad14" mt="m">
-    //         invalid {props.setter}, fallback to codeSetter
-    //       </Text>
-    //     }
-    //   />
-    // );
     return;
   }
   return React.createElement(Comp, props);

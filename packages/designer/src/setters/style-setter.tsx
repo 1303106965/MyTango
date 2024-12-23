@@ -7,6 +7,7 @@ import { BgColorsOutlined, EyeInvisibleOutlined, FileImageOutlined } from '@ant-
 import { LineSolidOutlined, LineDashedOutlined } from '@package/snwit-ui';
 import { FormItemComponentProps } from '@package/snwit-setting-form';
 import { ChoiceSetter } from './choice-setter';
+import { useMount } from 'ahooks';
 
 /**
  * css display
@@ -175,13 +176,19 @@ const getImageUrl = (url: string) => {
   return '';
 };
 
-export function BgSetter({ value, onChange }: FormItemComponentProps<string>) {
+export function BgSetter(props: FormItemComponentProps<string>) {
+  const { value, onChange } = props;
   const [mode, setMode] = useState<'color' | 'image'>(() => {
     if (!value) {
       return 'color';
     }
     return hexColorPattern.test(value) ? 'color' : 'image';
   });
+  // useMount(() => {
+  //   if (detail) {
+  //     setMode(detail.mode);
+  //   }
+  // });
   return (
     <Box>
       <Radio.Group
@@ -197,7 +204,14 @@ export function BgSetter({ value, onChange }: FormItemComponentProps<string>) {
         </Radio.Button>
       </Radio.Group>
       <Box mt="m">
-        {mode === 'color' && <ColorSetter value={value} onChange={onChange} />}
+        {mode === 'color' && (
+          <ColorSetter
+            value={value}
+            onChange={(value) => {
+              onChange(value, { mode, value });
+            }}
+          />
+        )}
         {mode === 'image' && (
           <Input
             value={getImageUrl(value)}

@@ -1,5 +1,5 @@
 import React from "react";
-import { definePage } from "@music163/tango-boot";
+import { definePage } from "snwit-boot";
 import { Page, Section } from "snwit-android-components";
 function App() {
   return (

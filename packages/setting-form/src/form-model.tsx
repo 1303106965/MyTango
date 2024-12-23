@@ -168,7 +168,6 @@ export class Field {
   readonly parent: IFormModel;
   readonly name: string;
   readonly id: string;
-
   readonly _get: () => any;
   readonly _set: (v: any) => void;
 

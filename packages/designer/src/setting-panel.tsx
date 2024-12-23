@@ -49,6 +49,8 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
 
   const selectNode = workspace.selectSource.firstNode;
   const formValue = getSettingValue(workspace.selectSource.firstNode?.props || {});
+  console.log(formValue, 'formValueformValueformValueformValue');
+  // 边栏值发生改变时会触发模型更新,但是由于保存问题需要在此处解构
   const formModel = new FormModel(formValue, {
     onChange(name, value, field) {
       if (!name) {
@@ -69,33 +71,30 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
           realValue = undefined;
         }
       }
-
+      // 分边栏配置的类型(属性,事件,样式)Redux和传递给组件
+      const { detail } = field;
+      switch (detail?.groupType) {
+        case 'basic':
+          dispatch(updateBasic({ id: selectNode.id, basic: { [firstName]: field.detail } }));
+          break;
+        case 'event':
+          dispatch(updateEvents({ id: selectNode.id, events: { [firstName]: field.detail } }));
+          break;
+        case 'style':
+          dispatch(updateStyles({ id: selectNode.id, styles: { [firstName]: field.detail } }));
+          break;
+        default:
+          break;
+      }
       if (!field) {
         // 针对 Form.Object 清空的情况
-        workspace.updateSelectedNodeAttributes({
-          [firstName]: realValue,
-        });
+        workspace.updateSelectedNodeAttributes({ [firstName]: realValue });
       } else if (!field.error) {
         // 针对 Form.Item 变化的情况
         workspace.updateSelectedNodeAttributes(
           { [firstName]: realValue },
           field.detail?.relatedImports,
         );
-        console.log(name, value, field, '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!');
-        const { detail } = field;
-        switch (detail?.groupType) {
-          case 'basic':
-            dispatch(updateBasic({ id: selectNode.id, basic: { [firstName]: field.detail } }));
-            break;
-          case 'event':
-            dispatch(updateEvents({ id: selectNode.id, events: { [firstName]: field.detail } }));
-            break;
-          case 'style':
-            dispatch(updateStyles({ id: selectNode.id, styles: { [firstName]: field.detail } }));
-            break;
-          default:
-            break;
-        }
       }
     },
   });

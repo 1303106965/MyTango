@@ -1,4 +1,4 @@
-import { runApp } from "@music163/tango-boot";
+import { runApp } from "snwit-boot";
 import routes from "./routes";
 // import './services';
 import "./stores";
