@@ -23,7 +23,6 @@ export default defineConfig({
   externals: {
     react: 'React',
     'react-dom': 'ReactDOM',
-    'styled-components': 'styled',
     moment: 'moment',
     antd: 'antd',
   },
@@ -32,7 +31,6 @@ export default defineConfig({
     'https://unpkg.com/react-dom@18.2.0/umd/react-dom.development.js',
     'https://unpkg.com/react-is@18.2.0/umd/react-is.production.min.js',
     'https://unpkg.com/moment/min/moment-with-locales.js',
-    'https://unpkg.com/styled-components@5.3.11/dist/styled-components.js',
     'https://unpkg.com/antd@4.24.13/dist/antd-with-locales.min.js',
     'https://unpkg.com/prettier@2.6.0/standalone.js',
     'https://unpkg.com/prettier@2.6.0/parser-babel.js',

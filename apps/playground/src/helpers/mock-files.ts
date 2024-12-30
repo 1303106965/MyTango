@@ -35,12 +35,6 @@ const tangoConfigJson = {
       type: 'dependency',
       resources: ['https://unpkg.com/react-is@{{version}}/umd/react-is.production.min.js'],
     },
-    'styled-components': {
-      version: '5.3.5',
-      library: 'styled',
-      type: 'dependency',
-      resources: ['https://unpkg.com/styled-components@{{version}}/dist/styled-components.min.js'],
-    },
     moment: {
       version: '2.29.4',
       library: 'moment',
