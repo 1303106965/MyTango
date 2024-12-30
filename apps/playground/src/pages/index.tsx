@@ -90,7 +90,7 @@ export default function App() {
     console.log(projectFiles, 'projectFilesprojectFiles');
 
     setModalVisible(true);
-    await fetch('http://localhost:3001/create-expo-project', {
+    await fetch('http://localhost:3001/update-rn-project', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ projectFiles: projectFiles /* 传入的文件数据 */ }),

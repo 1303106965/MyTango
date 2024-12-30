@@ -8,11 +8,11 @@ const app = express();
 app.use(cors({ origin: 'https://local.snwit.com:8001' }));
 app.use(express.json());
 
-const projectPath = path.join(__dirname, 'expo-project');
+const projectPath = path.join(__dirname, 'RNProject'); // 将项目路径改为 RNProject
 const nodeModulesPath = path.join(projectPath, 'node_modules');
 const srcPath = path.join(projectPath, 'src');
 let clients = [];
-
+console.log(projectPath);
 // 清理生成的项目（仅删除 node_modules 和 src 文件夹）
 function cleanUpProject() {
   if (fs.existsSync(nodeModulesPath)) {
@@ -45,8 +45,8 @@ function sendEvent(data) {
   });
 }
 
-// 使用现有 Expo 项目并逐步执行
-app.post('/create-expo-project', (req, res) => {
+// 使用现有 React Native 项目并逐步执行
+app.post('/update-rn-project', (req, res) => {
   const { projectFiles } = req.body;
 
   if (!projectFiles || typeof projectFiles !== 'object') {
@@ -92,37 +92,36 @@ app.post('/create-expo-project', (req, res) => {
       console.log('依赖安装完成');
       sendEvent({ step: 'done', message: '项目初始化和依赖安装完成' });
 
-      // 第四步：调用 EAS CLI 打包 APK
-      console.log('开始打包 APK...');
-      sendEvent({ step: 'build', message: '开始打包 APK...' });
-      exec(
-        'eas build -p android --profile preview --non-interactive',
-        { cwd: projectPath },
-        (buildError, buildStdout, buildStderr) => {
-          if (buildError) {
-            sendEvent({ step: 'error', message: 'APK 打包失败', details: buildStderr });
-            console.log('APK 打包失败', buildStderr);
-            return res.status(500).end();
-          }
+      // 第四步：打包 APK 或其他操作
+      sendEvent({ step: 'build', message: '开始打包 APK 或进行其他操作...' });
+      // exec(
+      //   'eas build -p android --profile preview --non-interactive',
+      //   { cwd: projectPath },
+      //   (buildError, buildStdout, buildStderr) => {
+      //     if (buildError) {
+      //       sendEvent({ step: 'error', message: '打包失败', details: buildStderr });
+      //       console.log('打包失败', buildStderr);
+      //       return res.status(500).end();
+      //     }
 
-          const downloadUrlMatch = buildStdout.match(/https:\/\/expo\.dev\/artifacts\/eas\/[^ ]+/);
-          const downloadUrl = downloadUrlMatch ? downloadUrlMatch[0] : null;
+      //     const downloadUrlMatch = buildStdout.match(/https:\/\/expo\.dev\/artifacts\/eas\/[^ ]+/);
+      //     const downloadUrl = downloadUrlMatch ? downloadUrlMatch[0] : null;
 
-          if (downloadUrl) {
-            console.log('APK 打包完成，下载链接:', downloadUrl);
-            sendEvent({
-              step: 'apkReady',
-              message: 'APK 已打包完成',
-              downloadUrl,
-            });
-            res.status(200).json({ success: true, downloadUrl });
-          } else {
-            console.log('APK 打包成功但未找到下载链接');
-            sendEvent({ step: 'error', message: 'APK 打包成功但未找到下载链接' });
-            res.status(500).end();
-          }
-        },
-      );
+      //     if (downloadUrl) {
+      //       console.log('打包完成，下载链接:', downloadUrl);
+      //       sendEvent({
+      //         step: 'apkReady',
+      //         message: '打包完成',
+      //         downloadUrl,
+      //       });
+      //       res.status(200).json({ success: true, downloadUrl });
+      //     } else {
+      //       console.log('打包成功但未找到下载链接');
+      //       sendEvent({ step: 'error', message: '打包成功但未找到下载链接' });
+      //       res.status(500).end();
+      //     }
+      //   },
+      // );
     },
   );
 });
