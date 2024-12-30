@@ -11,17 +11,35 @@ app.use(express.json());
 const projectPath = path.join(__dirname, 'RNProject'); // 将项目路径改为 RNProject
 const nodeModulesPath = path.join(projectPath, 'node_modules');
 const srcPath = path.join(projectPath, 'src');
+const androidGradlePath = path.join(projectPath, 'android/.gradle');
+const androidBuildPath = path.join(projectPath, 'android/build');
 let clients = [];
 console.log(projectPath);
-// 清理生成的项目（仅删除 node_modules 和 src 文件夹）
+
+// 清理生成的项目（删除 node_modules、src、android/.gradle 和 android/build 文件夹）
 function cleanUpProject() {
+  // 清理 node_modules 文件夹
   if (fs.existsSync(nodeModulesPath)) {
     fs.rmSync(nodeModulesPath, { recursive: true, force: true });
     console.log('已清理 node_modules 文件夹');
   }
+
+  // 清理 src 文件夹
   if (fs.existsSync(srcPath)) {
     fs.rmSync(srcPath, { recursive: true, force: true });
     console.log('已清理 src 文件夹');
+  }
+
+  // 清理 android/.gradle 文件夹
+  if (fs.existsSync(androidGradlePath)) {
+    fs.rmSync(androidGradlePath, { recursive: true, force: true });
+    console.log('已清理 android/.gradle 文件夹');
+  }
+
+  // 清理 android/build 文件夹
+  if (fs.existsSync(androidBuildPath)) {
+    fs.rmSync(androidBuildPath, { recursive: true, force: true });
+    console.log('已清理 android/build 文件夹');
   }
 }
 
@@ -92,36 +110,44 @@ app.post('/update-rn-project', (req, res) => {
       console.log('依赖安装完成');
       sendEvent({ step: 'done', message: '项目初始化和依赖安装完成' });
 
-      // 第四步：打包 APK 或其他操作
-      sendEvent({ step: 'build', message: '开始打包 APK 或进行其他操作...' });
-      // exec(
-      //   'eas build -p android --profile preview --non-interactive',
-      //   { cwd: projectPath },
-      //   (buildError, buildStdout, buildStderr) => {
-      //     if (buildError) {
-      //       sendEvent({ step: 'error', message: '打包失败', details: buildStderr });
-      //       console.log('打包失败', buildStderr);
-      //       return res.status(500).end();
-      //     }
+      // 第四步：打包 APK
+      sendEvent({ step: 'build', message: '开始打包 APK...' });
+      console.log('开始打包 APK...');
+      exec(
+        './gradlew assembleRelease',
+        { cwd: path.join(projectPath, 'android') },
+        (buildError, buildStdout, buildStderr) => {
+          if (buildError) {
+            sendEvent({ step: 'error', message: 'APK 打包失败', details: buildStderr });
+            console.log('APK 打包失败', buildStderr);
+            return res.status(500).end();
+          }
+          console.log('APK 打包成功');
+          sendEvent({ step: 'done', message: 'APK 打包成功' });
 
-      //     const downloadUrlMatch = buildStdout.match(/https:\/\/expo\.dev\/artifacts\/eas\/[^ ]+/);
-      //     const downloadUrl = downloadUrlMatch ? downloadUrlMatch[0] : null;
+          // 上传 APK 到 Minio
+          const apkPath = path.join(
+            projectPath,
+            'android/app/build/outputs/apk/release/app-release.apk',
+          );
+          const minioCommand = `mc cp ${apkPath} myminio/your-bucket-name/app-release.apk`;
 
-      //     if (downloadUrl) {
-      //       console.log('打包完成，下载链接:', downloadUrl);
-      //       sendEvent({
-      //         step: 'apkReady',
-      //         message: '打包完成',
-      //         downloadUrl,
-      //       });
-      //       res.status(200).json({ success: true, downloadUrl });
-      //     } else {
-      //       console.log('打包成功但未找到下载链接');
-      //       sendEvent({ step: 'error', message: '打包成功但未找到下载链接' });
-      //       res.status(500).end();
-      //     }
-      //   },
-      // );
+          sendEvent({ step: 'upload', message: '上传 APK 到 Minio...' });
+          console.log('上传 APK 到 Minio...');
+
+          exec(minioCommand, (uploadError, uploadStdout, uploadStderr) => {
+            if (uploadError) {
+              sendEvent({ step: 'error', message: 'APK 上传失败', details: uploadStderr });
+              console.log('APK 上传失败', uploadStderr);
+              return res.status(500).end();
+            }
+            console.log('APK 上传成功');
+            sendEvent({ step: 'done', message: 'APK 上传成功' });
+
+            res.status(200).send('APK 打包并上传成功');
+          });
+        },
+      );
     },
   );
 });
