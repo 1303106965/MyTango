@@ -15,7 +15,6 @@ export * from './js-app-entry-file';
 export * from './js-file';
 export * from './js-local-components-entry-file';
 export * from './js-route-config-file';
-export * from './js-service-file';
 export * from './js-store-entry-file';
 export * from './js-store-file';
 export * from './js-view-file';

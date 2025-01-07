@@ -114,38 +114,51 @@ app.post('/update-rn-project', (req, res) => {
       sendEvent({ step: 'build', message: '开始打包 APK...' });
       console.log('开始打包 APK...');
       exec(
-        './gradlew assembleRelease',
+        'gradlew.bat assembleRelease',
         { cwd: path.join(projectPath, 'android') },
         (buildError, buildStdout, buildStderr) => {
+          console.log({ cwd: path.join(projectPath, 'android') }, '执行路径');
           if (buildError) {
             sendEvent({ step: 'error', message: 'APK 打包失败', details: buildStderr });
-            console.log('APK 打包失败', buildStderr);
+            console.log('APK 打包失败', buildStderr, buildError);
             return res.status(500).end();
           }
+
+          // 打包成功
           console.log('APK 打包成功');
           sendEvent({ step: 'done', message: 'APK 打包成功' });
 
-          // 上传 APK 到 Minio
-          const apkPath = path.join(
-            projectPath,
-            'android/app/build/outputs/apk/release/app-release.apk',
-          );
-          const minioCommand = `mc cp ${apkPath} myminio/your-bucket-name/app-release.apk`;
+          // // 构建 APK 的输出路径
+          // const apkPath = path.join(
+          //   projectPath,
+          //   'android/app/build/outputs/apk/release/app-release.apk',
+          // );
 
-          sendEvent({ step: 'upload', message: '上传 APK 到 Minio...' });
-          console.log('上传 APK 到 Minio...');
+          // // 检查 APK 是否成功生成
+          // if (!fs.existsSync(apkPath)) {
+          //   sendEvent({ step: 'error', message: 'APK 文件未找到', details: `路径: ${apkPath}` });
+          //   console.log('APK 文件未找到', apkPath);
+          //   return res.status(500).end();
+          // }
 
-          exec(minioCommand, (uploadError, uploadStdout, uploadStderr) => {
-            if (uploadError) {
-              sendEvent({ step: 'error', message: 'APK 上传失败', details: uploadStderr });
-              console.log('APK 上传失败', uploadStderr);
-              return res.status(500).end();
-            }
-            console.log('APK 上传成功');
-            sendEvent({ step: 'done', message: 'APK 上传成功' });
+          // // 准备上传到 Minio
+          // const minioCommand = `mc cp ${apkPath} myminio/your-bucket-name/app-release.apk`;
 
-            res.status(200).send('APK 打包并上传成功');
-          });
+          // sendEvent({ step: 'upload', message: '上传 APK 到 Minio...' });
+          // console.log('上传 APK 到 Minio...');
+
+          // exec(minioCommand, (uploadError, uploadStdout, uploadStderr) => {
+          //   if (uploadError) {
+          //     sendEvent({ step: 'error', message: 'APK 上传失败', details: uploadStderr });
+          //     console.log('APK 上传失败', uploadStderr);
+          //     return res.status(500).end();
+          //   }
+
+          //   console.log('APK 上传成功');
+          //   sendEvent({ step: 'done', message: 'APK 上传成功' });
+
+          //   res.status(200).send('APK 打包并上传成功');
+          // });
         },
       );
     },

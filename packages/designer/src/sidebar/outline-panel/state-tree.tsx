@@ -28,7 +28,6 @@ export const StateTree = observer(() => {
   const tangoContext = pick((sandboxQuery.window as any)['tango'] || {}, [
     'stores',
     'pageStore',
-    'services',
     'config',
     'routeData',
   ]);

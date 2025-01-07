@@ -605,14 +605,6 @@ function DependencyConfigModal({
   const hasUpgraded = !!workspace.tangoConfigJson?.getValue('packages');
   // const [versionList, setVersionList] = useState<Array<{ label: string; value: string }>>([]);
 
-  // const remoteServices = useRemoteServices();
-
-  // useEffect(() => {
-  //   remoteServices?.DependencyService?.listPackageVersions({ packageName: record.name }).then(
-  //     (data: any) => setVersionList((data || []).map((v: string) => ({ label: v, value: v }))),
-  //   );
-  // }, [remoteServices, record]);
-
   useEffect(() => {
     if (open && form) {
       form.resetFields();

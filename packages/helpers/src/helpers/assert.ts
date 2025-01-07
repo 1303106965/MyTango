@@ -54,15 +54,6 @@ export function isStoreVariablePath(key: string) {
 }
 
 /**
- * 是否是服务变量的 path
- * @param key
- * @returns
- */
-export function isServiceVariablePath(key: string) {
-  return /^services\.[a-zA-Z0-9]+/.test(key);
-}
-
-/**
  * 是否在 Tango 设计模式
  */
 export function isInTangoDesignMode() {

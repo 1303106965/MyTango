@@ -92,7 +92,7 @@ export class JsViewFile extends AbstractJsFile implements IViewFile {
   importMap: Dict<IImportSpecifierSourceData>;
 
   /**
-   * 视图中依赖的 tango 变量，仅 stores 和 services
+   * 视图中依赖的 tango 变量，仅 stores
    */
   variables: string[];
 

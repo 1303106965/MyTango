@@ -24,7 +24,7 @@ import {
   makeJSXAttributes,
 } from './parse';
 import { getFullPath, isValidComponentName } from '../string';
-import { isDefineService, isDefineStore, isTangoVariable } from '../assert';
+import { isDefineStore, isTangoVariable } from '../assert';
 import type {
   IRouteData,
   IStorePropertyData,
@@ -910,203 +910,68 @@ export function updateStoreState(ast: t.File, stateName: string, code: string) {
 }
 
 export function traverseStoreFile(ast: t.File) {
-  let namespace: string;
-  const actions: IStorePropertyData[] = [];
-  const states: IStorePropertyData[] = [];
+  let namespace: string; // 对应 Redux Slice 的 name
+  const actions: IStorePropertyData[] = []; // 对应 reducers
+  const states: IStorePropertyData[] = []; // 对应 initialState
 
   traverse(ast, {
     CallExpression(path) {
       const { node } = path;
       const calleeName = keyNode2value(node.callee) as string;
-      if (
-        isDefineStore(calleeName) &&
-        node.arguments.length &&
-        t.isObjectExpression(node.arguments[0])
-      ) {
-        node.arguments[0].properties.forEach((item) => {
-          switch (item.type) {
-            case 'ObjectMethod': {
-              actions.push({
-                name: keyNode2value(item.key) as string,
-                type: 'method',
+
+      // 判断是否是 createSlice 调用
+      if (calleeName === 'createSlice' && node.arguments.length && t.isObjectExpression(node.arguments[0])) {
+        const sliceDefinition = node.arguments[0] as t.ObjectExpression;
+
+        // 遍历 slice 定义的 properties
+        sliceDefinition.properties.forEach((item) => {
+          if (t.isObjectProperty(item)) {
+            const keyName = keyNode2value(item.key) as string;
+
+            // 提取 name 字段作为 namespace
+            if (keyName === 'name' && t.isStringLiteral(item.value)) {
+              namespace = item.value.value;
+            }
+
+            // 提取 initialState
+            if (keyName === 'initialState' && t.isObjectExpression(item.value)) {
+              item.value.properties.forEach((stateProp) => {
+                if (t.isObjectProperty(stateProp)) {
+                  states.push({
+                    name: keyNode2value(stateProp.key) as string,
+                    type: 'property',
+                    code: node2code(stateProp.value),
+                  });
+                }
               });
-              break;
             }
-            case 'ObjectProperty': {
-              const name = keyNode2value(item.key) as string;
-              if (t.isArrowFunctionExpression(item.value)) {
-                actions.push({
-                  name,
-                  type: 'method',
-                  code: node2code(item.value),
-                });
-              } else if (t.isFunctionExpression(item.value)) {
-                actions.push({
-                  name,
-                  type: 'method',
-                  code: node2code(item.value),
-                });
-              } else {
-                states.push({
-                  name,
-                  type: 'property',
-                  code: node2code(item.value),
-                });
-              }
-              break;
+
+            // 提取 reducers
+            if (keyName === 'reducers' && t.isObjectExpression(item.value)) {
+              item.value.properties.forEach((reducerProp) => {
+                if (t.isObjectMethod(reducerProp) || t.isObjectProperty(reducerProp)) {
+                  actions.push({
+                    name: keyNode2value(reducerProp.key) as string,
+                    type: 'method',
+                    code: node2code(
+                      t.isObjectMethod(reducerProp) ? reducerProp.body : reducerProp.value
+                    ),
+                  });
+                }
+              });
             }
-            default:
           }
         });
-        if (node.arguments[1]) {
-          namespace = node2value(node.arguments[1], false);
-        }
-        path.stop();
+
+        path.stop(); // 结束遍历，找到第一个 createSlice 即停止
       }
     },
   });
+
   return {
-    namespace,
-    states,
-    actions,
-  };
-}
-
-export function deleteServiceConfigFromServiceFile(ast: t.File, serviceFunctionName: string) {
-  traverse(ast, {
-    CallExpression(path) {
-      const calleeName = keyNode2value(path.node.callee) as string;
-      if (isDefineService(calleeName)) {
-        if (path.node.arguments.length) {
-          const configNode = path.node.arguments[0];
-          if (t.isObjectExpression(configNode)) {
-            const index = configNode.properties.findIndex((property) => {
-              if (t.isObjectProperty(property)) {
-                return keyNode2value(property.key) === serviceFunctionName;
-              }
-              return false;
-            });
-            configNode.properties.splice(index, 1);
-          }
-        }
-        path.stop();
-      }
-    },
-  });
-  return ast;
-}
-
-/**
- * 将服务函数的配置参数转为 ast 节点
- * @param payload
- * @returns
- */
-export function serviceConfig2Node(payload: object) {
-  return object2node(payload, (value, key) => {
-    if (key === 'formatter' && value) {
-      return code2expression(value);
-    }
-    return value2node(value);
-  });
-}
-
-export function updateServiceConfigToServiceFile(ast: t.File, config: Dict<Dict>) {
-  traverse(ast, {
-    CallExpression(path) {
-      const calleeName = keyNode2value(path.node.callee) as string;
-      if (isDefineService(calleeName) && path.node.arguments.length) {
-        const configNode = path.node.arguments[0];
-
-        if (t.isObjectExpression(configNode)) {
-          const newPropertiesNodeMap = Object.keys(config).reduce<Dict>((properties, key) => {
-            const serviceConfig = config[key];
-            const property = t.objectProperty(t.identifier(key), serviceConfig2Node(serviceConfig));
-            properties[key] = property;
-            return properties;
-          }, {});
-
-          Object.keys(newPropertiesNodeMap).forEach((nodeKey) => {
-            // 如果已存在, 找到原来的 propertyNode 进行替换
-            const targetIndex = configNode.properties.findIndex((propNode) => {
-              if (t.isObjectProperty(propNode)) {
-                return keyNode2value(propNode.key) === nodeKey;
-              }
-              return false;
-            });
-            if (targetIndex !== -1) {
-              configNode.properties[targetIndex] = newPropertiesNodeMap[nodeKey];
-            } else {
-              // 不存在，直接塞到最后边
-              configNode.properties.push(newPropertiesNodeMap[nodeKey]);
-            }
-          });
-        }
-        path.stop();
-      }
-    },
-  });
-  return ast;
-}
-
-export function updateBaseConfigToServiceFile(ast: t.File, config: object) {
-  traverse(ast, {
-    CallExpression(path) {
-      const calleeName = keyNode2value(path.node.callee) as string;
-      if (isDefineService(calleeName)) {
-        switch (path.node.arguments.length) {
-          case 1:
-            // 没有 baseConfig，直接创建新的参数即可
-            path.node.arguments.push(value2node(config));
-            break;
-          case 2: {
-            // 已存在 baseConfig，需要进行参数的合并
-            const baseConfigNode = path.node.arguments[1];
-            if (t.isObjectExpression(baseConfigNode)) {
-              const baseConfig = node2value(baseConfigNode);
-              path.node.arguments[1] = value2node({ ...baseConfig, ...config });
-            }
-            break;
-          }
-          default:
-            break;
-        }
-        path.stop();
-      }
-    },
-  });
-  return ast;
-}
-
-export function traverseServiceFile(ast: t.File) {
-  let services;
-  const baseConfig: any = {
-    encryptFetch: false,
-  };
-  const imports: Record<string, IImportSpecifierData[]> = {};
-  traverse(ast, {
-    ImportDeclaration(path) {
-      const { source, specifiers } = parseImportDeclaration(path.node);
-      imports[source] = specifiers;
-    },
-    CallExpression(path) {
-      const calleeName = keyNode2value(path.node.callee) as string;
-      if (isDefineService(calleeName)) {
-        if (path.node.arguments.length) {
-          services = node2value(path.node.arguments[0], false);
-          if (path.node.arguments[1]) {
-            const config = node2value(path.node.arguments[1]);
-            baseConfig.encryptFetch = !!config.encryptFetch;
-            baseConfig.namespace = config.namespace || 'index';
-          }
-        }
-        path.stop();
-      }
-    },
-  });
-  return {
-    imports,
-    services,
-    baseConfig,
+    namespace, // slice 名称
+    states, // initialState 中的状态
+    actions, // reducers 方法
   };
 }
 

@@ -28,18 +28,6 @@ export interface ExpressionPopoverProps {
   expressionType?: 'cssObject';
   children?: React.ReactNode;
 }
-/**
- * 拼装回调函数
- * @param value 回调函数体
- * @param template 回调函数模板
- * @returns
- */
-// 移除掉不必要的属性
-const shapeServiceValues = (val: any) => {
-  const shapeValues = { ...val };
-  delete shapeValues.type;
-  return shapeValues;
-};
 export function getCallbackValue(value: string, template?: string) {
   if (!value) {
     return;
@@ -62,10 +50,6 @@ export function ExpressionPopover({
   const selectNodePath = workspace.selectSource.selected[0]?.codeId;
 
   const { expressionVariables } = useWorkspaceData();
-  const serviceModules = Object.keys(workspace.serviceModules).map((key) => ({
-    label: key === 'index' ? '默认模块' : key,
-    value: key,
-  }));
 
   const sandbox = useSandboxQuery();
   const evaluateContext: any = sandbox.window;
@@ -105,16 +89,6 @@ export function ExpressionPopover({
               dataSource={dataSource || expressionVariables}
               appContext={evaluateContext?.['tango']}
               getStoreNames={() => Object.keys(workspace.storeModules)}
-              serviceModules={serviceModules}
-              getServiceData={(serviceKey) => {
-                const data = workspace.getServiceFunction(serviceKey);
-                return {
-                  name: data.name,
-                  moduleName: data.moduleName,
-                  method: 'get',
-                  ...data.config,
-                };
-              }}
               onSelect={(node) => {
                 if (!node.key) {
                   return;
@@ -123,8 +97,8 @@ export function ExpressionPopover({
                   return;
                 }
                 let str;
-                if (/^(stores|services)\./.test(node.key)) {
-                  // 从匹配到的第二个点开始替换为 ?.，因为第一个点是 stores 或 services
+                if (/^(stores)\./.test(node.key)) {
+                  // 从匹配到的第二个点开始替换为 ?.，因为第一个点是 stores
                   str = `tango.${node.key.replace(/(?<=\..*?)\./g, '?.')}`;
                   if (node.type === 'function') {
                     str = getCallbackValue(`${str}();`, template);
@@ -145,17 +119,6 @@ export function ExpressionPopover({
               }}
               onRemoveStoreVariable={(variableKey) => {
                 workspace.removeStoreVariable(variableKey);
-              }}
-              onRemoveService={(serviceKey) => {
-                workspace.removeServiceFunction(serviceKey);
-              }}
-              onAddService={(data) => {
-                const { name, moduleName, ...payload } = shapeServiceValues(data);
-                workspace.addServiceFunction(name, payload, moduleName);
-              }}
-              onUpdateService={(data) => {
-                const { name, moduleName, ...payload } = shapeServiceValues(data);
-                workspace.updateServiceFunction(name, payload, moduleName);
               }}
               getPreviewValue={(node) => {
                 if (!node || !node.key) {

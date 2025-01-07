@@ -9,6 +9,8 @@ const packageJson = {
     'prop-types': '15.7.2',
     "react-router-dom": "6",
     tslib: '2.5.0',
+    "@reduxjs/toolkit": "^2.3.0",
+    "react-redux": "^9.1.2",
   },
 };
 
@@ -102,7 +104,6 @@ export { default as app } from './app';
 const entryCode = `
 import { runApp } from 'snwit-boot';
 import routes from './routes';
-// import './services';
 import './stores';
 import './index.less';
 
@@ -150,13 +151,26 @@ export default definePage(App);
 
 
 const storeApp = `
-import { defineStore } from 'snwit-boot';
+import { createSlice } from '@reduxjs/toolkit';
 
-export default defineStore({
-  title: 'Page Title',
+const appSlice = createSlice({
+  name: 'app',
+  initialState: {
+    title: 'Page Title',
+    array: [1, 2, 3],
+  },
+  reducers: {
+    setTitle: (state, action) => {
+      state.title = action.payload;
+    },
+    addToArray: (state, action) => {
+      state.array.push(action.payload);
+    },
+  },
+});
 
-  array: [1, 2, 3],
-}, 'app');
+export const { setTitle, addToArray } = appSlice.actions;
+export default appSlice.reducer;
 `;
 
 const lessCode = `
@@ -189,8 +203,6 @@ export const sampleFiles = [
   { filename: '/src/stores/index.js', code: storeIndexCode },
   { filename: '/src/stores/app.js', code: storeApp },
   // { filename: '/src/stores/counter.js', code: storeCounter },
-  // { filename: '/src/services/index.js', code: serviceCode },
-  // { filename: '/src/services/sub.js', code: subServiceCode },
   { filename: '/src/utils/index.js', code: helperCode },
 ];
 
