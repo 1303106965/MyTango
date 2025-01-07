@@ -37,14 +37,6 @@ export function inferFileType(filename: string): FileType {
     return FileType.JsLocalComponentsEntryFile;
   }
 
-  if (/\/services\/.+\.js$/.test(filename)) {
-    return FileType.JsServiceFile;
-  }
-
-  if (/service\.js$/.test(filename)) {
-    return FileType.JsServiceFile;
-  }
-
   if (/\/stores\/index\.js$/.test(filename)) {
     return FileType.JsStoreEntryFile;
   }

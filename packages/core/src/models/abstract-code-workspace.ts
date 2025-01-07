@@ -1,7 +1,5 @@
 import {
-  Dict,
   isStoreVariablePath,
-  parseServiceVariablePath,
   parseStoreVariablePath,
 } from '@package/snwit-helpers';
 import { inferFileType, getFilepath } from '../helpers';
@@ -9,7 +7,6 @@ import { TangoFile } from './file';
 import { FileType } from '../types';
 import { JsRouteConfigFile } from './js-route-config-file';
 import { JsStoreEntryFile } from './js-store-entry-file';
-import { JsServiceFile } from './js-service-file';
 import { JsViewFile } from './js-view-file';
 import { JsLocalComponentsEntryFile } from './js-local-components-entry-file';
 import { JsAppEntryFile } from './js-app-entry-file';
@@ -32,15 +29,9 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
    */
   storeModules: Record<string, JsStoreFile>;
 
-  /**
-   * 数据服务模块
-   */
-  serviceModules: Record<string, JsServiceFile>;
-
   constructor(options: IWorkspaceInitConfig) {
     super(options);
     this.storeModules = {};
-    this.serviceModules = {};
     if (options?.files) {
       this.addFiles(options.files);
     }
@@ -90,10 +81,6 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
       case FileType.JsViewFile:
         module = new JsViewFile(this, props);
         break;
-      case FileType.JsServiceFile:
-        module = new JsServiceFile(this, props);
-        this.serviceModules[module.name] = module;
-        break;
       case FileType.JsStoreFile:
         module = new JsStoreFile(this, props);
         this.storeModules[module.name] = module;
@@ -117,13 +104,6 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
     }
 
     this.files.set(filename, module);
-  }
-
-  addServiceFile(serviceName: string, code: string) {
-    const filename = `/src/services/${serviceName}.js`;
-    this.addFile(filename, code, FileType.JsServiceFile);
-    const indexServiceModule = this.serviceModules.index;
-    indexServiceModule?.addImportDeclaration(`./${serviceName}`, []).update();
   }
 
   addStoreFile(storeName: string, code: string) {
@@ -191,74 +171,5 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
       const { storeName, variableName } = parseStoreVariablePath(variablePath);
       this.storeModules[storeName]?.updateState(variableName, code).update();
     }
-  }
-
-  /**
-   * 获取服务函数的详情
-   * TODO: 不要 services 前缀
-   * @param serviceKey `services.list` 或 `services.sub.list`
-   * @returns
-   */
-  getServiceFunction(serviceKey: string) {
-    const { name, moduleName } = parseServiceVariablePath(serviceKey);
-    if (!name) {
-      return;
-    }
-
-    return {
-      name,
-      moduleName,
-      config: this.serviceModules[moduleName]?.serviceFunctions[name],
-    };
-  }
-
-  /**
-   * 获取服务函数的列表
-   * @returns 返回服务函数的列表 { [serviceKey: string]: Dict }
-   */
-  listServiceFunctions() {
-    const ret: Record<string, Dict> = {};
-    Object.keys(this.serviceModules).forEach((moduleName) => {
-      const module = this.serviceModules[moduleName];
-      Object.keys(module.serviceFunctions).forEach((name) => {
-        const serviceKey = moduleName === 'index' ? name : [moduleName, name].join('.');
-        ret[serviceKey] = module.serviceFunctions[name];
-      });
-    });
-    return ret;
-  }
-
-  /**
-   * 更新服务函数
-   */
-  updateServiceFunction(serviceName: string, payload: Dict, moduleName = 'index') {
-    this.serviceModules[moduleName].updateServiceFunction(serviceName, payload).update();
-  }
-
-  /**
-   * 新增服务函数，支持批量添加
-   */
-  addServiceFunction(name: string, config: Dict, moduleName = 'index') {
-    this.serviceModules[moduleName]?.addServiceFunction(name, config).update();
-  }
-
-  addServiceFunctions(configs: Dict<Dict>, modName = 'index') {
-    this.serviceModules[modName]?.addServiceFunctions(configs).update();
-  }
-
-  /**
-   * 删除服务函数
-   * @param name
-   */
-  removeServiceFunction(serviceKey: string) {
-    const { moduleName, name } = parseServiceVariablePath(serviceKey);
-    this.serviceModules[moduleName]?.deleteServiceFunction(name).update();
-  }
-
-  /**
-   * 更新服务的基础配置
-   */
-  updateServiceBaseConfig(config: Dict, moduleName = 'index') {
-    this.serviceModules[moduleName]?.updateBaseConfig(config).update();
   }
 }

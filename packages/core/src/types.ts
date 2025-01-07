@@ -241,15 +241,6 @@ export interface IProjectData {
       filename: string;
     };
   };
-  /**
-   * 服务列表
-   */
-  services: {
-    [key: string]: {
-      filename: string;
-      functions: string[];
-    };
-  };
 }
 
 export type InsertChildPositionType = 'first' | 'last';

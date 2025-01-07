@@ -72,7 +72,7 @@ export class JsStoreFile extends AbstractJsFile {
   _analysisAst() {
     const { namespace, states, actions } = traverseStoreFile(this.ast);
     this.namespace = namespace || this.name;
-    this.states = states;
-    this.actions = actions;
+    this.states = states; // Redux slice 的 initialState
+    this.actions = actions; // Redux slice 的 reducers
   }
 }

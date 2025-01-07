@@ -10,10 +10,6 @@ export interface IDesignerContext<S = any> {
    * 预览沙箱查询实例
    */
   previewSandboxQuery: DndQuery;
-  /**
-   * 远程服务
-   */
-  remoteServices: Record<string, S>;
 }
 
 const [DesignerProvider, useDesigner] = createContext<IDesignerContext>({
@@ -28,8 +24,4 @@ export const useSandboxQuery = () => {
 
 export const usePreviewSandboxQuery = () => {
   return useDesigner().previewSandboxQuery;
-};
-
-export const useRemoteServices = () => {
-  return useDesigner().remoteServices;
 };

@@ -36,7 +36,6 @@ export function Designer(props: DesignerProps) {
     theme: themeProp,
     sandboxQuery = builtinSandboxQuery,
     previewSandboxQuery = builtinPreviewSandboxQuery,
-    remoteServices = {},
     children,
   } = props;
   const theme = useMemo(() => extendTheme(themeProp, defaultTheme), [themeProp]);
@@ -44,7 +43,7 @@ export function Designer(props: DesignerProps) {
     <SystemProvider theme={theme} prefix="--tango">
       <ConfigProvider locale={zhCN}>
         <TangoEngineProvider value={{ engine, config }}>
-          <DesignerProvider value={{ sandboxQuery, previewSandboxQuery, remoteServices }}>
+          <DesignerProvider value={{ sandboxQuery, previewSandboxQuery }}>
             {children}
           </DesignerProvider>
         </TangoEngineProvider>

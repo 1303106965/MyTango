@@ -1,17 +1,5 @@
 import { isValidExpressionCode } from './ast';
 
-const defineServiceHandlerNames = ['defineServices', 'createServices'];
-const sfHandlerPattern = new RegExp(`^(${defineServiceHandlerNames.join('|')})$`);
-
-/**
- * 判断给定的函数名是否是 defineServices
- * @param name
- * @returns
- */
-export function isDefineService(name: string) {
-  return sfHandlerPattern.test(name);
-}
-
 const defineStoreHandlerName = 'defineStore';
 
 /**
@@ -32,7 +20,7 @@ export function isDefineStore(name: string) {
  * @returns
  */
 export function isTangoVariable(name: string) {
-  return /^tango\??\.(stores|services)\??\./.test(name) && name.split('.').length > 2;
+  return /^tango\??\.(stores)\??\./.test(name) && name.split('.').length > 2;
 }
 
 const templatePattern = /^{(.+)}$/;

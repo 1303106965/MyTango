@@ -48,21 +48,17 @@ export const useWorkspaceData = () => {
   });
 
   Object.values(workspace.storeModules).forEach((file) => {
+    debugger;
     const prefix = `stores.${file.name}`;
+  
+    // 从 Redux slice 的解析中获取 states
     const states: IVariableTreeNode[] = file.states.map((item) => ({
       title: item.name,
       key: `${prefix}.${item.name}`,
       raw: item.code,
       showRemoveButton: true,
     }));
-    const actions: IVariableTreeNode[] = file.actions.map((item) => ({
-      title: item.name,
-      key: `${prefix}.${item.name}`,
-      type: 'function',
-      raw: item.code,
-      showRemoveButton: true,
-    }));
-
+  
     modelVariables.push({
       title: file.name,
       key: prefix,
@@ -70,39 +66,19 @@ export const useWorkspaceData = () => {
       children: states,
       showAddButton: true,
     });
-
+  
     storeActionVariables.push({
       title: file.name,
       key: prefix,
       selectable: false,
-      children: actions,
     });
-
+  
     storeVariables.push({
       title: file.name,
       key: prefix,
       selectable: false,
-      children: [...states, ...actions],
+      children: [...states],
       showAddButton: true,
-    });
-  });
-
-  Object.values(workspace.serviceModules).forEach((file) => {
-    const prefix = file.name !== 'index' ? `services.${file.name}` : 'services';
-    serviceVariables.push({
-      title: file.name,
-      key: prefix,
-      selectable: false,
-      showAddButton: true,
-      children: Object.entries(file.serviceFunctions || {}).map(([key, value]) => {
-        const title = value.description ? `${key}(${value.description})` : key;
-        return {
-          title,
-          key: [prefix, key].join('.'),
-          type: 'function',
-          showRemoveButton: true,
-        };
-      }),
     });
   });
 
@@ -114,7 +90,6 @@ export const useWorkspaceData = () => {
 
   let actionVariables: IVariableTreeNode[] = [
     buildVariableOptions('变量数据', '$stores', storeActionVariables),
-    // buildVariableOptions('服务函数', '$services', serviceVariables),
   ];
 
   if (ctx.config?.customActionVariables) {
@@ -124,7 +99,6 @@ export const useWorkspaceData = () => {
   let expressionVariables: IVariableTreeNode[] = [
     buildVariableOptions('当前页面组件实例', '$pageStore', pageStoreVariables),
     buildVariableOptions('变量数据', '$stores', storeVariables),
-    // buildVariableOptions('服务函数', '$services', serviceVariables),
   ];
   if (ctx.config?.customExpressionVariables) {
     expressionVariables = expressionVariables.concat(ctx.config?.customExpressionVariables);

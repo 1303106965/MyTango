@@ -2,10 +2,8 @@ import React, { useCallback, useMemo, useState } from 'react';
 import {
   IVariableTreeNode,
   filterTreeData,
-  isServiceVariablePath,
   isStoreVariablePath,
   noop,
-  parseServiceVariablePath,
 } from '@package/snwit-helpers';
 import { css, Box, Text } from 'coral-system';
 import { Button, Popconfirm, Tooltip, Tree } from 'antd';
@@ -18,7 +16,6 @@ import {
 } from '@ant-design/icons';
 import { CopyClipboard, Panel, Search } from '@package/snwit-ui';
 import { AddStoreForm, AddStoreVariableForm } from './add-store';
-import { AddServiceForm } from './add-service';
 import {
   NodeCommonDetail,
   ValueDefine,
@@ -27,7 +24,6 @@ import {
   ValueDetailProps,
 } from './value-detail';
 import { ValuePreview } from './value-preview';
-import { ServicePreview } from './service-preview';
 
 const varTreeStyle = css`
   overflow: auto;
@@ -55,13 +51,7 @@ const varTreeStyle = css`
 
 type SelectNodeCallback = (data: IVariableTreeNode) => void;
 
-type DetailModeType =
-  | 'detail'
-  | 'storeVariableDetail'
-  | 'serviceDetail'
-  | 'addVariable'
-  | 'addStore'
-  | 'addService';
+type DetailModeType = 'detail' | 'storeVariableDetail' | 'addVariable' | 'addStore';
 
 interface IVariableTreeRenderDetailState {
   mode: DetailModeType;
@@ -74,19 +64,13 @@ export interface VariableTreeProps {
   defaultValueDetailMode?: ValueDetailProps['defaultMode'];
   dataSource: IVariableTreeNode[];
   appContext?: object;
-  serviceModules?: any[];
   getPreviewValue?: (node: IVariableTreeNode) => unknown;
-  getServiceData?: (serviceKey: string) => object;
-  getServiceNames?: (moduleName: string) => string[];
   getStoreNames?: () => string[];
   onSelect?: SelectNodeCallback;
   onAddStoreVariable?: (storeName: string, data: any) => void;
   onUpdateStoreVariable?: ValueDefineProps['onSave'];
   onRemoveStoreVariable?: (variableKey: string) => void;
   onAddStore?: (newStoreName: string) => void;
-  onAddService?: (data: object) => void;
-  onUpdateService?: (data: object) => void;
-  onRemoveService?: (variableKey: string) => void;
   onCopy?: (data: IVariableTreeNode) => void;
   onView?: SelectNodeCallback;
   height?: number | string;
@@ -113,21 +97,15 @@ export interface VariableTreeProps {
 export function VariableTree(props: VariableTreeProps) {
   const {
     dataSource = [],
-    serviceModules = [],
     appContext = {},
     defaultValueDetailMode,
     onSelect = noop,
     onAddStoreVariable = noop,
     onAddStore = noop,
-    onAddService = noop,
     onUpdateStoreVariable = noop,
-    onUpdateService = noop,
     onRemoveStoreVariable,
-    onRemoveService,
     onCopy = noop,
     onView = noop,
-    getServiceData,
-    getServiceNames,
     getStoreNames,
     getPreviewValue = noop,
     showViewButton,
@@ -146,8 +124,6 @@ export function VariableTree(props: VariableTreeProps) {
   const selectNode = useCallback((node: IVariableTreeNode, callback?: SelectNodeCallback) => {
     if (isStoreVariablePath(node.key)) {
       setMode('storeVariableDetail');
-    } else if (isServiceVariablePath(node.key)) {
-      setMode('serviceDetail');
     } else {
       setMode('detail');
     }
@@ -186,7 +162,7 @@ export function VariableTree(props: VariableTreeProps) {
               const showView = node.showViewButton ?? showViewButton;
 
               let nodePath = node.key;
-              if (/^(stores|services)\./.test(nodePath)) {
+              if (/^(stores)\./.test(nodePath)) {
                 nodePath = `tango.${node.key.replaceAll('.', '?.').replace('?.', '.')}`;
               }
 
@@ -212,8 +188,6 @@ export function VariableTree(props: VariableTreeProps) {
                           e.stopPropagation();
                           if (isStoreVariablePath(node.key)) {
                             onRemoveStoreVariable(node.key);
-                          } else {
-                            onRemoveService(node.key);
                           }
                         }}
                       >
@@ -295,20 +269,6 @@ export function VariableTree(props: VariableTreeProps) {
                       />
                     </Tooltip>
                   )}
-                  {/^services(\.[a-zA-Z0-9]+)?$/.test(node.key) && (
-                    <Tooltip title={`向 ${node.title} 中添加服务函数`}>
-                      <Button
-                        type="text"
-                        size="small"
-                        icon={<PlusOutlined />}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setActiveNode(node);
-                          setMode('addService');
-                        }}
-                      />
-                    </Tooltip>
-                  )}
                 </Box>
               </Box>
             );
@@ -352,36 +312,6 @@ export function VariableTree(props: VariableTreeProps) {
               </ValueDetail>
             );
           }
-          if (mode === 'serviceDetail') {
-            return (
-              <>
-                <Panel shape="solid" title="服务函数配置">
-                  <AddServiceForm
-                    key={activeNode.key}
-                    serviceModules={serviceModules}
-                    serviceNames={(function () {
-                      const { moduleName } = parseServiceVariablePath(activeNode.key);
-                      return getServiceNames?.(moduleName) || [];
-                    })()}
-                    initialValues={{
-                      ...getServiceData?.(activeNode.key),
-                    }}
-                    onCancel={clear}
-                    onSubmit={(values) => {
-                      onUpdateService(values);
-                    }}
-                  />
-                </Panel>
-                <Panel shape="solid" title="服务函数预览" mt="l">
-                  <ServicePreview
-                    key={activeNode.key}
-                    appContext={appContext}
-                    functionKey={activeNode.key}
-                  />
-                </Panel>
-              </>
-            );
-          }
           if (mode === 'addVariable') {
             return (
               <AddStoreVariableForm
@@ -408,27 +338,6 @@ export function VariableTree(props: VariableTreeProps) {
                   clear();
                 }}
               />
-            );
-          }
-          if (mode === 'addService') {
-            return (
-              <Panel shape="solid" title="创建服务函数">
-                <AddServiceForm
-                  key={activeNode.key}
-                  serviceModules={serviceModules}
-                  serviceNames={activeNode.children?.map((item) => item.title) || []}
-                  initialValues={{
-                    moduleName: activeNode.title,
-                  }}
-                  onCancel={() => {
-                    clear();
-                  }}
-                  onSubmit={(values) => {
-                    onAddService(values);
-                    clear();
-                  }}
-                />
-              </Panel>
             );
           }
         })()}
