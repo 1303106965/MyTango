@@ -3,7 +3,7 @@ const packageJson = {
   private: true,
   dependencies: {
     'snwit-android-components': 'latest',
-    'snwit-boot': '0.0.7',
+    'snwit-boot': '0.0.9',
     react: '18.3.1',
     'react-dom': '18.3.1',
     'prop-types': '15.7.2',
@@ -45,10 +45,10 @@ const tangoConfigJson = {
     },
     'snwit-boot': {
       description: '低代码运行时框架',
-      version: '0.0.7',
+      version: '0.0.9',
       library: 'TangoBoot',
       type: 'baseDependency',
-      resources: ['https://unpkg.com/snwit-boot@0.0.7/dist/boot.js'],
+      resources: ['https://unpkg.com/snwit-boot@{{version}}/dist/boot.js'],
       // resources: ['http://localhost:9001/boot.js'],
     },
     'snwit-android-components': {
@@ -110,12 +110,14 @@ export default store;
 `;
 
 const entryCode = `
-import { runApp } from 'snwit-boot';
+import globalTango, { runApp } from 'snwit-boot';
 import routes from './routes';
 import './index.less';
 import React from 'react';
 import { Provider } from 'react-redux';
 import store from './stores/index.js'; // Redux Store
+// globalTango.setStoreInstance(store);
+console.log(globalTango,'globalTangoglobalTangoglobalTango')
 runApp({
   boot: {
     mountElement: document.querySelector('#root'),
