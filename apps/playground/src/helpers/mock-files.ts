@@ -3,9 +3,9 @@ const packageJson = {
   private: true,
   dependencies: {
     'snwit-android-components': 'latest',
-    'snwit-boot': '0.0.5',
-    react: '18.2.0',
-    'react-dom': '18.2.0',
+    'snwit-boot': '0.0.7',
+    react: '18.3.1',
+    'react-dom': '18.3.1',
     'prop-types': '15.7.2',
     "react-router-dom": "6",
     tslib: '2.5.0',
@@ -20,13 +20,13 @@ const tangoConfigJson = {
   },
   packages: {
     react: {
-      version: '17.0.2',
+      version: '18.3.1',
       library: 'React',
       type: 'dependency',
       resources: ['https://unpkg.com/react@{{version}}/umd/react.development.js'],
     },
     'react-dom': {
-      version: '17.0.2',
+      version: '18.3.1',
       library: 'ReactDOM',
       type: 'dependency',
       resources: ['https://unpkg.com/react-dom@{{version}}/umd/react-dom.development.js'],
@@ -45,10 +45,10 @@ const tangoConfigJson = {
     },
     'snwit-boot': {
       description: '低代码运行时框架',
-      version: '0.0.5',
+      version: '0.0.7',
       library: 'TangoBoot',
       type: 'baseDependency',
-      resources: ['https://unpkg.com/snwit-boot@{{version}}/dist/boot.js'],
+      resources: ['https://unpkg.com/snwit-boot@0.0.7/dist/boot.js'],
       // resources: ['http://localhost:9001/boot.js'],
     },
     'snwit-android-components': {
@@ -97,16 +97,25 @@ export default routes;
 `;
 
 const storeIndexCode = `
-export { default as app } from './app';
-// export { default as counter } from './counter';
+import { configureStore } from '@reduxjs/toolkit';
+import appReducer from './app.js'
+const store = configureStore({
+  reducer: {
+    // 你的 slice reducers
+    app: appReducer,
+  },
+});
+
+export default store;
 `;
 
 const entryCode = `
 import { runApp } from 'snwit-boot';
 import routes from './routes';
-import './stores';
 import './index.less';
-
+import React from 'react';
+import { Provider } from 'react-redux';
+import store from './stores/index.js'; // Redux Store
 runApp({
   boot: {
     mountElement: document.querySelector('#root'),
@@ -116,17 +125,18 @@ runApp({
   router: {
     type: 'browser',
     config: routes,
-  },
-});
+  }
+},store);
 `;
 
 const viewHomeCode = `
 import React,{useState,useEffect} from "react";
 import tango,{ definePage } from "snwit-boot";
 import { Page } from 'snwit-android-components';
-import '../stores/app';
+import { useSelector } from 'react-redux';
 const App = ()=>{
-  return (<Page title="Page">
+  const app = useSelector((state) => state.app);
+  return (<Page title={app.title}>
   </Page>)
 }
 export default definePage(App);

@@ -48,7 +48,7 @@ export const useWorkspaceData = () => {
   });
 
   Object.values(workspace.storeModules).forEach((file) => {
-    debugger;
+    // debugger;
     const prefix = `stores.${file.name}`;
   
     // 从 Redux slice 的解析中获取 states
