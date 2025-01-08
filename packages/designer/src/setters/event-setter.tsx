@@ -161,7 +161,7 @@ const handlerMap: Dict = {
   [EventAction.OpenModal]: 'tango.openModal',
   [EventAction.CloseModal]: 'tango.closeModal',
   [EventAction.NavigateTo]: 'tango.navigateTo',
-  [EventAction.SetStoreValue]: 'tango.setStoreValue',
+  [EventAction.SetStoreValue]: 'globalTango.setStoreValue',
 };
 /**
  * 拼装回调函数
