@@ -142,6 +142,8 @@ export const ComponentsTree: React.FC<ComponentsTreeProps> = observer(
       workspace.selectSource.selected.map((item) => item.id),
     );
     const file = workspace.activeViewModule;
+    console.log(file, '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!');
+
     const nodesTree = (file?.nodesTree ?? []) as IViewNodeData[];
     const [expandedKeys, setExpandedKeys] = useState(getNodeKeys(nodesTree));
     const [contextMenuOpen, setContextMenuOpen] = useState(false);

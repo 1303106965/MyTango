@@ -300,8 +300,6 @@ export function VariableTree(props: VariableTreeProps) {
                     <ValueDefine
                       data={activeNode}
                       onSave={(variableKey, code) => {
-                        console.log(variableKey, activeNode, '%%%%%%%%%%%%%%%%%%%');
-
                         onUpdateStoreVariable(variableKey, code);
                         // 更新当前节点 code
                         setActiveNode((pre) => ({ ...pre, raw: code }));

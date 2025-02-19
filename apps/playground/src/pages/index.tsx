@@ -88,7 +88,6 @@ export default function App() {
   const publishApk = async () => {
     let projectFiles = workspace.listFiles();
     console.log(projectFiles, 'projectFilesprojectFiles');
-
     setModalVisible(true);
     await fetch('http://localhost:3001/update-rn-project', {
       method: 'POST',
