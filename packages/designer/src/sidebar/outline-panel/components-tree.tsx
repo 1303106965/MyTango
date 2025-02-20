@@ -141,6 +141,7 @@ export const ComponentsTree: React.FC<ComponentsTreeProps> = observer(
     const [selectedKeys, setSelectedKeys] = useState<React.Key[]>(
       workspace.selectSource.selected.map((item) => item.id),
     );
+    debugger;
     const file = workspace.activeViewModule;
     console.log(file, '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!');
 

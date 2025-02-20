@@ -54,6 +54,7 @@ const workspace = new Workspace({
   files: sampleFiles,
   prototypes,
 });
+console.log(workspace, 'workspaceworkspaceworkspaceworkspaceworkspaceworkspace');
 
 // inject workspace to window for debug
 (window as any).__workspace__ = workspace;
