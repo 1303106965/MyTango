@@ -170,5 +170,4 @@ dispatch(removeComponent({ id: 'button1' }));
 在需要保存时，可以从 Redux Store 获取所有组件配置：
 const componentsConfig = useSelector((state: RootState) => state.components.components);
 
-
-anzhuang 
+测试github
