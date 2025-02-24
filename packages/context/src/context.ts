@@ -1,6 +1,6 @@
 import type { AbstractCodeWorkspace, Engine } from '@package/snwit-core';
 import { IVariableTreeNode, createContext } from '@package/snwit-helpers';
-
+import { observer } from 'mobx-react-lite';
 export interface ITangoEngineContext {
   /**
    * 低代码引擎
@@ -48,7 +48,6 @@ export const useWorkspaceData = () => {
   });
 
   Object.values(workspace.storeModules).forEach((file) => {
-    // debugger;
     const prefix = `stores.${file.name}`;
   
     // 从 Redux slice 的解析中获取 states

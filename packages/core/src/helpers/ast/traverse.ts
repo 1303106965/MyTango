@@ -17,11 +17,10 @@ import { keyNode2value, jsxAttributeValueNode2value, node2value, node2code } fro
 import {
   value2jsxAttributeValueNode,
   value2jsxChildrenValueNode,
-  value2node,
   makeJSXAttribute,
   code2expression,
-  object2node,
   makeJSXAttributes,
+  state2expression
 } from './parse';
 import { getFullPath, isValidComponentName } from '../string';
 import { isDefineStore, isTangoVariable } from '../assert';
@@ -835,21 +834,43 @@ export function traverseStoreEntryFile(ast: t.File) {
 
 export function addStoreState(ast: t.File, stateName: string, initValue: string) {
   traverse(ast, {
-    CallExpression(path) {
+    ObjectProperty(path) {
       const { node } = path;
-      const calleeName = keyNode2value(node.callee) as string;
+      /**
+       * t.isIdentifier(node.key, { name: 'initialState' })
+       * 检查 node.key 是否是标识符 (Identifier)，并且名字为 initialState。
+       * 在 Redux Toolkit 的 slice 中，initialState 是以 key: value 的形式定义的，key 是 Identifier 类型
+       * t.isObjectExpression(node.value)
+       * 检查 node.value 是否是一个对象表达式 (ObjectExpression)
+       * initialState 的值通常是一个对象字面量
+       */
+      // 检查是否是 `initialState` 节点
       if (
-        isDefineStore(calleeName) &&
-        node.arguments.length &&
-        t.isObjectExpression(node.arguments[0])
+        t.isIdentifier(node.key, { name: 'initialState' }) && // 键是 `initialState`
+        t.isObjectExpression(node.value) // 值是对象
       ) {
-        node.arguments[0].properties.push(
-          t.objectProperty(t.identifier(stateName), code2expression(initValue)),
+        // 查找是否已经存在目标状态
+        const existingProperty = node.value.properties.find(
+          (prop) => t.isObjectProperty(prop) && t.isIdentifier(prop.key, { name: stateName })
         );
+
+        if (existingProperty) {
+          // 如果状态已存在，更新其值
+          (existingProperty as t.ObjectProperty).value = state2expression(initValue);
+        } else {
+          // 如果状态不存在，添加新属性
+          node.value.properties.push(
+            t.objectProperty(t.identifier(stateName), state2expression(initValue))
+          );
+        }
+
+        // 停止遍历
         path.stop();
       }
     },
   });
+  console.log(ast);
+  
   return ast;
 }
 
