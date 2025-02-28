@@ -170,4 +170,35 @@ dispatch(removeComponent({ id: 'button1' }));
 在需要保存时，可以从 Redux Store 获取所有组件配置：
 const componentsConfig = useSelector((state: RootState) => state.components.components);
 
-测试github
+证书=》
+生成证书和密钥： 使用 OpenSSL 来生成证书和密钥。打开终端并执行以下命令：
+
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout server.key -out server.crt
+这会生成一个私钥文件 (server.key) 和证书文件 (server.crt)。你可以根据需要修改文件名。
+
+合并证书和私钥为一个 .pem 文件： 如果你的项目需要 .pem 文件，你可以将 .key 和 .crt 合并成一个 .pem 文件：
+
+cat server.crt server.key > server.pem
+配置项目使用 .pem 文件： 具体的配置方式取决于你使用的开发环境和工具。假设你是在本地使用一个 Node.js 服务器，你可以像这样在代码中引用 .pem 文件：
+如果你只有 local.snwit.com.pem 文件（证书文件），但没有对应的 local.snwit.com-key.pem（私钥文件），那通常说明你丢失了私钥，或者在生成证书时没有妥善保存私钥。
+
+私钥通常是由你在生成证书时一同创建的，因此如果没有备份私钥，就无法生成完整的证书链。在这种情况下，你可以考虑以下两种方法：
+
+方法一：重新生成证书和私钥
+删除现有的证书和私钥文件（如果你没有备份私钥的话）。
+
+重新生成新的证书和私钥：
+
+使用 OpenSSL 重新生成新的私钥和证书，可以按以下步骤操作：
+
+openssl req -newkey rsa:2048 -nodes -keyout local.snwit.com-key.pem -out local.snwit.com.csr
+这个命令会创建一个新的私钥文件 local.snwit.com-key.pem 和一个证书签署请求文件 local.snwit.com.csr。
+
+获取证书：
+
+你可以将 local.snwit.com.csr 文件提交给一个证书颁发机构（CA），让他们签发一个正式的证书。
+
+如果只是用于开发或测试，可以使用自签名证书：
+
+openssl x509 -req -in local.snwit.com.csr -signkey local.snwit.com-key.pem -out local.snwit.com.pem
+这条命令会使用私钥 local.snwit.com-key.pem 为证书签名并生成 local.snwit.com.pem 文件。
