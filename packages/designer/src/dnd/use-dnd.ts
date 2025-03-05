@@ -137,7 +137,6 @@ export function useDnd({
       designer.toggleContextMenu(false);
     }
     const data = sandboxQuery.getDraggableParentsData(e.target as HTMLElement, true);
-    console.log(data,'click!!!!!!!!!!!!!!!!!!!!!!!!!!!!');
     // 页面的注册在其他地方并且不好直接创建状态，在选择时创建页面状态
     if(data?.name==='Page'){
       const state = store.getState();

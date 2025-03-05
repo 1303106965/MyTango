@@ -15,7 +15,6 @@ export const VariablePanel = observer(
     const workspace = useWorkspace();
     const { storeVariables } = useWorkspaceData();
     const storeNames = storeVariables.map((item) => item.title) as string[];
-    console.log(storeVariables, '---storeVariablesstoreVariables---');
     const [variables, setVariables] = useState(storeVariables);
     return (
       <Panel

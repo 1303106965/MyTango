@@ -47,6 +47,16 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
     if (options?.files) {
       this.addFiles(options.files);
     }
+    makeObservable(this,{
+      storeEntryModule: observable,
+      storeModules: observable,
+      addStoreFile: action,
+      removeStoreModule: action,
+      addStoreState: action,
+      removeStoreState: action,
+      removeStoreVariable: action,
+      updateStoreVariable: action,
+    }); // 初始化 MobX 响应式
   }
 
 
@@ -61,7 +71,6 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
       fileType = FileType.JsAppEntryFile;
     }
     const moduleType = fileType || inferFileType(filename);
-
     const props = { filename, code, type: moduleType };
     let module;
 
@@ -75,19 +84,31 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
         this.storeEntryModule = module;
         break;
       case FileType.JsStoreFile:
-        module = new JsStoreFile(this, props);
-
-        // 使用 MobX 响应式添加模块
-        this.storeModules = {
+         // 使用 MobX 响应式添加模块
+         module = new JsStoreFile(this, props);
+         this.storeModules = {
           ...this.storeModules,
           [module.name]: module,
         };
+        break;
+      case FileType.JsFile:
+        module = new JsFile(this, props);
+        break;
+      case FileType.PackageJsonFile:
+        module = new JsonFile(this, props);
+        this.packageJson = module;
+        break;
+      case FileType.TangoConfigJsonFile:
+        module = new JsonFile(this, props);
+        this.tangoConfigJson = module;
+        break;
+      case FileType.JsonFile:
+        module = new JsonFile(this, props);
         break;
       // 省略其他 case，逻辑保持不变
       default:
         module = new TangoFile(this, props);
     }
-
     this.files.set(filename, module);
   }
 
@@ -117,6 +138,7 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
 
     // 使用 MobX 响应式更新入口模块和模块集合
     this.storeEntryModule.removeStore(name).update();
+    this.removeFile(filename);
     delete this.storeModules[name];
     this.files.delete(filename);
   }

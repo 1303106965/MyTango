@@ -8,7 +8,7 @@ import {
 } from './toolbar';
 import {
   ComponentsPanel,
-  DataSourcePanel,
+  // DataSourcePanel,
   DependencyPanel,
   OutlinePanel,
   VariablePanel,
@@ -56,7 +56,7 @@ registerWidget('sidebar.components', ComponentsPanel);
 registerWidget('sidebar.outline', OutlinePanel);
 registerWidget('sidebar.dependency', DependencyPanel);
 registerWidget('sidebar.variables', VariablePanel);
-registerWidget('sidebar.dataSource', DataSourcePanel);
+// registerWidget('sidebar.dataSource', DataSourcePanel);
 
 registerWidget('selectionMenu.copyNode', CopyNodeAction);
 registerWidget('selectionMenu.deleteNode', DeleteNodeAction);
