@@ -54,6 +54,7 @@ const workspace = new Workspace({
   files: sampleFiles,
   prototypes,
 });
+console.log(workspace, 'workspaceworkspaceworkspaceworkspaceworkspaceworkspace');
 
 // inject workspace to window for debug
 (window as any).__workspace__ = workspace;
@@ -88,7 +89,6 @@ export default function App() {
   const publishApk = async () => {
     let projectFiles = workspace.listFiles();
     console.log(projectFiles, 'projectFilesprojectFiles');
-
     setModalVisible(true);
     await fetch('http://localhost:3001/update-rn-project', {
       method: 'POST',

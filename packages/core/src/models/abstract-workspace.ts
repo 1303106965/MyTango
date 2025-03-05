@@ -161,6 +161,7 @@ export abstract class AbstractWorkspace extends EventTarget {
    * 当前激活的视图模块
    */
   get activeViewModule() {
+    // debugger;
     if (!this.activeViewFile) {
       this.setActiveViewFile(this.activeRoute);
     }
