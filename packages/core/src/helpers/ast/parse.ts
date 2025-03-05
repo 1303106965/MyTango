@@ -97,7 +97,20 @@ export function code2expression(code: string) {
   }
   return expNode;
 }
-
+// 根据 initValue 自动生成正确的表达式类型
+export function state2expression(initValue: string): t.Expression {
+  // 判断是否是数字、布尔值或 null
+  if (!isNaN(Number(initValue))) {
+    return t.numericLiteral(Number(initValue));
+  } else if (initValue === 'true' || initValue === 'false') {
+    return t.booleanLiteral(initValue === 'true');
+  } else if (initValue === 'null') {
+    return t.nullLiteral();
+  } else {
+    // 默认作为字符串处理
+    return t.stringLiteral(initValue);
+  }
+}
 /**
  * 表达式代码片段转为 ast 树
  * @param code

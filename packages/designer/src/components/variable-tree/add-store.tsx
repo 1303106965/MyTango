@@ -57,12 +57,12 @@ export function AddStoreVariableForm({
             validator(_, value) {
               return value && isValidExpressionCode(value)
                 ? Promise.resolve()
-                : Promise.reject(new Error('代码存在语法错误，请输入合法的代码片段！'));
+                : Promise.reject(new Error('变量存在错误，请输入合法的变量片段！'));
             },
           },
         ]}
       >
-        <InputCode shape="inset" placeholder="请输入初值" />
+        <Input placeholder="请输入初值" />
       </Form.Item>
       <Form.Item>
         <Space>

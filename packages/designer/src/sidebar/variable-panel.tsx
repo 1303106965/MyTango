@@ -5,7 +5,6 @@ import { observer, useWorkspace, useWorkspaceData } from '@package/snwit-context
 import { VariableTree } from '../components';
 import { CODE_TEMPLATES } from '../helpers';
 import { AddStoreForm } from '../components/variable-tree/add-store';
-import { useDispatch, useSelector } from 'react-redux';
 export interface VariablePanelProps {
   newStoreTemplate?: string;
 }
@@ -16,9 +15,6 @@ export const VariablePanel = observer(
     const workspace = useWorkspace();
     const { storeVariables } = useWorkspaceData();
     const storeNames = storeVariables.map((item) => item.title) as string[];
-    const user = useSelector((state: any) => state.user);
-    const dispatch = useDispatch();
-    console.log(storeVariables, '---storeVariablesstoreVariables---');
     const [variables, setVariables] = useState(storeVariables);
     return (
       <Panel

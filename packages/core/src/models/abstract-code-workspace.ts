@@ -3,6 +3,7 @@ import {
   parseStoreVariablePath,
 } from '@package/snwit-helpers';
 import { inferFileType, getFilepath } from '../helpers';
+import { makeObservable, observable, action } from 'mobx'; 
 import { TangoFile } from './file';
 import { FileType } from '../types';
 import { JsRouteConfigFile } from './js-route-config-file';
@@ -35,6 +36,16 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
     if (options?.files) {
       this.addFiles(options.files);
     }
+    makeObservable(this,{
+      storeEntryModule: observable,
+      storeModules: observable,
+      addStoreFile: action,
+      removeStoreModule: action,
+      addStoreState: action,
+      removeStoreState: action,
+      removeStoreVariable: action,
+      updateStoreVariable: action,
+    }); // 初始化 MobX 响应式
   }
 
   /**
@@ -48,11 +59,7 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
       fileType = FileType.JsAppEntryFile;
     }
     const moduleType = fileType || inferFileType(filename);
-    const props = {
-      filename,
-      code,
-      type: moduleType,
-    };
+    const props = {filename,code,type: moduleType,};
 
     let module;
     switch (moduleType) {
@@ -82,8 +89,12 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
         module = new JsViewFile(this, props);
         break;
       case FileType.JsStoreFile:
-        module = new JsStoreFile(this, props);
-        this.storeModules[module.name] = module;
+         // 使用 MobX 响应式添加模块
+         module = new JsStoreFile(this, props);
+         this.storeModules = {
+          ...this.storeModules,
+          [module.name]: module,
+        };
         break;
       case FileType.JsFile:
         module = new JsFile(this, props);
@@ -102,7 +113,6 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
       default:
         module = new TangoFile(this, props);
     }
-
     this.files.set(filename, module);
   }
 
@@ -131,6 +141,8 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
     const filename = getFilepath(name, '/src/stores', '.js');
     this.storeEntryModule.removeStore(name).update();
     this.removeFile(filename);
+    delete this.storeModules[name];
+    this.files.delete(filename);
   }
 
   /**

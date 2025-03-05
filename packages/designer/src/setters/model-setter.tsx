@@ -146,9 +146,6 @@ export function ModelSetter({
             onRemoveStoreVariable={(variablePath) => {
               workspace.removeStoreVariable(variablePath);
             }}
-            onRemoveService={(serviceKey) => {
-              workspace.removeServiceFunction(serviceKey);
-            }}
             getStoreNames={() => Object.keys(workspace.storeModules)}
             getPreviewValue={(node) => {
               if (!node || !node.key) {
