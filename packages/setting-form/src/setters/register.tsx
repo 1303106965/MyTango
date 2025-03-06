@@ -1,6 +1,5 @@
 import React from 'react';
 import { BoolSetter } from './bool-setter';
-import { IdSetter } from './id-setter';
 import { TextAreaSetter, TextSetter } from './TextSetter';
 import { NumberSetter, SliderSetter } from './number-setter';
 import { IFormItemCreateOptions, register } from '../form-item';
@@ -27,10 +26,6 @@ const BASIC_SETTERS: IFormItemCreateOptions[] = [
     component: SliderSetter,
   },
   {
-    name: 'idSetter',
-    component: IdSetter,
-  },
-  {
     name: 'imageSetter',
     render: (props) => <TextSetter placeholder="请提供图片地址" {...props} />,
   },
@@ -46,7 +41,6 @@ export function registerBuiltinSetters() {
     // 防止重复注册
     return;
   }
-
   // 预注册基础 Setter
   BASIC_SETTERS.forEach(register);
   registered = true;

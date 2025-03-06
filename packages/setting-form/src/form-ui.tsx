@@ -262,7 +262,7 @@ export function FormHeader({ title, extra, subTitle }: FormHeaderProps) {
           >
             {title}
           </Box>
-          {subTitle && <Box className="FormHeaderSubTitle">{subTitle}</Box>}
+          {/* {subTitle && <Box className="FormHeaderSubTitle">{subTitle}</Box>} */}
         </Box>
         {extra && <Box className="FormHeaderExtra">{extra}</Box>}
       </Box>

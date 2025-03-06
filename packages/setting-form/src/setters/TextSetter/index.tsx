@@ -52,31 +52,36 @@ export function TextSetter({
           { value: 'value', label: '值' },
         ]}
       />
-      <div className={styles.title}>设置参数</div>
       {paramType === 'value' && (
-        <Input
-          placeholder={placeholder}
-          allowClear
-          value={valueState}
-          onChange={(e) => setValue(e.target.value)}
-          onBlur={() => {
-            if (valueState !== valueProp) {
-              onChange(valueState);
-            }
-          }}
-          {...props}
-        />
+        <>
+          <div className={styles.title}>设置参数</div>
+          <Input
+            placeholder={placeholder}
+            allowClear
+            value={valueState}
+            onChange={(e) => setValue(e.target.value)}
+            onBlur={() => {
+              if (valueState !== valueProp) {
+                onChange(valueState);
+              }
+            }}
+            {...props}
+          />
+        </>
       )}
       {paramType === 'param' && (
-        <ExpressionPopover
-          placeholder="选择变量"
-          autoCompleteOptions={['']}
-          value={selVar}
-          onOk={(path, value) => {
-            setSelVar(path);
-            submitParam(path);
-          }}
-        />
+        <>
+          <div className={styles.title}>设置参数</div>
+          <ExpressionPopover
+            placeholder="选择变量"
+            autoCompleteOptions={['']}
+            value={selVar}
+            onOk={(path, value) => {
+              setSelVar(path);
+              submitParam(path);
+            }}
+          />
+        </>
       )}
     </>
   );

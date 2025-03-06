@@ -47,16 +47,6 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
     if (options?.files) {
       this.addFiles(options.files);
     }
-    makeObservable(this,{
-      storeEntryModule: observable,
-      storeModules: observable,
-      addStoreFile: action,
-      removeStoreModule: action,
-      addStoreState: action,
-      removeStoreState: action,
-      removeStoreVariable: action,
-      updateStoreVariable: action,
-    }); // 初始化 MobX 响应式
   }
 
 
@@ -105,7 +95,26 @@ export abstract class AbstractCodeWorkspace extends AbstractWorkspace {
       case FileType.JsonFile:
         module = new JsonFile(this, props);
         break;
-      // 省略其他 case，逻辑保持不变
+      case FileType.JsLocalComponentsEntryFile:
+        module = new JsLocalComponentsEntryFile(this, props);
+        this.componentsEntryModule = module;
+        break;
+      case FileType.JsRouteConfigFile: {
+        module = new JsRouteConfigFile(this, props);
+        this.routeModule = module;
+        // check if activeRoute exists
+        const route = module.routes.find((item) => item.path === this.activeRoute);
+        if (!route) {
+          this.setActiveRoute(module.routes[0]?.path);
+        }
+        break;
+      }
+      case FileType.JsViewFile:
+        module = new JsViewFile(this, props);
+        break;
+      case FileType.JsonFile:
+        module = new JsonFile(this, props);
+        break;
       default:
         module = new TangoFile(this, props);
     }

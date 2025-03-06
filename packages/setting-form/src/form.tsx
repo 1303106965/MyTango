@@ -18,7 +18,7 @@ import { isValidNestProps } from './helpers';
 import { registerBuiltinSetters } from './setters/register';
 import { FormHeader } from './form-ui';
 import { QuestionCircleOutlined } from '@ant-design/icons';
-
+// 注册基础setter；
 registerBuiltinSetters();
 
 function normalizeComponentProps(
@@ -217,31 +217,7 @@ export function SettingForm({
         <Box className="SettingForm" mb="xl" css={formStyle}>
           <Box className="SettingFormHeader" bg="white">
             <Box px="l" py="m">
-              {showIdentifier && (
-                <FormHeader
-                  title={prototype.title || prototype.name}
-                  subTitle={
-                    <SettingFormItem
-                      noStyle
-                      setter="idSetter"
-                      setterProps={{
-                        getId: showIdentifier.getIdentifier,
-                      }}
-                      name={showIdentifier.identifierKey}
-                    />
-                  }
-                  extra={
-                    prototype?.docs ? (
-                      <Action
-                        icon={<QuestionCircleOutlined />}
-                        tooltip="查看组件文档"
-                        href={prototype.docs}
-                        size="small"
-                      />
-                    ) : null
-                  }
-                />
-              )}
+              {showIdentifier && <FormHeader title={prototype.title || prototype.name} />}
               {showSearch && (
                 <Box className="SettingFormSearch" mt="m">
                   <Search

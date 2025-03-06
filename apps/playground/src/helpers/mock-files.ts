@@ -133,7 +133,7 @@ runApp({
 
 const viewHomeCode = `
 import React,{useState,useEffect} from "react";
-import tango,{ definePage } from "snwit-boot";
+import globalTango,{ definePage } from "snwit-boot";
 import { Page } from 'snwit-android-components';
 import { useSelector } from 'react-redux';
 const App = ()=>{
