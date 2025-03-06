@@ -257,7 +257,6 @@ export function createFormItem(options: IFormItemCreateOptions) {
       ...setterProps, // setterProps 优先级大于快捷属性
       ...getSetterProps(model),
     });
-
     const getVisible = getVisibleProp || defaultGetVisible;
 
     if (noStyle) {
@@ -265,9 +264,9 @@ export function createFormItem(options: IFormItemCreateOptions) {
       return getVisible(model) ? setterNode : <div data-setter={setter} data-field={name} />;
     }
 
-    const showToggleCodeButton = getShowToggleCodeButton(
-      disableSwitchExpressionSetter || disableVariableSetter,
-    );
+    // const showToggleCodeButton = getShowToggleCodeButton(
+    //   disableSwitchExpressionSetter || disableVariableSetter,
+    // );
     return (
       <FormControl
         visible={getVisible(model)}
@@ -277,14 +276,6 @@ export function createFormItem(options: IFormItemCreateOptions) {
         docs={docs}
         deprecated={deprecated}
         error={field.error}
-        extra={
-          <Box>
-            {extra}
-            {showToggleCodeButton ? (
-              <ToggleCodeButton selected={isCodeSetter} onToggle={toggleSetter} />
-            ) : null}
-          </Box>
-        }
         footer={footer}
         data-setter={setter}
         data-field={name}

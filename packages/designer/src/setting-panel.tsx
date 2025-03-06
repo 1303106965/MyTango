@@ -49,7 +49,6 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
 
   const selectNode = workspace.selectSource.firstNode;
   const formValue = getSettingValue(workspace.selectSource.firstNode?.props || {});
-  console.log(formValue, 'formValueformValueformValueformValue');
   // 边栏值发生改变时会触发模型更新,但是由于保存问题需要在此处解构
   const formModel = new FormModel(formValue, {
     onChange(name, value, field) {
@@ -98,6 +97,7 @@ export const SettingPanel = observer((props: SettingPanelProps) => {
       }
     },
   });
+  console.log(workspace, '!!!!!!!!!!!!!!');
 
   const prototype = workspace.componentPrototypes.get(workspace.selectSource.first?.name);
 

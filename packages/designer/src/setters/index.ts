@@ -125,5 +125,6 @@ export const BUILT_IN_SETTERS: IFormItemCreateOptions[] = [
 ];
 
 export function registerBuiltinSetters() {
+  // 注册所有setter
   BUILT_IN_SETTERS.forEach(register);
 }
