@@ -44,7 +44,7 @@ export function TextSetter({
     <>
       <Select
         onChange={handleChange}
-        style={{ width: 303 }}
+        style={{ width: '100%' }}
         value={paramType}
         placeholder="选择参数类型"
         options={[
@@ -76,6 +76,7 @@ export function TextSetter({
             placeholder="选择变量"
             autoCompleteOptions={['']}
             value={selVar}
+            title={props.modalTitle}
             onOk={(path, value) => {
               setSelVar(path);
               submitParam(path);

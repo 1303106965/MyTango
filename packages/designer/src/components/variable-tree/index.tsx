@@ -281,7 +281,6 @@ export function VariableTree(props: VariableTreeProps) {
           if (customRenderer) {
             return customRenderer;
           }
-
           if (mode === 'detail') {
             return <NodeCommonDetail data={activeNode} />;
           }
@@ -291,7 +290,7 @@ export function VariableTree(props: VariableTreeProps) {
                 {(previewMode) =>
                   previewMode === 'runtime' ? (
                     <ValuePreview
-                      value={getPreviewValue(activeNode)}
+                      value={activeNode}
                       onCopy={(valuePath) => {
                         return ['tango', activeNode.key.replaceAll('.', '?.'), valuePath].join('.');
                       }}
