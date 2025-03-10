@@ -17,7 +17,6 @@ import { SettingFormObject } from './form-object';
 import { isValidNestProps } from './helpers';
 import { registerBuiltinSetters } from './setters/register';
 import { FormHeader } from './form-ui';
-import { QuestionCircleOutlined } from '@ant-design/icons';
 // 注册基础setter；
 registerBuiltinSetters();
 

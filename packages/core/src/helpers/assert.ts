@@ -20,7 +20,7 @@ export function isDefineStore(name: string) {
  * @returns
  */
 export function isTangoVariable(name: string) {
-  return /^tango\??\.(stores)\??\./.test(name) && name.split('.').length > 2;
+  return /^(stores)\??\./.test(name) && name.split('.').length > 2;
 }
 
 const templatePattern = /^{(.+)}$/;

@@ -137,8 +137,8 @@ import globalTango,{ definePage } from "snwit-boot";
 import { Page } from 'snwit-android-components';
 import { useSelector } from 'react-redux';
 const App = ()=>{
-  const app = useSelector((state) => state.app);
-  return (<Page title={app.title}>
+  const stores = useSelector((state) => state);
+  return (<Page title={stores.app.title}>
   </Page>)
 }
 export default definePage(App);
@@ -147,10 +147,7 @@ export default definePage(App);
 export const emptyPageCode = `
 import React from "react";
 import { definePage } from "snwit-boot";
-import {
-  Page,
-  Section,
-} from "snwit-android-components";
+import {Page,Section} from "snwit-android-components";
 
 function App() {
   return (<Page title="Detail Page">

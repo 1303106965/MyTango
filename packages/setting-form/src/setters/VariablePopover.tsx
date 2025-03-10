@@ -99,7 +99,7 @@ export function ExpressionPopover({
                 let str;
                 if (/^(stores)\./.test(node.key)) {
                   // 从匹配到的第二个点开始替换为 ?.，因为第一个点是 stores
-                  str = `tango.${node.key.replace(/(?<=\..*?)\./g, '?.')}`;
+                  str = `${node.key.replace(/(?<=\..*?)\./g, '?.')}`;
                   if (node.type === 'function') {
                     str = getCallbackValue(`${str}();`, template);
                   }
@@ -124,7 +124,6 @@ export function ExpressionPopover({
                 if (!node || !node.key) {
                   return;
                 }
-
                 if (node.type === 'function') {
                   return;
                 }

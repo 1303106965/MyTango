@@ -1,10 +1,10 @@
-import React from 'react';
-import { isFunction, isNil, isString } from '@package/snwit-helpers';
+import React, { useState } from 'react';
+import { IVariableTreeNode, isFunction, isNil, isString } from '@package/snwit-helpers';
 import { InputCode, JsonView, JsonViewProps } from '@package/snwit-ui';
 import { Empty } from 'antd';
 
 interface ValuePreviewProps {
-  value?: unknown;
+  value?: IVariableTreeNode;
   /**
    * 选择预览结点的回调
    */
@@ -12,22 +12,23 @@ interface ValuePreviewProps {
 }
 
 export function ValuePreview({ value, onCopy }: ValuePreviewProps) {
-  if (isNil(value)) {
+  const [currentValue, setCurrentValue] = useState(value.raw);
+  if (isNil(currentValue)) {
     return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂时没有可预览的数据" />;
   }
 
-  if (isFunction(value)) {
+  if (isFunction(currentValue)) {
     return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂不支持预览函数" />;
   }
 
-  if (typeof value === 'object') {
-    return <JsonView src={value} enableCopy onCopy={onCopy} />;
+  if (typeof currentValue === 'object') {
+    return <JsonView src={currentValue} enableCopy onCopy={onCopy} />;
   }
 
   return (
     <InputCode
       shape="inset"
-      value={isString(value) ? `"${value}"` : String(value)}
+      value={isString(currentValue) ? `${currentValue}` : String(currentValue)}
       editable={false}
     />
   );

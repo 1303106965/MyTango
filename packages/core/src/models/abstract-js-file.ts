@@ -42,7 +42,6 @@ export abstract class AbstractJsFile extends AbstractFile {
    */
   update(code?: string, isSyncAst = true, isRefreshWorkspace = true) {
     this.lastModified = Date.now();
-
     try {
       if (isNil(code)) {
         this._syncByAst();
