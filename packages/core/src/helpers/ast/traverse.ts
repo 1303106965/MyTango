@@ -905,7 +905,6 @@ export function updateStoreState(ast: t.File, stateName: string, code: string) {
       const { node } = path;
       const calleeName = keyNode2value(node.callee) as string;
       if (
-        isDefineStore(calleeName) &&
         node.arguments.length &&
         t.isObjectExpression(node.arguments[0])
       ) {
@@ -914,13 +913,22 @@ export function updateStoreState(ast: t.File, stateName: string, code: string) {
           if (prop.type === 'SpreadElement') {
             continue;
           }
-
           const propName = keyNode2value(prop.key);
-          if (propName === stateName) {
-            // TIP: 仅支持对象属性，方法必须需要写为箭头函数
-            if (prop.type === 'ObjectProperty') {
-              prop.value = code2expression(code);
-              break;
+          if(prop.type === 'ObjectProperty' && propName === 'initialState'){
+            if (t.isObjectExpression(prop.value)) {
+              // TIP: 仅支持对象属性，方法必须需要写为箭头函数
+              const initialStateProps:any = prop.value.properties;
+              for (const initialStateProp of initialStateProps) {
+                const initialStatePropName = keyNode2value(initialStateProp.key);
+                
+                // 找到目标属性并更新
+                if (initialStatePropName === stateName) {
+                  if (initialStateProp.type === 'ObjectProperty') {
+                    initialStateProp.value = code2expression(code); // 更新为新的代码
+                    break; // 更新完成后跳出循环
+                  }
+                }
+              }
             }
           }
         }
