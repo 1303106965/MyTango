@@ -138,7 +138,7 @@ import { Page } from 'snwit-android-components';
 import { useSelector } from 'react-redux';
 const App = ()=>{
   const stores = useSelector((state) => state);
-  return (<Page title={stores.app.title}>
+  return (<Page title='页面标题'>
   </Page>)
 }
 export default definePage(App);
