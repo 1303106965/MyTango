@@ -17,7 +17,7 @@ export default defineConfig({
     '@package/snwit-context': resolvePackageIndex('context/src/index.ts'),
     '@package/snwit-ui': resolvePackageIndex('ui/src/index.ts'),
     '@package/snwit-designer': resolvePackageIndex('designer/src/index.ts'),
-    '@package/snwit-sandbox': resolvePackageIndex('sandbox/src/index.ts'),
+
     '@package/snwit-setting-form': resolvePackageIndex('setting-form/src/index.ts'),
   },
   externals: {
@@ -52,7 +52,7 @@ export default defineConfig({
     config.module.rule('js').include.add(resolvePackageIndex('core/src'));
     config.module.rule('js').include.add(resolvePackageIndex('designer/src'));
     config.module.rule('js').include.add(resolvePackageIndex('helpers/src'));
-    config.module.rule('js').include.add(resolvePackageIndex('sandbox/src'));
+
     config.module.rule('js').include.add(resolvePackageIndex('setting-form/src'));
     config.module.rule('js').include.add(resolvePackageIndex('ui/src'));
     return config;
