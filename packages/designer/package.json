@@ -36,7 +36,7 @@
     "@package/snwit-context": "^1.1.10",
     "@package/snwit-core": "^1.4.4",
     "@package/snwit-helpers": "^1.2.4",
-    "@package/snwit-sandbox": "^1.0.13",
+
     "@package/snwit-setting-form": "^1.2.15",
     "@package/snwit-ui": "^1.4.5",
     "antd": "^4.24.2",
@@ -47,6 +47,7 @@
     "cssjson": "^2.1.3",
     "date-fns": "^2.29.2",
     "lodash-es": "^4.17.21",
+    "lodash.isequal": "4.5.0",
     "moment": "^2.30.1",
     "react-color": "^2.19.3",
     "react-resizable": "^3.0.5",

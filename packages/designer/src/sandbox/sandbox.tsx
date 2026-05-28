@@ -1,6 +1,6 @@
 import React, { useImperativeHandle, ForwardedRef, useRef, useState, useEffect } from 'react';
 import { Box } from 'coral-system';
-import { CodeSandbox, CodeSandboxProps } from '@package/snwit-sandbox';
+import { CodeSandbox, CodeSandboxProps } from './code-sandbox';
 import { Dict, getValue, isFunction, logger, pick, setValue } from '@package/snwit-helpers';
 import { observer, useWorkspace, useDesigner } from '@package/snwit-context';
 import { Simulator, Viewport } from '../simulator';

@@ -225,3 +225,5 @@ export class CodeSandbox extends React.Component<CodeSandboxProps, CodeSandboxSt
     );
   }
 }
+
+export type { CodeSandboxProps };
