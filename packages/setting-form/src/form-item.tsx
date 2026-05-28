@@ -313,7 +313,6 @@ export function SettingFormItem(props: FormItemProps) {
 
   const { setter } = props;
   const Comp = REGISTERED_FORM_ITEM_MAP[setter];
-  console.log(props, Comp, '$$$$$$$$$$$$$$$');
   if (Comp == null) {
     return;
   }

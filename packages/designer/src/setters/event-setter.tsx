@@ -52,6 +52,7 @@ export function EventSetter(props: EventSetterProps) {
   });
   const handleChange = useCallback<FormItemComponentProps['onChange']>(
     (nextValue: any, ...args) => {
+      debugger;
       if (!nextValue) {
         onChange(undefined);
       }
@@ -180,6 +181,9 @@ function getExpressionValue(type: EventAction, value: any = '') {
   let path = value.storeVar.replace(/^([^\.]+\.){2}/, '').replace(/\?/g, ''); // 裁剪变量路径给boot的setStoreValue使用
   if (handler) {
     if (handler === 'tango.setStoreValue') {
+      debugger;
+      console.log(handler, 'handlerhandlerhandlerhandler');
+
       return getCallbackValue(`${handler}("${path}","${value?.varValue}");`);
     }
     return getCallbackValue(`${handler}("${value}");`);

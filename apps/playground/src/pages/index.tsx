@@ -25,9 +25,10 @@ import {
   createFromIconfontCN,
 } from '@ant-design/icons';
 import { Action, PackageOutlined } from '@package/snwit-ui';
+import { DynamicRenderer } from './DynamicRenderer';
 import { Provider } from 'react-redux';
+import { generateTSXFromDSL } from './FileRenderer';
 const { Step } = Steps;
-
 const menuData = {
   common: [
     {
@@ -146,7 +147,6 @@ export default function App() {
         eventSource.close(); // 组件卸载时关闭连接
       };
     }, [visible, onClose]);
-
     return (
       <Modal title="发布安卓应用" visible={visible} onCancel={onClose} footer={null}>
         <Steps direction="vertical" current={current}>
@@ -159,6 +159,19 @@ export default function App() {
       </Modal>
     );
   };
+  // const generatedTSXCode = generateTSXFromDSL(
+  //   workspace.files?.data?.filter((item: any) => item.key === workspace.activeViewFile)[0].value
+  //     .value_.ast,
+  // );
+  console.log(
+    workspace.files?.data_?.filter((item: any) => item.key === workspace.activeViewFile)[0]?.value
+      .value_.ast,
+    workspace.files?.data_?.filter((item: any) => item.key === workspace.activeViewFile)[0],
+    '???????????????????????',
+  );
+
+  // console.log(JSON.stringify(workspace, null, 2), 'cainm');
+  console.log(workspace, 'workspaceworkspaceworkspaceworkspace');
 
   return (
     <Provider store={store}>
@@ -251,6 +264,8 @@ export default function App() {
                 onMessage={(e: any) => {
                   if (e.type === 'done') {
                     const sandboxWindow: any = sandboxQuery.window;
+                    console.log(sandboxWindow.TangoAntd, workspace, 'goddamn');
+
                     if (sandboxWindow.TangoAntd) {
                       // if (sandboxWindow.TangoAntd.menuData) {
                       //   setMenuData(sandboxWindow.TangoAntd.menuData);
@@ -266,6 +281,7 @@ export default function App() {
                 }}
                 navigatorExtra={<Button size="small">保存</Button>}
               />
+              {/* <DynamicRenderer code={generatedTSXCode} /> */}
             </WorkspaceView>
           </WorkspacePanel>
           <SettingPanel />
